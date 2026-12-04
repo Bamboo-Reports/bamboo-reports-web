@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { themeHref, type ThemeSummary } from "@/components/gcc-connect/content";
+import { themeHref, type Theme } from "@/components/gcc-connect/content";
 
 /*
  * Building blocks for the GCC Connect pages. Sizes, colours and spacing
@@ -183,11 +183,13 @@ export const Timeline = ({
 const themeGrid =
   "grid grid-cols-[minmax(0,1.5fr)_minmax(0,1.15fr)_minmax(0,1fr)_24px] gap-6 px-8 max-[760px]:flex max-[760px]:flex-col max-[760px]:items-start max-[760px]:gap-1";
 
-/**
- * The theme list: one row per theme with who is in the room and where it
- * runs. Rows link to a theme page only when that theme has one.
- */
-export const ThemeTable = ({ themes, className }: { themes: ThemeSummary[]; className?: string }) => (
+/** The fields a theme table row shows. */
+export type ThemeRow = Pick<Theme, "slug" | "title" | "track" | "room" | "cities">;
+
+export const toThemeRow = ({ slug, title, track, room, cities }: Theme): ThemeRow => ({ slug, title, track, room, cities });
+
+/** The theme list: one row per theme, linking to its page, with who is in the room and where it runs. */
+export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; className?: string }) => (
   <div className={cn("overflow-hidden rounded-[20px] border border-line bg-white", className)}>
     <div className={cn(themeGrid, "bg-[#FAFBFC] py-4 text-[14px] font-semibold text-[#5E6672] max-[760px]:hidden")}>
       <span>Theme</span>
@@ -196,31 +198,23 @@ export const ThemeTable = ({ themes, className }: { themes: ThemeSummary[]; clas
       <span />
     </div>
     <ul className="m-0 list-none p-0">
-      {themes.map((theme) => {
-        const cells = (
-          <>
+      {themes.map((theme) => (
+        <li key={theme.slug}>
+          <Link
+            href={themeHref(theme.slug)}
+            className={cn(
+              themeGrid,
+              focusRing,
+              "items-center border-t border-line py-5 text-ink no-underline transition-colors duration-150 hover:bg-[#F2F5F8] hover:text-ink",
+            )}
+          >
             <span className="text-[18px] font-semibold leading-[1.35]">{theme.title}</span>
             <span className="text-[16px] text-ink-soft">{theme.room}</span>
             <span className="text-[16px] text-ink-soft">{theme.cities}</span>
-            {theme.slug ? <ArrowIcon className="size-5 text-primary" /> : <span aria-hidden="true" />}
-          </>
-        );
-        const rowClass = cn(themeGrid, "items-center border-t border-line py-5 text-ink no-underline");
-        return (
-          <li key={theme.title}>
-            {theme.slug ? (
-              <Link
-                href={themeHref(theme.slug)}
-                className={cn(rowClass, focusRing, "transition-colors duration-150 hover:bg-[#F2F5F8] hover:text-ink")}
-              >
-                {cells}
-              </Link>
-            ) : (
-              <div className={rowClass}>{cells}</div>
-            )}
-          </li>
-        );
-      })}
+            <ArrowIcon className="size-5 text-primary" />
+          </Link>
+        </li>
+      ))}
     </ul>
   </div>
 );

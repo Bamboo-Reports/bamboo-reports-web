@@ -1,5 +1,6 @@
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
-import { GCC_CONNECT_PATH, HOST_HREF, RSVP_HREF, THEMES, THEMES_HREF, img } from "@/components/gcc-connect/content";
+import { GCC_CONNECT_PATH, HOST_HREF, RSVP_HREF, THEMES_HREF, img } from "@/components/gcc-connect/content";
+import { THEMES } from "@/components/gcc-connect/themes";
 import {
   CtaCard,
   Dash,

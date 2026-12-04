@@ -43,8 +43,15 @@ const useHeaderHeight = () => {
   }, []);
 };
 
+type FormLinks = {
+  /** Where "Host a roundtable" goes. Defaults to HOST_HREF. */
+  hostHref?: string;
+  /** Where "Join as a GCC leader" goes. Defaults to RSVP_HREF. */
+  rsvpHref?: string;
+};
+
 /** The GCC Connect section bar. Sticky under the site header on desktop; scrolls away on phones. */
-const SubNav = ({ active }: { active: GccConnectSection }) => {
+const SubNav = ({ active, hostHref = HOST_HREF, rsvpHref = RSVP_HREF }: { active: GccConnectSection } & FormLinks) => {
   useHeaderHeight();
 
   return (
@@ -79,10 +86,10 @@ const SubNav = ({ active }: { active: GccConnectSection }) => {
           );
         })}
         <span className="ml-auto flex items-center gap-6 max-[760px]:hidden">
-          <a href={RSVP_HREF} className={cn("py-4 text-[15px] font-medium text-ink no-underline hover:text-primary", focusRing)}>
+          <a href={rsvpHref} className={cn("py-4 text-[15px] font-medium text-ink no-underline hover:text-primary", focusRing)}>
             Join as a GCC leader
           </a>
-          <GcButton href={HOST_HREF} size="sm">
+          <GcButton href={hostHref} size="sm">
             Host a roundtable
           </GcButton>
         </span>
@@ -92,10 +99,14 @@ const SubNav = ({ active }: { active: GccConnectSection }) => {
 };
 
 /** Site header, the GCC Connect bar, the page, then the site footer. */
-const GccConnectShell = ({ active, children }: { active: GccConnectSection; children: ReactNode }) => (
+const GccConnectShell = ({
+  active,
+  children,
+  ...formLinks
+}: { active: GccConnectSection; children: ReactNode } & FormLinks) => (
   <div className="gc-page flex min-h-screen flex-col bg-white text-[18px] leading-[1.6] text-ink">
     <Header />
-    <SubNav active={active} />
+    <SubNav active={active} {...formLinks} />
     <main>{children}</main>
     <Footer showCta={false} />
   </div>

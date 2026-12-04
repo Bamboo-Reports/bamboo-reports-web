@@ -91,7 +91,7 @@ public/                  # Static assets served as-is (favicon, robots, sitemap,
 - `/reports/india-gcc-report-q2-2026` — Q2 2026 India GCC report
 - `/gcc-connect` — GCC Connect roundtables, with the 2027 themes list
 - `/gcc-connect/roundtables/h-1b-shock-or-strategic-reset` — Past roundtable highlights (H-1B, November 2025)
-- `/gcc-connect/themes/ai-coding-agents` — Theme page (template: `src/views/gcc-connect/ThemePage.tsx`)
+- `/gcc-connect/themes/[slug]` — 24 theme pages, one template (`src/views/gcc-connect/ThemePage.tsx`); copy in `src/components/gcc-connect/themes.ts`
 - `/thank-you`, `/privacy-policy`, `/terms-conditions` — legal/transactional
 
 Legacy paths (`/v2`, `/reads`, old Q1 report URLs, misspelled opportunity URL) redirect to their current pages via `public/_redirects`.

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import type { Theme } from "@/components/gcc-connect/content";
+import { THEMES } from "@/components/gcc-connect/themes";
 
 export const SITE_URL = "https://bambooreports.com";
 
@@ -67,10 +69,6 @@ const PAGE_META = {
     description: "Highlights from our November 2025 roundtable in Bengaluru: 15 leaders on how global delivery and decision-making are being rebuilt around India.",
     type: "article",
   },
-  "/gcc-connect/themes/ai-coding-agents": {
-    title: "AI Coding Agents Roundtable | GCC Connect | Bamboo Reports",
-    description: "A GCC Connect roundtable for software engineering leaders on AI coding agents: where they cut delivery time, how to measure it and who owns the code.",
-  },
   "/map-your-gcc-opportunity": {
     title: "Map your India GCC opportunity | Bamboo Reports",
     description: "Map your India GCC opportunity with Bamboo Reports.",
@@ -134,9 +132,46 @@ export const pageMetadata = (path: SitePath): Metadata => buildMetadata(PAGE_MET
 /** Title and description for a page, e.g. to reuse in structured data. */
 export const pageMeta = (path: SitePath): PageMeta => PAGE_META[path];
 
-/** Indexable paths, in PAGE_META order. Feeds the sitemap. */
-export const indexablePaths = (): SitePath[] =>
-  (Object.keys(PAGE_META) as SitePath[]).filter((path) => {
+const TITLE_LIMIT = 60;
+const DESCRIPTION_LIMIT = 160;
+const MIN_TRIMMED_DESCRIPTION = 120;
+
+/**
+ * The intro, cut back to whole sentences when it runs past the description
+ * limit. If that would leave a stub, the full intro is kept: a slightly long
+ * description reads better than a single short line.
+ */
+const themeDescription = (intro: string) => {
+  if (intro.length <= DESCRIPTION_LIMIT) return intro;
+  const sentences = intro.match(/[^.!?]+[.!?]+/g) ?? [intro];
+  let description = sentences[0].trim();
+  for (const sentence of sentences.slice(1)) {
+    const next = `${description} ${sentence.trim()}`;
+    if (next.length > DESCRIPTION_LIMIT) break;
+    description = next;
+  }
+  return description.length >= MIN_TRIMMED_DESCRIPTION ? description : intro;
+};
+
+export const themePath = (theme: Theme) => `/gcc-connect/themes/${theme.slug}`;
+
+/** Metadata for a GCC Connect theme page, built from its copy. */
+export const themeMetadata = (theme: Theme): Metadata => {
+  const withSuffix = `${theme.title} | GCC Connect`;
+  return buildMetadata(
+    {
+      title: withSuffix.length <= TITLE_LIMIT ? withSuffix : theme.title,
+      description: themeDescription(theme.intro),
+    },
+    themePath(theme),
+  );
+};
+
+/** Indexable paths: PAGE_META in order, then every GCC Connect theme page. Feeds the sitemap. */
+export const indexablePaths = (): string[] => [
+  ...(Object.keys(PAGE_META) as SitePath[]).filter((path) => {
     const meta: PageMeta = PAGE_META[path];
     return !meta.robots?.includes("noindex");
-  });
+  }),
+  ...THEMES.map(themePath),
+];

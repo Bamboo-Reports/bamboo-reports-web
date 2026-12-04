@@ -1,6 +1,7 @@
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
 import ThemeExplorer from "@/components/gcc-connect/ThemeExplorer";
-import { H1B_ROUNDTABLE_PATH, HOST_HREF, RSVP_HREF, THEMES, img } from "@/components/gcc-connect/content";
+import { H1B_ROUNDTABLE_PATH, HOST_HREF, RSVP_HREF, img } from "@/components/gcc-connect/content";
+import { THEMES } from "@/components/gcc-connect/themes";
 import {
   CtaCard,
   Dash,
@@ -15,6 +16,7 @@ import {
   ledeClass,
   pageX,
   sectionY,
+  toThemeRow,
   type TimelineStep,
 } from "@/components/gcc-connect/ui";
 import { cn } from "@/lib/utils";
@@ -348,7 +350,7 @@ const GccConnect = () => (
             Choose a track to see each theme, who would be in the room and the cities where it can run.
           </p>
         </div>
-        <ThemeExplorer />
+        <ThemeExplorer themes={THEMES.map(toThemeRow)} />
       </div>
     </section>
 
