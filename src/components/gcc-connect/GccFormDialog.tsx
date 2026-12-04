@@ -1,7 +1,7 @@
 "use client";
 
 import type { RefObject } from "react";
-import JotFormEmbed from "@/components/JotFormEmbed";
+import GccConnectForm from "@/components/gcc-connect/GccConnectForm";
 import { GCC_FORMS, type GccForm } from "@/components/gcc-connect/content";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -17,7 +17,7 @@ type GccFormDialogProps = {
 
 /** The host or RSVP form in a dialog. Loaded on demand by GccFormsProvider. */
 const GccFormDialog = ({ form, open, onOpenChange, formKey, openerRef }: GccFormDialogProps) => {
-  const { id, title, heading, lede } = GCC_FORMS[form];
+  const { heading, lede } = GCC_FORMS[form];
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -42,8 +42,8 @@ const GccFormDialog = ({ form, open, onOpenChange, formKey, openerRef }: GccForm
           <DialogTitle className="text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-ink">{heading}</DialogTitle>
           <DialogDescription className="text-[16px] leading-[1.6] text-ink-soft">{lede}</DialogDescription>
         </DialogHeader>
-        <div className="px-4 py-4 sm:px-6">
-          <JotFormEmbed key={formKey} formId={id} title={title} autoHeight />
+        <div className="px-6 py-6 sm:px-8">
+          <GccConnectForm key={formKey} form={form} />
         </div>
       </DialogContent>
     </Dialog>

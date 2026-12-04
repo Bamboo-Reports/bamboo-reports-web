@@ -12,16 +12,16 @@ export const GCC_CONNECT_EMAIL = "sales@researchnxt.com";
 export type GccForm = "host" | "rsvp";
 
 /** The two Jotform forms behind every "Host a roundtable" and "Join as a GCC leader" call to action. */
-export const GCC_FORMS: Record<GccForm, { id: string; title: string; heading: string; lede: string }> = {
+export const GCC_FORMS: Record<GccForm, { id: string; heading: string; lede: string }> = {
   host: {
+    // BR - Host
     id: "263370865915466",
-    title: "BR - Host",
     heading: "Host a roundtable",
     lede: "Tell us the leaders you want to meet. We will come back with themes, cities and a plan.",
   },
   rsvp: {
+    // BR - RSVP
     id: "263370689446469",
-    title: "BR - RSVP",
     heading: "Join as a GCC leader",
     lede: "Seats are by invitation. Tell us who you are and we will invite you when a room fits.",
   },
