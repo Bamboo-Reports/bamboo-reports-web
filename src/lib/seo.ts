@@ -5,6 +5,8 @@ import { THEMES } from "@/components/gcc-connect/themes";
 export const SITE_URL = "https://bambooreports.com";
 
 const DEFAULT_IMAGE = `${SITE_URL}/og-default.png`;
+/** Share image for GCC Connect and its theme pages: a roundtable in session. */
+const GCC_CONNECT_IMAGE = `${SITE_URL}/gcc-connect/share/gcc-connect.jpg`;
 const INDEX_ROBOTS = "index, follow, max-image-preview:large";
 
 interface PageMeta {
@@ -70,10 +72,12 @@ const PAGE_META = {
   "/gcc-connect": {
     title: "GCC Connect Roundtables for GCC Leaders | Bamboo Reports",
     description: "Closed-door roundtables with senior leaders of India's GCCs. You host the conversation on one theme; Bamboo Reports picks and fills the room.",
+    image: GCC_CONNECT_IMAGE,
   },
   "/gcc-connect/roundtables/h-1b-shock-or-strategic-reset": {
     title: "H-1B Shock or Strategic Reset? | GCC Connect Roundtable",
     description: "Highlights from our November 2025 roundtable in Bengaluru: 15 leaders on how global delivery and decision-making are being rebuilt around India.",
+    image: `${SITE_URL}/gcc-connect/share/h-1b-shock-or-strategic-reset.jpg`,
     type: "article",
   },
   "/map-your-gcc-opportunity": {
@@ -169,6 +173,7 @@ export const themeMetadata = (theme: Theme): Metadata => {
     {
       title: withSuffix.length <= TITLE_LIMIT ? withSuffix : theme.title,
       description: themeDescription(theme.intro),
+      image: GCC_CONNECT_IMAGE,
     },
     themePath(theme),
   );

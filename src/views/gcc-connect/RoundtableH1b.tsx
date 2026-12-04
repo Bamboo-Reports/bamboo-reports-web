@@ -1,6 +1,8 @@
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import StructuredData from "@/components/StructuredData";
+import { SITE_URL } from "@/lib/seo";
 import { ScheduleCallSection } from "@/components/gcc-connect/ScheduleCall";
-import { GCC_CONNECT_PATH, THEMES_HREF, img } from "@/components/gcc-connect/content";
+import { GCC_CONNECT_PATH, H1B_ROUNDTABLE_PATH, THEMES_HREF, img } from "@/components/gcc-connect/content";
 import {
   Eyebrow,
   GcButton,
@@ -130,6 +132,15 @@ const SeatingDiagram = () => (
 
 const RoundtableH1b = () => (
   <GccConnectShell active="past">
+    <StructuredData
+      type="breadcrumb"
+      data={{
+        items: [
+          { name: "GCC Connect", url: `${SITE_URL}${GCC_CONNECT_PATH}` },
+          { name: "H-1B shock or strategic reset?", url: `${SITE_URL}${H1B_ROUNDTABLE_PATH}` },
+        ],
+      }}
+    />
     {/* Hero */}
     <section className="relative overflow-hidden bg-neutral-900 text-white">
       <img

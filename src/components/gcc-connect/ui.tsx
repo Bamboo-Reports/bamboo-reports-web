@@ -212,8 +212,19 @@ export const toThemeOption = ({ title, track }: Theme): ThemeOption => ({ title,
 
 export const toThemeRow = ({ slug, title, track, room, cities }: Theme): ThemeRow => ({ slug, title, track, room, cities });
 
-/** The theme list: one row per theme, linking to its page, with who is in the room and where it runs. */
-export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; className?: string }) => (
+/**
+ * The theme list: one row per theme, linking to its page, with who is in the room and where it runs.
+ * Rows that `isShown` rules out stay in the HTML, hidden, so every theme link is there for crawlers.
+ */
+export const ThemeTable = ({
+  themes,
+  isShown,
+  className,
+}: {
+  themes: ThemeRow[];
+  isShown?: (theme: ThemeRow) => boolean;
+  className?: string;
+}) => (
   <div className={cn("overflow-hidden rounded-lg border border-line bg-white", className)}>
     <div className={cn(themeGrid, "bg-surface py-4 text-sm font-semibold text-ink-muted max-[760px]:hidden")}>
       <span>Theme</span>
@@ -223,7 +234,7 @@ export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; classNam
     </div>
     <ul className="m-0 list-none p-0">
       {themes.map((theme) => (
-        <li key={theme.slug}>
+        <li key={theme.slug} hidden={isShown ? !isShown(theme) : undefined}>
           <Link
             href={themeHref(theme.slug)}
             className={cn(

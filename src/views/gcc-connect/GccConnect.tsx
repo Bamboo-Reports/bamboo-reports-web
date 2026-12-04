@@ -1,4 +1,5 @@
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import StructuredData from "@/components/StructuredData";
 import { ScheduleCallButton, ScheduleCallSection } from "@/components/gcc-connect/ScheduleCall";
 import ThemeExplorer from "@/components/gcc-connect/ThemeExplorer";
 import { H1B_ROUNDTABLE_PATH, img } from "@/components/gcc-connect/content";
@@ -126,6 +127,10 @@ const CLIENT_LOGOS = [
 
 const GccConnect = () => (
   <GccConnectShell active="roundtables" formAnchors={{ host: "#themes", rsvp: "#themes" }}>
+    <StructuredData
+      type="service"
+      data={{ path: "/gcc-connect", name: "GCC Connect", serviceType: "Closed-door roundtables with India GCC leaders" }}
+    />
     {/* Hero */}
     <section className="relative overflow-hidden bg-neutral-900 text-white">
       <img

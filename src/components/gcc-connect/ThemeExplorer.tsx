@@ -16,7 +16,8 @@ const FILTERS: Filter[] = [...THEME_TRACKS, "All"];
  */
 const ThemeExplorer = ({ themes }: { themes: ThemeRow[] }) => {
   const [filter, setFilter] = useState<Filter>("AI");
-  const rows = filter === "All" ? themes : themes.filter((theme) => theme.track === filter);
+  const isShown = (theme: ThemeRow) => filter === "All" || theme.track === filter;
+  const shownCount = themes.filter(isShown).length;
 
   return (
     <div className="flex flex-col gap-5">
@@ -42,10 +43,11 @@ const ThemeExplorer = ({ themes }: { themes: ThemeRow[] }) => {
           );
         })}
         <span aria-live="polite" className="ml-auto text-sm tabular-nums text-ink-muted">
-          {rows.length} of {themes.length} themes
+          {shownCount} of {themes.length} themes
         </span>
       </div>
-      <ThemeTable themes={rows} />
+      {/* Every theme is rendered; the filter only hides rows, so all 24 links are crawlable. */}
+      <ThemeTable themes={themes} isShown={isShown} />
     </div>
   );
 };

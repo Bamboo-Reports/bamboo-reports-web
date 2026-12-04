@@ -1,6 +1,8 @@
 import Link from "next/link";
 import GccConnectForm from "@/components/gcc-connect/GccConnectForm";
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import StructuredData from "@/components/StructuredData";
+import { SITE_URL, themePath } from "@/lib/seo";
 import { THEME_OPTIONS } from "@/components/gcc-connect/theme-options";
 import {
   FORMATS_HREF,
@@ -60,6 +62,15 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
   return (
     // On a theme page the bar's form links go to this page's own forms.
     <GccConnectShell active="themes" formAnchors={{ host: "#host", rsvp: "#rsvp" }}>
+      <StructuredData
+        type="breadcrumb"
+        data={{
+          items: [
+            { name: "GCC Connect", url: `${SITE_URL}${GCC_CONNECT_PATH}` },
+            { name: theme.title, url: `${SITE_URL}${themePath(theme)}` },
+          ],
+        }}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden bg-neutral-900 text-white">
         {art ? (
