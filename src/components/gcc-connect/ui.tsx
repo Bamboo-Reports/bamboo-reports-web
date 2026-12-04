@@ -228,12 +228,15 @@ export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; classNam
 
 /** A rounded card with an eyebrow, title, one line and its buttons; used in the closing call to action. */
 export const CtaCard = ({
+  id,
   eyebrow,
   title,
   body,
   surface,
   children,
 }: {
+  /** Anchor target, so buttons higher up the page can scroll to this card. */
+  id?: string;
   eyebrow: string;
   title: string;
   body: string;
@@ -241,6 +244,7 @@ export const CtaCard = ({
   children: ReactNode;
 }) => (
   <div
+    id={id}
     className={cn(
       "flex min-w-0 flex-[1_1_400px] flex-col items-start gap-4 rounded-[24px] p-12 max-[760px]:!p-8",
       surface === "white" ? "bg-white" : "bg-[#F2F5F8]",

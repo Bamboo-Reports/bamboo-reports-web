@@ -124,7 +124,7 @@ const CLIENT_LOGOS = [
 ];
 
 const GccConnect = () => (
-  <GccConnectShell active="roundtables">
+  <GccConnectShell active="roundtables" formAnchors={{ host: "#host", rsvp: "#join" }}>
     {/* Hero */}
     <section className="relative overflow-hidden bg-[#171717] text-white">
       <img
@@ -150,12 +150,12 @@ const GccConnect = () => (
               conversation. We fill the room.
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
-              <FormButton form="host" size="lg" arrow>
+              <GcButton href="#host" size="lg" arrow>
                 Host a roundtable
-              </FormButton>
-              <FormButton form="rsvp" variant="outlineLight" size="lg">
+              </GcButton>
+              <GcButton href="#join" variant="outlineLight" size="lg">
                 Join as a GCC leader
-              </FormButton>
+              </GcButton>
             </div>
           </div>
         </div>
@@ -356,9 +356,10 @@ const GccConnect = () => (
     </section>
 
     {/* Closing call to action */}
-    <section id="host" className={cn(pageX, sectionY)}>
+    <section className={cn(pageX, sectionY)}>
       <div className={cn(column, "flex flex-wrap gap-6")}>
         <CtaCard
+          id="host"
           surface="subtle"
           eyebrow="For companies that sell to GCCs"
           title="Host a roundtable"
@@ -369,6 +370,7 @@ const GccConnect = () => (
           </FormButton>
         </CtaCard>
         <CtaCard
+          id="join"
           surface="subtle"
           eyebrow="For GCC leaders"
           title="Join a room of peers"

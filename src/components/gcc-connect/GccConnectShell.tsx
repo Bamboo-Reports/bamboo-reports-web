@@ -44,16 +44,16 @@ const useHeaderHeight = () => {
 
 type FormLinks = {
   /**
-   * The page has its own host and RSVP forms (#host and #rsvp), so the bar
-   * links jump to them instead of opening the forms in a dialog.
+   * In-page targets for the bar's "Host a roundtable" and "Join as a GCC
+   * leader". Without them, the two open the forms in a dialog.
    */
-  inPageForms?: boolean;
+  formAnchors?: { host: string; rsvp: string };
 };
 
 const barLink = cn("cursor-pointer border-none bg-transparent p-0 py-4 text-[15px] font-medium text-ink no-underline hover:text-primary", focusRing);
 
 /** The GCC Connect section bar. Sticky under the site header on desktop; scrolls away on phones. */
-const SubNav = ({ active, inPageForms = false }: { active: GccConnectSection } & FormLinks) => {
+const SubNav = ({ active, formAnchors }: { active: GccConnectSection } & FormLinks) => {
   useHeaderHeight();
 
   return (
@@ -88,12 +88,12 @@ const SubNav = ({ active, inPageForms = false }: { active: GccConnectSection } &
           );
         })}
         <span className="ml-auto flex items-center gap-6 max-[760px]:hidden">
-          {inPageForms ? (
+          {formAnchors ? (
             <>
-              <a href="#rsvp" className={barLink}>
+              <a href={formAnchors.rsvp} className={barLink}>
                 Join as a GCC leader
               </a>
-              <GcButton href="#host" size="sm">
+              <GcButton href={formAnchors.host} size="sm">
                 Host a roundtable
               </GcButton>
             </>

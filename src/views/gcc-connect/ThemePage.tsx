@@ -63,7 +63,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
 
   return (
     // On a theme page the bar's form links go to this page's own forms.
-    <GccConnectShell active="themes" inPageForms>
+    <GccConnectShell active="themes" formAnchors={{ host: "#host", rsvp: "#rsvp" }}>
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#171717] text-white">
         {art ? (
