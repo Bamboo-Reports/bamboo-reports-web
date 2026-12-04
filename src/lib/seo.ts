@@ -58,6 +58,19 @@ const PAGE_META = {
     image: `${SITE_URL}/gcc/india-gcc-report-share-card-q2-2026.png`,
     type: "article",
   },
+  "/gcc-connect": {
+    title: "GCC Connect Roundtables for GCC Leaders | Bamboo Reports",
+    description: "Closed-door roundtables with senior leaders of India's GCCs. You host the conversation on one theme; Bamboo Reports picks and fills the room.",
+  },
+  "/gcc-connect/roundtables/h-1b-shock-or-strategic-reset": {
+    title: "H-1B Shock or Strategic Reset? | GCC Connect Roundtable",
+    description: "Highlights from our November 2025 roundtable in Bengaluru: 15 leaders on how global delivery and decision-making are being rebuilt around India.",
+    type: "article",
+  },
+  "/gcc-connect/themes/ai-coding-agents": {
+    title: "AI Coding Agents Roundtable | GCC Connect | Bamboo Reports",
+    description: "A GCC Connect roundtable for software engineering leaders on AI coding agents: where they cut delivery time, how to measure it and who owns the code.",
+  },
   "/map-your-gcc-opportunity": {
     title: "Map your India GCC opportunity | Bamboo Reports",
     description: "Map your India GCC opportunity with Bamboo Reports.",

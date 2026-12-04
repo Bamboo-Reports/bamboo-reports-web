@@ -226,6 +226,18 @@ All colors MUST be HSL.
     }
   }
 
+  /* GCC Connect pages: in-page links land below the sticky site header
+     and, on desktop, the GCC Connect bar under it. */
+  .gc-page [id] {
+    scroll-margin-top: calc(var(--gc-header-h, 0px) + 72px);
+  }
+
+  @media (max-width: 760px) {
+    .gc-page [id] {
+      scroll-margin-top: calc(var(--gc-header-h, 0px) + 16px);
+    }
+  }
+
   /* Roundtable photo strip (About page). Same movement as the trust
      logos marquee, slowed down for photographs. */
   .roundtable-strip {
