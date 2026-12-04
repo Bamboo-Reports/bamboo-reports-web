@@ -79,7 +79,7 @@ const STEPS: TimelineStep[] = [
   { label: "After", title: "The record", body: "Summary, feedback and the list of who attended" },
 ];
 
-const TESTIMONIAL_GROUPS: { host: string; city: string; quotes: { text?: string; name: string }[] }[] = [
+const TESTIMONIALS: { host: string; city: string; quotes: { text: string; name: string }[] }[] = [
   {
     host: "Thoughtworks",
     city: "Bengaluru",
@@ -110,17 +110,13 @@ const TESTIMONIAL_GROUPS: { host: string; city: string; quotes: { text?: string;
   {
     host: "Zoho",
     city: "Bengaluru",
-    // Quotes still to come from these guests. A guest shows once their quote
-    // is added, and the group once it has one.
-    quotes: [{ name: "Anoop Prakash" }, { name: "Vinod Dangi" }, { name: "Mukul Dongre" }],
+    quotes: [
+      { text: "Thank you for the invitation. I left with practical takeaways I can use right away.", name: "Anoop Prakash" },
+      { text: "An inspiring look behind the scenes at how standout campaigns come together.", name: "Vinod Dangi" },
+      { text: "High energy, sharp speakers and real insights you won't find in a blog post.", name: "Ashita Vohra" },
+    ],
   },
 ];
-
-/** Only quotes we have, so no placeholder reaches the page. */
-const TESTIMONIALS = TESTIMONIAL_GROUPS.map((group) => ({
-  ...group,
-  quotes: group.quotes.filter((quote): quote is { text: string; name: string } => Boolean(quote.text)),
-})).filter((group) => group.quotes.length);
 
 const CLIENT_LOGOS = [
   { src: img("logos/zoho"), alt: "Zoho", width: 275, height: 120, className: "h-10" },
