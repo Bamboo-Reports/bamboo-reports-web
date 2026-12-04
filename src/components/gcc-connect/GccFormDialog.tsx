@@ -2,7 +2,7 @@
 
 import type { RefObject } from "react";
 import GccConnectForm from "@/components/gcc-connect/GccConnectForm";
-import { GCC_FORMS, type GccForm } from "@/components/gcc-connect/content";
+import { GCC_FORMS, type GccForm, type ThemeOption } from "@/components/gcc-connect/content";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 type GccFormDialogProps = {
@@ -13,10 +13,11 @@ type GccFormDialogProps = {
   formKey: number;
   /** Element to return focus to when the dialog closes. */
   openerRef: RefObject<HTMLElement | null>;
+  themeOptions: ThemeOption[];
 };
 
 /** The host or RSVP form in a dialog. Loaded on demand by GccFormsProvider. */
-const GccFormDialog = ({ form, open, onOpenChange, formKey, openerRef }: GccFormDialogProps) => {
+const GccFormDialog = ({ form, open, onOpenChange, formKey, openerRef, themeOptions }: GccFormDialogProps) => {
   const { heading, lede } = GCC_FORMS[form];
 
   return (
@@ -43,8 +44,8 @@ const GccFormDialog = ({ form, open, onOpenChange, formKey, openerRef }: GccForm
           <DialogTitle className="text-title font-bold leading-[1.15] tracking-[-0.02em] text-ink">{heading}</DialogTitle>
           <DialogDescription className="text-base leading-[1.6] text-ink-soft">{lede}</DialogDescription>
         </DialogHeader>
-        <div className="px-6 py-6 sm:px-8">
-          <GccConnectForm key={formKey} form={form} />
+        <div className="min-w-0 px-6 py-6 sm:px-8">
+          <GccConnectForm key={formKey} form={form} themeOptions={themeOptions} />
         </div>
       </DialogContent>
     </Dialog>

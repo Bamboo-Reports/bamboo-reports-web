@@ -1,6 +1,7 @@
 import Link from "next/link";
 import GccConnectForm from "@/components/gcc-connect/GccConnectForm";
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import { THEME_OPTIONS } from "@/components/gcc-connect/theme-options";
 import {
   FORMATS_HREF,
   GCC_CONNECT_EMAIL,
@@ -66,7 +67,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
 
   return (
     // On a theme page the bar's form links go to this page's own forms.
-    <GccConnectShell active="themes" formAnchors={{ host: "#host", rsvp: "#rsvp" }}>
+    <GccConnectShell active="themes" themeOptions={THEME_OPTIONS} formAnchors={{ host: "#host", rsvp: "#rsvp" }}>
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#171717] text-white">
         {art ? (
@@ -152,7 +153,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
                 Seats are by invitation. Tell us who you are and we will confirm when a room is set in your city.
               </p>
             </div>
-            <GccConnectForm form="rsvp" themeCities={theme.cities} />
+            <GccConnectForm form="rsvp" themeOptions={THEME_OPTIONS} currentTheme={theme.title} themeCities={theme.cities} />
             <p className="m-0 text-sm leading-[1.6] text-[#5E6672]">
               We use your details only to invite you to GCC Connect roundtables.
             </p>
@@ -180,7 +181,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
 
           <div className={cn(formCard, "bg-white")}>
             <h2 className={formTitle}>Send a host enquiry</h2>
-            <GccConnectForm form="host" themeCities={theme.cities} />
+            <GccConnectForm form="host" themeOptions={THEME_OPTIONS} currentTheme={theme.title} themeCities={theme.cities} />
             <p className="m-0 text-sm leading-[1.6] text-[#5E6672]">
               Or write to{" "}
               <a href={`mailto:${GCC_CONNECT_EMAIL}`} className="text-primary hover:text-primary-hover">

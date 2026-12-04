@@ -1,4 +1,5 @@
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import { THEME_OPTIONS } from "@/components/gcc-connect/theme-options";
 import { FormButton } from "@/components/gcc-connect/GccForms";
 import { GCC_CONNECT_PATH, THEMES_HREF, img } from "@/components/gcc-connect/content";
 import { THEMES } from "@/components/gcc-connect/themes";
@@ -131,7 +132,7 @@ const SeatingDiagram = () => (
 );
 
 const RoundtableH1b = () => (
-  <GccConnectShell active="past">
+  <GccConnectShell active="past" themeOptions={THEME_OPTIONS}>
     {/* Hero */}
     <section className="relative overflow-hidden bg-[#171717] text-white">
       <img

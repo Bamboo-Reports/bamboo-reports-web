@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { themeHref, type Theme } from "@/components/gcc-connect/content";
+import { themeHref, type Theme, type ThemeOption } from "@/components/gcc-connect/content";
 
 /*
  * Building blocks for the GCC Connect pages. Layout, colours and structure
@@ -194,6 +194,8 @@ const themeGrid =
 
 /** The fields a theme table row shows. */
 export type ThemeRow = Pick<Theme, "slug" | "title" | "track" | "room" | "cities">;
+
+export const toThemeOption = ({ title, track }: Theme): ThemeOption => ({ title, track });
 
 export const toThemeRow = ({ slug, title, track, room, cities }: Theme): ThemeRow => ({ slug, title, track, room, cities });
 

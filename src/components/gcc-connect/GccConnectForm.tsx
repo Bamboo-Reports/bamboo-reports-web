@@ -1,8 +1,14 @@
 "use client";
 
 import { useId, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { GCC_CONNECT_EMAIL, GCC_FORMS, type GccForm } from "@/components/gcc-connect/content";
-import GccSelect from "@/components/gcc-connect/GccSelect";
+import {
+  GCC_CONNECT_EMAIL,
+  GCC_FORMS,
+  THEME_TRACKS,
+  type GccForm,
+  type ThemeOption,
+} from "@/components/gcc-connect/content";
+import GccSelect, { GccMultiSelect, type OptionGroup } from "@/components/gcc-connect/GccSelect";
 import { gcButtonClass } from "@/components/gcc-connect/ui";
 import { submitToJotform } from "@/lib/jotformSubmit";
 import { cn } from "@/lib/utils";
@@ -22,6 +28,11 @@ const FIELD = {
   room: "q56_whoDo",
   consent: "q27_researchNxts[]",
 } as const;
+// The theme fields were added to each form separately, so their names differ.
+const THEME_FIELD: Record<GccForm, { themes: string; customTheme: string }> = {
+  rsvp: { themes: "q55_themes", customTheme: "q56_customTheme" },
+  host: { themes: "q57_themes", customTheme: "q58_customTheme" },
+};
 const CONSENT_VALUE = `I Agree to Research NXT's <a target="_blank" href="${POLICY_URL}" rel="nofollow"> Policy T&C</a>`;
 
 // Dropdown options exactly as they are in each Jotform form.
@@ -39,6 +50,18 @@ const cityOptions = (form: GccForm, themeCities?: string) => {
   return [...(named.length ? named : CITIES), CITY_FALLBACK[form]];
 };
 
+/** The last theme option; picking it asks for the theme in the person's own words. */
+const CUSTOM_THEME = "Custom theme";
+
+/** The 24 themes under their track headings, then the custom option. */
+const themeGroups = (themeOptions: ThemeOption[]): OptionGroup[] => [
+  ...THEME_TRACKS.map((track) => ({
+    label: track,
+    options: themeOptions.filter((theme) => theme.track === track).map((theme) => theme.title),
+  })).filter((group) => group.options.length),
+  { label: "Something else", options: [CUSTOM_THEME] },
+];
+
 type Values = {
   firstName: string;
   lastName: string;
@@ -48,12 +71,26 @@ type Values = {
   city: string;
   format: string;
   room: string;
+  themes: string[];
+  customTheme: string;
 };
+type TextKey = Exclude<keyof Values, "themes">;
 type Errors = Partial<Record<keyof Values | "consent", string>>;
 
-const EMPTY: Values = { firstName: "", lastName: "", email: "", company: "", phone: "", city: "", format: "", room: "" };
+const emptyValues = (currentTheme?: string): Values => ({
+  firstName: "",
+  lastName: "",
+  email: "",
+  company: "",
+  phone: "",
+  city: "",
+  format: "",
+  room: "",
+  themes: currentTheme ? [currentTheme] : [],
+  customTheme: "",
+});
 
-const validate = (form: GccForm, values: Values, consent: boolean): Errors => {
+const validate = (form: GccForm, values: Values, consent: boolean, pickOne: boolean): Errors => {
   const errors: Errors = {};
   if (!values.firstName.trim()) errors.firstName = "Enter your first name.";
   if (!values.lastName.trim()) errors.lastName = "Enter your last name.";
@@ -62,6 +99,10 @@ const validate = (form: GccForm, values: Values, consent: boolean): Errors => {
   if (!values.company.trim()) errors.company = "Enter your company name.";
   if (!values.phone.trim()) errors.phone = "Enter your phone number.";
   else if (values.phone.replace(/\D/g, "").length < 7) errors.phone = "Enter a valid phone number.";
+  // In the order the fields appear, so the first error gets the focus.
+  if (!values.themes.length) errors.themes = pickOne ? "Choose a theme." : "Choose at least one theme.";
+  if (values.themes.includes(CUSTOM_THEME) && !values.customTheme.trim())
+    errors.customTheme = "Tell us the theme you have in mind.";
   if (!values.city) errors.city = "Choose a city.";
   if (form === "host" && !values.format) errors.format = "Choose a format.";
   if (!consent) errors.consent = "Please agree to the policy to continue.";
@@ -109,25 +150,45 @@ const pair = "flex flex-wrap gap-4 [&>*]:flex-[1_1_140px]";
  * the matching Jotform form (BR - RSVP or BR - Host), so submissions,
  * notifications and integrations work as they would from Jotform's page.
  */
-const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: string }) => {
+type GccConnectFormProps = {
+  form: GccForm;
+  /** Every theme, for the theme dropdown. */
+  themeOptions: ThemeOption[];
+  /**
+   * On a theme page: that theme's title and cities. The theme starts picked
+   * and only one can be chosen; elsewhere people can pick several.
+   */
+  currentTheme?: string;
+  themeCities?: string;
+};
+
+const GccConnectForm = ({ form, themeOptions, currentTheme, themeCities }: GccConnectFormProps) => {
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
-  const [values, setValues] = useState<Values>(EMPTY);
+  const [values, setValues] = useState<Values>(() => emptyValues(currentTheme));
   // Ticked by default, as on the pricing form; unticking blocks the submission.
   const [consent, setConsent] = useState(true);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const isHost = form === "host";
-  const cities = cityOptions(form, themeCities);
+  const pickOne = Boolean(currentTheme);
+  // The page's cities apply while its own theme is picked; any other theme offers every city.
+  const citiesFor = (themes: string[]) =>
+    cityOptions(form, currentTheme && themes[0] === currentTheme ? themeCities : undefined);
+  const cities = citiesFor(values.themes);
+  const groups = themeGroups(themeOptions);
+
+  const set = <K extends keyof Values>(key: K, value: Values[K]) => {
+    setValues((current) => ({ ...current, [key]: value }));
+    if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
+  };
 
   const update =
-    (key: keyof Values) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const value = event.target.value;
-      setValues((current) => ({ ...current, [key]: value }));
-      if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
+    (key: TextKey) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      set(key, event.target.value);
     };
 
-  const control = (key: keyof Values) => ({
+  const control = (key: TextKey) => ({
     id: id(key),
     name: key,
     value: values[key],
@@ -137,16 +198,19 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
     className: controlClass(Boolean(errors[key])),
   });
 
+  const pickThemes = (themes: string[]) => {
+    set("themes", themes);
+    // Clear a city the newly picked theme doesn't run in.
+    if (values.city && !citiesFor(themes).includes(values.city)) set("city", "");
+  };
+
   const select = (key: "city" | "format", placeholder: string, options: string[]) => (
     <GccSelect
       id={id(key)}
       value={values[key]}
-      onValueChange={(value) => {
-        setValues((current) => ({ ...current, [key]: value }));
-        if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
-      }}
+      onValueChange={(value) => set(key, value)}
       placeholder={placeholder}
-      options={options}
+      groups={[{ options }]}
       invalid={Boolean(errors[key])}
       describedBy={errors[key] ? `${id(key)}-error` : undefined}
       className={controlClass(Boolean(errors[key]))}
@@ -155,7 +219,7 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const found = validate(form, values, consent);
+    const found = validate(form, values, consent, pickOne);
     setErrors(found);
     const firstInvalid = Object.keys(found)[0];
     if (firstInvalid) {
@@ -173,6 +237,9 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
         [FIELD.phone]: values.phone.trim(),
         [FIELD.city]: values.city,
         ...(isHost ? { [FIELD.format]: values.format, [FIELD.room]: values.room.trim() } : {}),
+        // One title per line in Jotform's long text field.
+        [THEME_FIELD[form].themes]: values.themes.join("\n"),
+        [THEME_FIELD[form].customTheme]: values.themes.includes(CUSTOM_THEME) ? values.customTheme.trim() : "",
         [FIELD.consent]: CONSENT_VALUE,
       });
       setStatus("sent");
@@ -217,6 +284,36 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
           <input {...control("phone")} type="tel" inputMode="tel" autoComplete="tel" />
         </Field>
       </div>
+      <Field id={id("themes")} label={pickOne ? "Theme" : "Themes"} error={errors.themes}>
+        {pickOne ? (
+          <GccSelect
+            id={id("themes")}
+            value={values.themes[0] ?? ""}
+            onValueChange={(theme) => pickThemes([theme])}
+            placeholder="Choose a theme"
+            groups={groups}
+            invalid={Boolean(errors.themes)}
+            describedBy={errors.themes ? `${id("themes")}-error` : undefined}
+            className={controlClass(Boolean(errors.themes))}
+          />
+        ) : (
+          <GccMultiSelect
+            id={id("themes")}
+            values={values.themes}
+            onValuesChange={pickThemes}
+            placeholder="Choose one or more themes"
+            groups={groups}
+            invalid={Boolean(errors.themes)}
+            describedBy={errors.themes ? `${id("themes")}-error` : undefined}
+            className={controlClass(Boolean(errors.themes))}
+          />
+        )}
+      </Field>
+      {values.themes.includes(CUSTOM_THEME) ? (
+        <Field id={id("customTheme")} label="Which theme do you have in mind?" error={errors.customTheme}>
+          <input {...control("customTheme")} placeholder="For example, GCC talent in tier-2 cities" />
+        </Field>
+      ) : null}
       {isHost ? (
         <>
           {/* One per row: side by side, the long format names don't fit. */}

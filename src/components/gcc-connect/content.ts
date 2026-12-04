@@ -31,6 +31,9 @@ export type ThemeTrack = "AI" | "Industry" | "Engineering" | "City" | "Operation
 
 export const THEME_TRACKS: ThemeTrack[] = ["AI", "Industry", "Engineering", "City", "Operations"];
 
+/** What the forms' theme dropdown needs: a theme's title and track, without its page copy. */
+export type ThemeOption = { title: string; track: ThemeTrack };
+
 export type Theme = {
   number: number;
   /** URL segment under /gcc-connect/themes. */

@@ -8,6 +8,7 @@ import {
   GCC_CONNECT_PATH,
   H1B_ROUNDTABLE_PATH,
   THEMES_HREF,
+  type ThemeOption,
 } from "@/components/gcc-connect/content";
 import { FormButton, GccFormsProvider } from "@/components/gcc-connect/GccForms";
 import { GcButton, focusRing, pageX } from "@/components/gcc-connect/ui";
@@ -116,10 +117,16 @@ const SubNav = ({ active, formAnchors }: { active: GccConnectSection } & FormLin
 /** Site header, the GCC Connect bar, the page, then the site footer. */
 const GccConnectShell = ({
   active,
+  themeOptions,
   children,
   ...formLinks
-}: { active: GccConnectSection; children: ReactNode } & FormLinks) => (
-  <GccFormsProvider>
+}: {
+  active: GccConnectSection;
+  /** Every theme, for the forms' theme dropdown (THEME_OPTIONS). */
+  themeOptions: ThemeOption[];
+  children: ReactNode;
+} & FormLinks) => (
+  <GccFormsProvider themeOptions={themeOptions}>
     <div className="gc-page flex min-h-screen flex-col bg-white text-base leading-[1.6] text-ink">
       <Header />
       <SubNav active={active} {...formLinks} />

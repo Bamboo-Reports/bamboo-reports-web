@@ -1,5 +1,6 @@
 import { CalSchedulingButton } from "@/components/CalSchedulingButton";
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import { THEME_OPTIONS } from "@/components/gcc-connect/theme-options";
 import { FormButton } from "@/components/gcc-connect/GccForms";
 import ThemeExplorer from "@/components/gcc-connect/ThemeExplorer";
 import { H1B_ROUNDTABLE_PATH, img } from "@/components/gcc-connect/content";
@@ -127,7 +128,7 @@ const CLIENT_LOGOS = [
 ];
 
 const GccConnect = () => (
-  <GccConnectShell active="roundtables" formAnchors={{ host: "#themes", rsvp: "#themes" }}>
+  <GccConnectShell active="roundtables" themeOptions={THEME_OPTIONS} formAnchors={{ host: "#themes", rsvp: "#themes" }}>
     {/* Hero */}
     <section className="relative overflow-hidden bg-[#171717] text-white">
       <img

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { createContext, useContext, useRef, useState, type ReactNode } from "react";
-import type { GccForm } from "@/components/gcc-connect/content";
+import type { GccForm, ThemeOption } from "@/components/gcc-connect/content";
 import { ArrowIcon, gcButtonClass, type GcButtonStyle } from "@/components/gcc-connect/ui";
 
 const GccFormDialog = dynamic(() => import("@/components/gcc-connect/GccFormDialog"), { ssr: false });
@@ -16,7 +16,7 @@ const useOpenGccForm = () => {
 };
 
 /** Lets any button on a GCC Connect page open the host or RSVP form in a dialog. */
-export const GccFormsProvider = ({ children }: { children: ReactNode }) => {
+export const GccFormsProvider = ({ themeOptions, children }: { themeOptions: ThemeOption[]; children: ReactNode }) => {
   const [form, setForm] = useState<GccForm>("host");
   const [isOpen, setIsOpen] = useState(false);
   // Bumped on every open so the form always starts fresh.
@@ -35,7 +35,7 @@ export const GccFormsProvider = ({ children }: { children: ReactNode }) => {
       {children}
       {/* Mounted on first open, so the dialog and form code only load when asked for. */}
       {openCount > 0 ? (
-        <GccFormDialog form={form} open={isOpen} onOpenChange={setIsOpen} formKey={openCount} openerRef={openerRef} />
+        <GccFormDialog form={form} open={isOpen} onOpenChange={setIsOpen} formKey={openCount} openerRef={openerRef} themeOptions={themeOptions} />
       ) : null}
     </GccFormsContext.Provider>
   );
