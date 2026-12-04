@@ -1,9 +1,11 @@
+import { CalSchedulingButton } from "@/components/CalSchedulingButton";
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
 import { FormButton } from "@/components/gcc-connect/GccForms";
 import ThemeExplorer from "@/components/gcc-connect/ThemeExplorer";
 import { H1B_ROUNDTABLE_PATH, img } from "@/components/gcc-connect/content";
 import { THEMES } from "@/components/gcc-connect/themes";
 import {
+  ArrowIcon,
   CtaCard,
   Dash,
   GcButton,
@@ -11,6 +13,7 @@ import {
   Timeline,
   column,
   eyebrowClass,
+  gcButtonClass,
   h1Class,
   h2Class,
   heroHighlight,
@@ -124,7 +127,7 @@ const CLIENT_LOGOS = [
 ];
 
 const GccConnect = () => (
-  <GccConnectShell active="roundtables" formAnchors={{ host: "#host", rsvp: "#join" }}>
+  <GccConnectShell active="roundtables" formAnchors={{ host: "#themes", rsvp: "#themes" }}>
     {/* Hero */}
     <section className="relative overflow-hidden bg-[#171717] text-white">
       <img
@@ -150,10 +153,10 @@ const GccConnect = () => (
               conversation. We fill the room.
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
-              <GcButton href="#host" size="lg" arrow>
+              <GcButton href="#themes" size="lg" arrow>
                 Host a roundtable
               </GcButton>
-              <GcButton href="#join" variant="outlineLight" size="lg">
+              <GcButton href="#themes" variant="outlineLight" size="lg">
                 Join as a GCC leader
               </GcButton>
             </div>
@@ -355,30 +358,20 @@ const GccConnect = () => (
       </div>
     </section>
 
-    {/* Closing call to action */}
+    {/* Closing call to action: a call for anyone unsure where to start, or after a theme of their own */}
     <section className={cn(pageX, sectionY)}>
-      <div className={cn(column, "flex flex-wrap gap-6")}>
+      <div className={column}>
         <CtaCard
-          id="host"
+          id="talk"
           surface="subtle"
-          eyebrow="For companies that sell to GCCs"
-          title="Host a roundtable"
-          body="Tell us the leaders you want to meet. We will come back with themes, cities and a plan."
+          eyebrow="Not sure where to start?"
+          title="Need a custom theme, or not sure which room fits?"
+          body="Schedule a call with us. We will talk through what you have in mind and shape a roundtable around it."
         >
-          <FormButton form="host" arrow>
-            Send a host enquiry
-          </FormButton>
-        </CtaCard>
-        <CtaCard
-          id="join"
-          surface="subtle"
-          eyebrow="For GCC leaders"
-          title="Join a room of peers"
-          body="Tell us your role, your city and the topics you care about. We will invite you when a room fits."
-        >
-          <FormButton form="rsvp" variant="blue" arrow>
-            RSVP for 2027
-          </FormButton>
+          <CalSchedulingButton className={gcButtonClass({})}>
+            Schedule a call
+            <ArrowIcon />
+          </CalSchedulingButton>
         </CtaCard>
       </div>
     </section>
