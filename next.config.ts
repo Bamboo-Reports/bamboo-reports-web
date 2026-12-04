@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   // server runtime. Redirects therefore live in public/_redirects.
   output: "export",
   images: { unoptimized: true },
+  experimental: {
+    agentUpgrade: "security",
+  },
 };
 
 export default nextConfig;
