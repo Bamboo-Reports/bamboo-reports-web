@@ -2,6 +2,7 @@
 
 import { useId, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { GCC_CONNECT_EMAIL, GCC_FORMS, type GccForm } from "@/components/gcc-connect/content";
+import GccSelect from "@/components/gcc-connect/GccSelect";
 import { gcButtonClass } from "@/components/gcc-connect/ui";
 import { submitToJotform } from "@/lib/jotformSubmit";
 import { cn } from "@/lib/utils";
@@ -120,7 +121,7 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
   const cities = cityOptions(form, themeCities);
 
   const update =
-    (key: keyof Values) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    (key: keyof Values) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const value = event.target.value;
       setValues((current) => ({ ...current, [key]: value }));
       if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
@@ -135,6 +136,22 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
     "aria-describedby": errors[key] ? `${id(key)}-error` : undefined,
     className: controlClass(Boolean(errors[key])),
   });
+
+  const select = (key: "city" | "format", placeholder: string, options: string[]) => (
+    <GccSelect
+      id={id(key)}
+      value={values[key]}
+      onValueChange={(value) => {
+        setValues((current) => ({ ...current, [key]: value }));
+        if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
+      }}
+      placeholder={placeholder}
+      options={options}
+      invalid={Boolean(errors[key])}
+      describedBy={errors[key] ? `${id(key)}-error` : undefined}
+      className={controlClass(Boolean(errors[key]))}
+    />
+  );
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -202,36 +219,20 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
       </div>
       {isHost ? (
         <>
-          <div className={pair}>
-            <Field id={id("city")} label="City" error={errors.city}>
-              <select {...control("city")}>
-                <option value="">Choose a city</option>
-                {cities.map((city) => (
-                  <option key={city}>{city}</option>
-                ))}
-              </select>
-            </Field>
-            <Field id={id("format")} label="Format" error={errors.format}>
-              <select {...control("format")}>
-                <option value="">Choose a format</option>
-                {FORMATS.map((format) => (
-                  <option key={format}>{format}</option>
-                ))}
-              </select>
-            </Field>
-          </div>
+          {/* One per row: side by side, the long format names don't fit. */}
+          <Field id={id("city")} label="City" error={errors.city}>
+            {select("city", "Choose a city", cities)}
+          </Field>
+          <Field id={id("format")} label="Format" error={errors.format}>
+            {select("format", "Choose a format", FORMATS)}
+          </Field>
           <Field id={id("room")} label="Who do you want in the room?" error={errors.room}>
             <textarea {...control("room")} rows={3} className={cn(controlClass(false), "min-h-24")} />
           </Field>
         </>
       ) : (
         <Field id={id("city")} label="City" error={errors.city}>
-          <select {...control("city")}>
-            <option value="">Choose a city</option>
-            {cities.map((city) => (
-              <option key={city}>{city}</option>
-            ))}
-          </select>
+          {select("city", "Choose a city", cities)}
         </Field>
       )}
 
