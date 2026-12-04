@@ -9,7 +9,7 @@ import {
   MetaItem,
   Timeline,
   column,
-  eyebrowClass,
+  Eyebrow,
   h1Class,
   h2Class,
   heroHighlight,
@@ -72,10 +72,10 @@ const FORMAT_TONES = {
 } as const;
 
 const STEPS: TimelineStep[] = [
-  { label: "Week 1", title: "Agree the plan", body: "Theme, city, date, accounts" },
+  { label: "Week 1", title: "Agree the plan", body: "Theme, city, date and the accounts you want at the table" },
   { label: "Weeks 1 to 3", title: "Build the guest list", body: "We pick and check every leader against the theme" },
   { label: "Weeks 3 to 5", title: "Invite and confirm", body: "Email, LinkedIn and WhatsApp, with follow-ups to the day before" },
-  { label: "Week 5", title: "The roundtable", body: "Event day", highlight: true },
+  { label: "Week 5", title: "The roundtable", body: "One theme, one table, and the leaders you asked for", highlight: true },
   { label: "After", title: "The record", body: "Summary, feedback and the list of who attended" },
 ];
 
@@ -110,10 +110,17 @@ const TESTIMONIAL_GROUPS: { host: string; city: string; quotes: { text?: string;
   {
     host: "Zoho",
     city: "Bengaluru",
-    // Quotes still to come from these guests; the design shows a placeholder.
+    // Quotes still to come from these guests. A guest shows once their quote
+    // is added, and the group once it has one.
     quotes: [{ name: "Anoop Prakash" }, { name: "Vinod Dangi" }, { name: "Mukul Dongre" }],
   },
 ];
+
+/** Only quotes we have, so no placeholder reaches the page. */
+const TESTIMONIALS = TESTIMONIAL_GROUPS.map((group) => ({
+  ...group,
+  quotes: group.quotes.filter((quote): quote is { text: string; name: string } => Boolean(quote.text)),
+})).filter((group) => group.quotes.length);
 
 const CLIENT_LOGOS = [
   { src: img("logos/zoho"), alt: "Zoho", width: 275, height: 120, className: "h-10" },
@@ -268,8 +275,8 @@ const GccConnect = () => (
         />
         <div className="flex flex-wrap gap-x-16 gap-y-6">
           <div className="min-w-0 flex-[1_1_380px]">
-            <div className={eyebrowClass}>Our own roundtable</div>
-            <h2 className={cn(h2Class, "mt-2")}>H-1B shock or strategic reset?</h2>
+            <Eyebrow>Our own roundtable</Eyebrow>
+            <h2 className={cn(h2Class, "mt-4")}>H-1B shock or strategic reset?</h2>
           </div>
           <div className="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-6">
             <p className="m-0 text-lg leading-relaxed text-ink-soft">
@@ -300,16 +307,14 @@ const GccConnect = () => (
             </p>
           </div>
           <div className="flex flex-wrap items-start gap-x-8 gap-y-10">
-            {TESTIMONIAL_GROUPS.map((group) => (
+            {TESTIMONIALS.map((group) => (
               <div key={`${group.host}-${group.city}`} className="min-w-0 flex-[1_1_230px]">
                 <h3 className="m-0 border-t-2 border-ink py-4 text-lg font-bold leading-[1.3] tracking-[-0.01em]">
                   {group.host} <span className="font-medium text-[#5E6672]">{group.city}</span>
                 </h3>
                 {group.quotes.map((quote) => (
                   <figure key={quote.name} className="m-0 flex flex-col gap-3 border-t border-line py-5">
-                    <blockquote className={cn("m-0 text-base leading-[1.5]", quote.text ? "text-ink" : "text-[#5E6672]")}>
-                      {quote.text ? `“${quote.text}”` : "[Testimonial to come]"}
-                    </blockquote>
+                    <blockquote className="m-0 text-base leading-[1.5] text-ink">“{quote.text}”</blockquote>
                     <figcaption className="flex items-center gap-2 text-sm font-semibold text-ink-soft">
                       <Dash />
                       {quote.name}

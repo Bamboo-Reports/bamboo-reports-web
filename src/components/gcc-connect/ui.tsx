@@ -23,6 +23,18 @@ export const h1Class = cn(h1Base, "text-display-sm");
 export const h2Class = "m-0 text-balance text-headline font-display-soft text-ink";
 export const ledeClass = "m-0 text-lg leading-relaxed text-ink-soft";
 export const eyebrowClass = "text-sm font-semibold text-[#5E6672]";
+/**
+ * A section's opening label, in the site's own style (as SectionHeading):
+ * an orange tick, the label in blue, and a dotted rule out to the edge.
+ */
+export const Eyebrow = ({ as: Tag = "p", className, children }: { as?: "p" | "figcaption"; className?: string; children: ReactNode }) => (
+  <Tag className={cn("m-0 flex items-center gap-3 text-sm font-semibold text-primary", className)}>
+    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-[1px] bg-accent" />
+    {children}
+    <span aria-hidden="true" className="rule-ticks h-px min-w-8 flex-1" />
+  </Tag>
+);
+
 /** The orange highlight inside dark-hero headlines. */
 export const heroHighlight = "text-[#FFA940]";
 
@@ -216,47 +228,16 @@ export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; classNam
             className={cn(
               themeGrid,
               focusRing,
-              "items-center border-t border-line py-5 text-ink no-underline transition-colors duration-150 hover:bg-[#F2F5F8] hover:text-ink",
+              "relative items-center border-t border-line py-5 text-ink no-underline transition-colors duration-150 hover:bg-[#F2F5F8] hover:text-ink max-[760px]:pr-14",
             )}
           >
             <span className="text-base font-semibold leading-[1.35]">{theme.title}</span>
             <span className="text-base text-ink-soft">{theme.room}</span>
             <span className="text-base text-ink-soft">{theme.cities}</span>
-            <ArrowIcon className="size-5 text-primary" />
+            <ArrowIcon className="size-5 text-primary max-[760px]:absolute max-[760px]:right-6 max-[760px]:top-1/2 max-[760px]:-translate-y-1/2" />
           </Link>
         </li>
       ))}
     </ul>
-  </div>
-);
-
-/** A rounded card with an eyebrow, title, one line and its buttons; used in the closing call to action. */
-export const CtaCard = ({
-  id,
-  eyebrow,
-  title,
-  body,
-  surface,
-  children,
-}: {
-  /** Anchor target, so buttons higher up the page can scroll to this card. */
-  id?: string;
-  eyebrow: string;
-  title: string;
-  body: string;
-  surface: "white" | "subtle";
-  children: ReactNode;
-}) => (
-  <div
-    id={id}
-    className={cn(
-      "flex min-w-0 flex-[1_1_400px] flex-col items-start gap-4 rounded-[24px] p-8 sm:p-10",
-      surface === "white" ? "bg-white" : "bg-[#F2F5F8]",
-    )}
-  >
-    <div className={eyebrowClass}>{eyebrow}</div>
-    <h2 className="m-0 text-balance text-figure-sm font-display-soft text-ink">{title}</h2>
-    <p className="m-0 max-w-[440px] text-lg leading-relaxed text-ink-soft">{body}</p>
-    <div className="mt-3 flex flex-wrap gap-3">{children}</div>
   </div>
 );

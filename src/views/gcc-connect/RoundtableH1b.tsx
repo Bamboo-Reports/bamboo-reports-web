@@ -2,7 +2,7 @@ import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
 import { ScheduleCallSection } from "@/components/gcc-connect/ScheduleCall";
 import { GCC_CONNECT_PATH, THEMES_HREF, img } from "@/components/gcc-connect/content";
 import {
-  Dash,
+  Eyebrow,
   GcButton,
   HeroBreadcrumb,
   MetaStrip,
@@ -181,10 +181,7 @@ const RoundtableH1b = () => (
       <div className={cn(column, "flex flex-col gap-16")}>
         <figure className="m-0 flex flex-wrap items-end gap-x-16 gap-y-8">
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
-            <figcaption className="flex items-center gap-2 text-sm font-semibold text-[#5E6672]">
-              <Dash />
-              <span>Heard at the table</span>
-            </figcaption>
+            <Eyebrow as="figcaption">Heard at the table</Eyebrow>
             <blockquote className="m-0 max-w-[800px] text-display-sm font-display text-ink">
               “This is not outsourcing shock. It is <span className="text-primary">intelligent insourcing.</span>”
             </blockquote>
@@ -212,8 +209,13 @@ const RoundtableH1b = () => (
 
     {/* Photo mosaic */}
     <section className={cn(pageX, "pb-20 sm:pb-28")}>
-      <div className={cn(column, "grid auto-rows-[232px] grid-cols-12 gap-4")}>
-        {MOSAIC.map((photo) => (
+      <div
+        className={cn(
+          column,
+          "grid auto-rows-[232px] grid-cols-12 gap-4 max-[760px]:auto-rows-[148px] max-[760px]:grid-cols-2 max-[760px]:gap-3",
+        )}
+      >
+        {MOSAIC.map((photo, index) => (
           <img
             key={photo.photo}
             src={img(photo.photo)}
@@ -223,7 +225,14 @@ const RoundtableH1b = () => (
             loading="lazy"
             decoding="async"
             className={cn(
-              "block size-full min-h-0 rounded-2xl object-cover max-[760px]:!col-[1/-1] max-[760px]:!row-auto",
+              "block size-full min-h-0 rounded-2xl object-cover",
+              // On phones: the lead photo large across both columns, the rest in
+              // pairs, and an odd one out across both.
+              index === 0
+                ? "max-[760px]:!col-span-2 max-[760px]:!row-span-2"
+                : index === MOSAIC.length - 1 && MOSAIC.length % 2 === 0
+                  ? "max-[760px]:!col-span-2 max-[760px]:!row-auto"
+                  : "max-[760px]:!col-auto max-[760px]:!row-auto",
               photo.place,
               photo.position ?? "object-center",
             )}

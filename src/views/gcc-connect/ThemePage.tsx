@@ -18,6 +18,7 @@ import {
   ThemeTable,
   Timeline,
   column,
+  Eyebrow,
   eyebrowClass,
   focusRing,
   h1Base,
@@ -147,7 +148,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
         <div className={cn(column, "flex flex-wrap items-center gap-x-16 gap-y-14")}>
           <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-10">
             <div className="flex flex-col items-start gap-4">
-              <div className={eyebrowClass}>For companies that sell to GCCs</div>
+              <Eyebrow className="self-stretch">For companies that sell to GCCs</Eyebrow>
               <h2 className={h2Class}>Host this room</h2>
               <p className={cn(ledeClass, "max-w-[560px]")}>{theme.hostPitch}</p>
               <GcButton href={FORMATS_HREF} variant="outline" arrow className="mt-2">

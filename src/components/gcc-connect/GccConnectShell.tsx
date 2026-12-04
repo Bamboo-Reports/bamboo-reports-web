@@ -68,7 +68,7 @@ const SubNav = ({
     >
       <nav
         aria-label="GCC Connect"
-        className="mx-auto flex w-full max-w-page flex-wrap px-gutter lg:px-8 items-center gap-x-8 gap-y-1 max-[760px]:flex-nowrap max-[760px]:overflow-x-auto max-[760px]:whitespace-nowrap max-[760px]:[scrollbar-width:none]"
+        className="mx-auto flex w-full max-w-page flex-wrap px-gutter lg:px-8 items-center gap-x-8 gap-y-1 max-[760px]:flex-nowrap max-[760px]:overflow-x-auto max-[760px]:whitespace-nowrap max-[760px]:pr-12 max-[760px]:[mask-image:linear-gradient(to_right,#000_calc(100%-48px),transparent)] max-[760px]:[scrollbar-width:none]"
       >
         <span className="mr-2 py-4 text-sm font-bold">GCC Connect</span>
         {LINKS.map((link) => {

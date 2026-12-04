@@ -90,7 +90,7 @@ const GccSelect = ({
       aria-describedby={describedBy}
       className={cn(className, triggerClass, "data-[placeholder]:text-[#5E6672]")}
     >
-      <span className="min-w-0 flex-1 truncate">
+      <span className="line-clamp-2 min-w-0 flex-1">
         <Select.Value placeholder={placeholder} />
       </span>
       <Select.Icon asChild>
