@@ -38,9 +38,9 @@ const GccFormDialog = ({ form, open, onOpenChange, formKey, openerRef }: GccForm
         }}
       >
         <DialogHeader className="space-y-2 border-b border-line px-6 pb-5 pt-6 text-left sm:px-8 sm:text-left">
-          <p className="text-[15px] font-semibold text-[#5E6672]">GCC Connect</p>
-          <DialogTitle className="text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-ink">{heading}</DialogTitle>
-          <DialogDescription className="text-[16px] leading-[1.6] text-ink-soft">{lede}</DialogDescription>
+          <p className="text-sm font-semibold text-[#5E6672]">GCC Connect</p>
+          <DialogTitle className="text-title font-bold leading-[1.15] tracking-[-0.02em] text-ink">{heading}</DialogTitle>
+          <DialogDescription className="text-base leading-[1.6] text-ink-soft">{lede}</DialogDescription>
         </DialogHeader>
         <div className="px-6 py-6 sm:px-8">
           <GccConnectForm key={formKey} form={form} />

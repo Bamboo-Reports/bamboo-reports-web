@@ -30,7 +30,7 @@ const ThemeExplorer = ({ themes }: { themes: ThemeRow[] }) => {
               aria-pressed={on}
               onClick={() => setFilter(option)}
               className={cn(
-                "min-h-11 cursor-pointer rounded-full border-none px-5 text-[15px] font-semibold",
+                "min-h-11 cursor-pointer rounded-full border-none px-5 text-sm font-semibold",
                 focusRing,
                 on
                   ? "bg-ink text-white shadow-[inset_0_0_0_1px_var(--ink)]"
@@ -41,7 +41,7 @@ const ThemeExplorer = ({ themes }: { themes: ThemeRow[] }) => {
             </button>
           );
         })}
-        <span aria-live="polite" className="ml-auto text-[15px] tabular-nums text-[#5E6672]">
+        <span aria-live="polite" className="ml-auto text-sm tabular-nums text-[#5E6672]">
           {rows.length} of {themes.length} themes
         </span>
       </div>

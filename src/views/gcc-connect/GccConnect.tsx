@@ -139,13 +139,13 @@ const GccConnect = () => (
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,23,23,0.95)_0%,rgba(23,23,23,0.84)_36%,rgba(23,23,23,0.3)_70%,rgba(23,23,23,0.12)_100%)] max-[760px]:!bg-[rgba(23,23,23,0.76)]"
       />
-      <div className={cn(pageX, "relative pb-[152px] pt-[144px] max-[760px]:!pb-20 max-[760px]:!pt-[72px]")}>
+      <div className={cn(pageX, "relative py-20 sm:py-28")}>
         <div className={column}>
           <div className="flex max-w-[660px] flex-col gap-6">
-            <h1 className={cn(h1Class, "text-[64px]")}>
+            <h1 className={h1Class}>
               Closed-door roundtables with <span className={heroHighlight}>India’s GCC leaders</span>
             </h1>
-            <p className="m-0 max-w-[540px] text-[20px] leading-[1.55] text-[#E4E7EB]">
+            <p className="m-0 max-w-[540px] text-lg leading-[1.55] text-[#E4E7EB]">
               One theme, one table, and the senior leaders who run global capability centres in India. You host the
               conversation. We fill the room.
             </p>
@@ -164,7 +164,7 @@ const GccConnect = () => (
 
     {/* What a roundtable is */}
     <section className={cn(pageX, sectionY)}>
-      <div className={cn(column, "flex flex-wrap items-center gap-x-[72px] gap-y-14")}>
+      <div className={cn(column, "flex flex-wrap items-center gap-x-16 gap-y-14")}>
         <img
           src={img("leaders-mid-discussion")}
           alt="Two leaders mid-discussion at a roundtable"
@@ -181,8 +181,8 @@ const GccConnect = () => (
           <dl className="m-0 border-b border-[#C5CED8]">
             {PRINCIPLES.map((item) => (
               <div key={item.title} className="flex flex-wrap gap-x-6 gap-y-1 border-t border-[#C5CED8] py-5">
-                <dt className="flex-[0_0_168px] text-[19px] font-bold">{item.title}</dt>
-                <dd className="m-0 flex-[1_1_260px] text-[17px] text-ink-soft">{item.body}</dd>
+                <dt className="flex-[0_0_168px] text-base font-bold">{item.title}</dt>
+                <dd className="m-0 flex-[1_1_260px] text-base text-ink-soft">{item.body}</dd>
               </div>
             ))}
           </dl>
@@ -202,12 +202,12 @@ const GccConnect = () => (
             const tone = FORMAT_TONES[format.tone];
             return (
               <div key={format.title} className={cn("flex flex-col gap-2.5 rounded-[20px] p-8", tone.card)}>
-                <div className={cn("text-[14px] font-semibold", tone.label)}>{format.label}</div>
-                <h3 className="m-0 text-[26px] font-bold leading-[1.2] tracking-[-0.015em]">{format.title}</h3>
-                <p className={cn("m-0 mb-3 text-[17px] leading-[1.6]", tone.body)}>{format.summary}</p>
+                <div className={cn("text-sm font-semibold", tone.label)}>{format.label}</div>
+                <h3 className="m-0 text-title font-bold leading-[1.2] tracking-[-0.015em]">{format.title}</h3>
+                <p className={cn("m-0 mb-3 text-base leading-[1.6]", tone.body)}>{format.summary}</p>
                 <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                   {format.items.map((item) => (
-                    <li key={item} className={cn("flex gap-2.5 text-[16px] leading-[1.45]", tone.body)}>
+                    <li key={item} className={cn("flex gap-2.5 text-base leading-[1.45]", tone.body)}>
                       <span
                         aria-hidden="true"
                         className={cn("mt-[3px] inline-flex size-5 flex-none items-center justify-center rounded-full", tone.tick)}
@@ -228,14 +228,14 @@ const GccConnect = () => (
           <FormButton form="host" arrow>
             Ask about a format
           </FormButton>
-          <span className="text-[16px] text-[#5E6672]">We quote each roundtable once the theme and city are set.</span>
+          <span className="text-base text-[#5E6672]">We quote each roundtable once the theme and city are set.</span>
         </div>
       </div>
     </section>
 
     {/* How it runs */}
     <section id="how" className={cn(pageX, sectionY)}>
-      <div className={cn(column, "flex flex-wrap items-center gap-x-[72px] gap-y-14")}>
+      <div className={cn(column, "flex flex-wrap items-center gap-x-16 gap-y-14")}>
         <div className="flex min-w-0 flex-[1.2_1_480px] flex-col gap-10">
           <div className="flex flex-col gap-4">
             <h2 className={h2Class}>Five weeks from agreement to the roundtable</h2>
@@ -276,7 +276,7 @@ const GccConnect = () => (
             <h2 className={cn(h2Class, "mt-2")}>H-1B shock or strategic reset?</h2>
           </div>
           <div className="flex min-w-0 flex-[1_1_420px] flex-col items-start gap-6">
-            <p className="m-0 text-[18px] leading-[1.6] text-ink-soft">
+            <p className="m-0 text-lg leading-relaxed text-ink-soft">
               Leaders across marketing, strategy, sales and GCC operations on how global delivery and decision-making
               are being rebuilt around India.
             </p>
@@ -299,22 +299,22 @@ const GccConnect = () => (
         <div className="flex flex-col gap-10">
           <div className="flex flex-wrap items-baseline gap-x-16 gap-y-3">
             <h2 className={cn(h2Class, "flex-[1_1_360px]")}>What guests said afterwards</h2>
-            <p className="m-0 max-w-[520px] flex-[1_1_360px] text-[18px] leading-[1.6] text-ink-soft">
+            <p className="m-0 max-w-[520px] flex-[1_1_360px] text-lg leading-relaxed text-ink-soft">
               Feedback from leaders who joined roundtables we ran for our clients.
             </p>
           </div>
           <div className="flex flex-wrap items-start gap-x-8 gap-y-10">
             {TESTIMONIAL_GROUPS.map((group) => (
               <div key={`${group.host}-${group.city}`} className="min-w-0 flex-[1_1_230px]">
-                <h3 className="m-0 border-t-2 border-ink py-4 text-[20px] font-bold leading-[1.3] tracking-[-0.01em]">
+                <h3 className="m-0 border-t-2 border-ink py-4 text-lg font-bold leading-[1.3] tracking-[-0.01em]">
                   {group.host} <span className="font-medium text-[#5E6672]">{group.city}</span>
                 </h3>
                 {group.quotes.map((quote) => (
                   <figure key={quote.name} className="m-0 flex flex-col gap-3 border-t border-line py-5">
-                    <blockquote className={cn("m-0 text-[17px] leading-[1.5]", quote.text ? "text-ink" : "text-[#5E6672]")}>
+                    <blockquote className={cn("m-0 text-base leading-[1.5]", quote.text ? "text-ink" : "text-[#5E6672]")}>
                       {quote.text ? `“${quote.text}”` : "[Testimonial to come]"}
                     </blockquote>
-                    <figcaption className="flex items-center gap-2 text-[14px] font-semibold text-ink-soft">
+                    <figcaption className="flex items-center gap-2 text-sm font-semibold text-ink-soft">
                       <Dash />
                       {quote.name}
                     </figcaption>
@@ -325,7 +325,7 @@ const GccConnect = () => (
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-14 gap-y-5 border-t border-line pt-10">
-          <span className="text-[15px] font-semibold text-[#5E6672]">We have run roundtables for</span>
+          <span className="text-sm font-semibold text-[#5E6672]">We have run roundtables for</span>
           {CLIENT_LOGOS.map((logo) => (
             <img
               key={logo.alt}

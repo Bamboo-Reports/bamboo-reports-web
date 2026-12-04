@@ -4,32 +4,33 @@ import { cn } from "@/lib/utils";
 import { themeHref, type Theme } from "@/components/gcc-connect/content";
 
 /*
- * Building blocks for the GCC Connect pages. Sizes, colours and spacing
- * follow the GCC Connect design files exactly, so they are written as
- * arbitrary values rather than mapped onto the site's fluid type scale.
+ * Building blocks for the GCC Connect pages. Layout, colours and structure
+ * follow the GCC Connect design files; type sizes, spacing and page width
+ * use the site's own scale (the same as the other marketing pages), so the
+ * pages sit at the same size as the rest of bambooreports.com.
  * Phone layout switches at 760px, as in the design.
  */
 
-/** Horizontal page padding and the centred 1168px column. */
-export const pageX = "px-[6vw]";
-export const column = "mx-auto w-full max-w-[1168px]";
-/** Section rhythm: 104px top and bottom, 64px on phones. */
-export const sectionY = "py-[104px] max-[760px]:py-16";
+/** Sections run full width; content sits in the site's page container. */
+export const pageX = "";
+export const column = "mx-auto w-full max-w-page px-gutter lg:px-8";
+/** Section rhythm, as the site's default <Section>. */
+export const sectionY = "py-20 sm:py-28";
 
-export const h1Class =
-  "m-0 text-balance font-extrabold leading-[1.04] tracking-[-0.03em] max-[760px]:!text-[40px]";
-export const h2Class =
-  "m-0 text-balance text-[44px] font-bold leading-[1.1] tracking-[-0.025em] text-ink max-[760px]:!text-[32px]";
-export const ledeClass = "m-0 text-[20px] leading-[1.55] text-ink-soft";
-export const eyebrowClass = "text-[15px] font-semibold text-[#5E6672]";
+/** Hero headline: the site's fluid display size, without a size of its own for theme pages that vary it. */
+export const h1Base = "m-0 text-balance font-display";
+export const h1Class = cn(h1Base, "text-display-sm");
+export const h2Class = "m-0 text-balance text-headline font-display-soft text-ink";
+export const ledeClass = "m-0 text-lg leading-relaxed text-ink-soft";
+export const eyebrowClass = "text-sm font-semibold text-[#5E6672]";
 /** The orange highlight inside dark-hero headlines. */
 export const heroHighlight = "text-[#FFA940]";
 
 export const ArrowIcon = ({ className }: { className?: string }) => (
   <svg
     aria-hidden="true"
-    width="18"
-    height="18"
+    width="16"
+    height="16"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -49,10 +50,11 @@ const buttonVariants = {
   outline: "bg-white text-ink shadow-[inset_0_0_0_1px_#C5CED8] hover:bg-[#F2F5F8] hover:text-ink",
 } as const;
 
+// Matches the site's <Button> sizes.
 const buttonSizes = {
-  sm: "min-h-10 px-5 text-[15px]",
-  md: "min-h-12 px-6 text-[16px]",
-  lg: "min-h-[52px] px-7 text-[17px]",
+  sm: "min-h-9 px-4 text-sm",
+  md: "min-h-11 px-5 text-sm",
+  lg: "min-h-13 px-7 text-base",
 } as const;
 
 export const focusRing =
@@ -103,8 +105,8 @@ export const GcButton = ({ href, variant, size, arrow = false, className, childr
 /** A label-over-value pair, as in the strips under each hero. */
 export const MetaItem = ({ label, value }: { label: string; value: string }) => (
   <div className="flex flex-col gap-0.5">
-    <span className="text-[14px] text-[#5E6672]">{label}</span>
-    <span className="text-[17px] font-semibold text-ink">{value}</span>
+    <span className="text-sm text-[#5E6672]">{label}</span>
+    <span className="text-base font-semibold text-ink">{value}</span>
   </div>
 );
 
@@ -123,7 +125,7 @@ export type Crumb = { label: string; href?: string };
 
 /** Breadcrumb on a dark hero. */
 export const HeroBreadcrumb = ({ items }: { items: Crumb[] }) => (
-  <nav aria-label="Breadcrumb" className="flex flex-wrap gap-x-2 text-[15px] font-medium text-[#D5DAE0]">
+  <nav aria-label="Breadcrumb" className="flex flex-wrap gap-x-2 text-sm font-medium text-[#D5DAE0]">
     {items.map((item, index) => (
       <span key={item.label} className="contents">
         {index > 0 ? (
@@ -177,9 +179,9 @@ export const Timeline = ({
             {last ? null : <span aria-hidden="true" className={cn("mt-2 w-0.5 flex-1", rule)} />}
           </div>
           <div className={last ? "pb-0" : gap}>
-            <div className="text-[14px] font-semibold text-[#5E6672]">{step.label}</div>
-            <div className="text-[20px] font-bold leading-[1.3]">{step.title}</div>
-            <div className="mt-1 text-[17px] text-ink-soft">{step.body}</div>
+            <div className="text-sm font-semibold text-[#5E6672]">{step.label}</div>
+            <div className="text-lg font-bold leading-[1.3]">{step.title}</div>
+            <div className="mt-1 text-base text-ink-soft">{step.body}</div>
           </div>
         </li>
       );
@@ -198,7 +200,7 @@ export const toThemeRow = ({ slug, title, track, room, cities }: Theme): ThemeRo
 /** The theme list: one row per theme, linking to its page, with who is in the room and where it runs. */
 export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; className?: string }) => (
   <div className={cn("overflow-hidden rounded-[20px] border border-line bg-white", className)}>
-    <div className={cn(themeGrid, "bg-[#FAFBFC] py-4 text-[14px] font-semibold text-[#5E6672] max-[760px]:hidden")}>
+    <div className={cn(themeGrid, "bg-[#FAFBFC] py-4 text-sm font-semibold text-[#5E6672] max-[760px]:hidden")}>
       <span>Theme</span>
       <span>In the room</span>
       <span>Cities</span>
@@ -215,9 +217,9 @@ export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; classNam
               "items-center border-t border-line py-5 text-ink no-underline transition-colors duration-150 hover:bg-[#F2F5F8] hover:text-ink",
             )}
           >
-            <span className="text-[18px] font-semibold leading-[1.35]">{theme.title}</span>
-            <span className="text-[16px] text-ink-soft">{theme.room}</span>
-            <span className="text-[16px] text-ink-soft">{theme.cities}</span>
+            <span className="text-base font-semibold leading-[1.35]">{theme.title}</span>
+            <span className="text-base text-ink-soft">{theme.room}</span>
+            <span className="text-base text-ink-soft">{theme.cities}</span>
             <ArrowIcon className="size-5 text-primary" />
           </Link>
         </li>
@@ -246,13 +248,13 @@ export const CtaCard = ({
   <div
     id={id}
     className={cn(
-      "flex min-w-0 flex-[1_1_400px] flex-col items-start gap-4 rounded-[24px] p-12 max-[760px]:!p-8",
+      "flex min-w-0 flex-[1_1_400px] flex-col items-start gap-4 rounded-[24px] p-8 sm:p-10",
       surface === "white" ? "bg-white" : "bg-[#F2F5F8]",
     )}
   >
     <div className={eyebrowClass}>{eyebrow}</div>
-    <h2 className={cn(h2Class, "text-[40px]")}>{title}</h2>
-    <p className="m-0 max-w-[440px] text-[18px] leading-[1.6] text-ink-soft">{body}</p>
+    <h2 className="m-0 text-balance text-figure-sm font-display-soft text-ink">{title}</h2>
+    <p className="m-0 max-w-[440px] text-lg leading-relaxed text-ink-soft">{body}</p>
     <div className="mt-3 flex flex-wrap gap-3">{children}</div>
   </div>
 );

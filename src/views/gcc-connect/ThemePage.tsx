@@ -20,7 +20,7 @@ import {
   column,
   eyebrowClass,
   focusRing,
-  h1Class,
+  h1Base,
   h2Class,
   heroHighlight,
   ledeClass,
@@ -53,8 +53,11 @@ const HOST_STEPS: TimelineStep[] = [
   },
 ];
 
-const formCard = "flex min-w-0 flex-[1_1_400px] flex-col gap-4 rounded-[24px] p-10 max-[760px]:!p-7";
-const formTitle = "text-[28px] font-bold leading-[1.15] tracking-[-0.02em]";
+// The site's display-sm curve, topping out at 52px instead of 60px.
+const smallerHeadline = "text-[clamp(2rem,1.45rem+2.5vw,3.25rem)] leading-[1.04] tracking-[-0.03em]";
+
+const formCard = "flex min-w-0 flex-[1_1_400px] flex-col gap-4 rounded-[24px] p-6 sm:p-8";
+const formTitle = "text-title font-bold leading-[1.15] tracking-[-0.02em]";
 
 /** One theme page. Every theme renders through this template from its entry in THEMES. */
 const ThemePage = ({ theme }: { theme: Theme }) => {
@@ -75,7 +78,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
             dangerouslySetInnerHTML={{ __html: art }}
           />
         ) : null}
-        <div className={cn(pageX, "relative pb-[112px] pt-24 max-[760px]:!pb-[72px] max-[760px]:!pt-16")}>
+        <div className={cn(pageX, "relative py-20 sm:py-24")}>
           <div className={column}>
             <div className="flex max-w-[700px] flex-col gap-5">
               <HeroBreadcrumb
@@ -86,18 +89,14 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
                 ]}
               />
               <h1
-                className={h1Class}
-                // Size, leading and measure vary by theme in the design; phones use 40px.
-                style={{
-                  fontSize: theme.headline.size,
-                  lineHeight: theme.headline.lineHeight,
-                  maxWidth: theme.headline.maxWidth,
-                }}
+                // Longer titles are drawn a step smaller in the design (52px, not 60px at full width).
+                className={cn(h1Base, theme.headline.size >= 60 ? "text-display-sm" : smallerHeadline)}
+                style={{ maxWidth: theme.headline.maxWidth }}
               >
                 {theme.titleLead}
                 <span className={heroHighlight}>{theme.titleHighlight}</span>
               </h1>
-              <p className="m-0 max-w-[580px] text-[20px] leading-[1.55] text-[#E4E7EB]">{theme.intro}</p>
+              <p className="m-0 max-w-[580px] text-lg leading-[1.55] text-[#E4E7EB]">{theme.intro}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <GcButton href="#host" size="lg" arrow>
                   Host this room
@@ -121,22 +120,22 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
 
       {/* What we will talk about, and the RSVP form */}
       <section id="talk" className={cn(pageX, sectionY)}>
-        <div className={cn(column, "flex flex-wrap items-start gap-x-[72px] gap-y-14")}>
+        <div className={cn(column, "flex flex-wrap items-start gap-x-16 gap-y-14")}>
           <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-8">
             <h2 className={h2Class}>What we will talk about</h2>
             <ul className="m-0 list-none border-b border-[#C5CED8] p-0">
               {theme.questions.map((item) => (
                 <li key={item.question} className="border-t border-[#C5CED8] py-7">
-                  <h3 className="m-0 text-[26px] font-semibold leading-[1.25] tracking-[-0.015em]">{item.question}</h3>
-                  <p className="m-0 mt-2 text-[18px] leading-[1.6] text-ink-soft">{item.detail}</p>
+                  <h3 className="m-0 text-title font-semibold leading-[1.25] tracking-[-0.015em]">{item.question}</h3>
+                  <p className="m-0 mt-2 text-base leading-[1.6] text-ink-soft">{item.detail}</p>
                 </li>
               ))}
             </ul>
             <figure className="m-0 mt-4 flex max-w-[600px] flex-col gap-3">
-              <blockquote className="m-0 text-[22px] font-semibold leading-[1.4] tracking-[-0.01em] text-ink">
+              <blockquote className="m-0 text-xl font-semibold leading-[1.4] tracking-[-0.01em] text-ink">
                 “{QUOTE.text}”
               </blockquote>
-              <figcaption className="flex items-start gap-2 text-[15px] text-ink-soft">
+              <figcaption className="flex items-start gap-2 text-sm text-ink-soft">
                 <Dash className="mt-2.5" />
                 <span>
                   <strong className="text-ink">{QUOTE.name}</strong>, {QUOTE.context}
@@ -149,12 +148,12 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
             <div className="flex flex-col gap-2">
               <div className={eyebrowClass}>For GCC leaders</div>
               <h2 className={formTitle}>RSVP for this theme</h2>
-              <p className="m-0 text-[16px] leading-[1.6] text-ink-soft">
+              <p className="m-0 text-base leading-[1.6] text-ink-soft">
                 Seats are by invitation. Tell us who you are and we will confirm when a room is set in your city.
               </p>
             </div>
             <GccConnectForm form="rsvp" themeCities={theme.cities} />
-            <p className="m-0 text-[14px] leading-[1.6] text-[#5E6672]">
+            <p className="m-0 text-sm leading-[1.6] text-[#5E6672]">
               We use your details only to invite you to GCC Connect roundtables.
             </p>
           </div>
@@ -163,7 +162,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
 
       {/* Host this room, and the host enquiry form */}
       <section id="host" className={cn(pageX, sectionY, "bg-[#F2F5F8]")}>
-        <div className={cn(column, "flex flex-wrap items-center gap-x-[72px] gap-y-14")}>
+        <div className={cn(column, "flex flex-wrap items-center gap-x-16 gap-y-14")}>
           <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-10">
             <div className="flex flex-col items-start gap-4">
               <div className={eyebrowClass}>For companies that sell to GCCs</div>
@@ -182,7 +181,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
           <div className={cn(formCard, "bg-white")}>
             <h2 className={formTitle}>Send a host enquiry</h2>
             <GccConnectForm form="host" themeCities={theme.cities} />
-            <p className="m-0 text-[14px] leading-[1.6] text-[#5E6672]">
+            <p className="m-0 text-sm leading-[1.6] text-[#5E6672]">
               Or write to{" "}
               <a href={`mailto:${GCC_CONNECT_EMAIL}`} className="text-primary hover:text-primary-hover">
                 {GCC_CONNECT_EMAIL}
@@ -200,7 +199,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
               <h2 className={h2Class}>More {theme.track} themes</h2>
               <Link
                 href={THEMES_HREF}
-                className={cn("py-3 text-[17px] font-semibold text-primary no-underline hover:text-primary-hover", focusRing)}
+                className={cn("py-3 text-base font-semibold text-primary no-underline hover:text-primary-hover", focusRing)}
               >
                 See all {THEMES.length} themes
               </Link>

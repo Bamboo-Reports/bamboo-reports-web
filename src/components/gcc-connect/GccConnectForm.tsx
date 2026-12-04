@@ -70,7 +70,7 @@ const validate = (form: GccForm, values: Values, consent: boolean): Errors => {
 // Field styling from the design's .fld rules.
 const controlClass = (invalid: boolean) =>
   cn(
-    "min-h-12 w-full rounded-[10px] border bg-white px-4 py-3 text-[16px] font-normal text-ink",
+    "min-h-12 w-full rounded-[10px] border bg-white px-4 py-3 text-base font-normal text-ink",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     invalid ? "border-destructive" : "border-[#C5CED8]",
   );
@@ -89,12 +89,12 @@ const Field = ({
   children: ReactNode;
 }) => (
   <div className={cn("flex min-w-0 flex-col gap-2", className)}>
-    <label htmlFor={id} className="text-[14px] font-semibold text-ink">
+    <label htmlFor={id} className="text-sm font-semibold text-ink">
       {label}
     </label>
     {children}
     {error ? (
-      <p id={`${id}-error`} className="m-0 text-[14px] leading-[1.5] text-destructive">
+      <p id={`${id}-error`} className="m-0 text-sm leading-[1.5] text-destructive">
         {error}
       </p>
     ) : null}
@@ -167,10 +167,10 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
   if (status === "sent") {
     return (
       <div role="status" className="flex flex-col gap-2 rounded-[10px] border border-[#C5CED8] bg-white px-6 py-8">
-        <p className="m-0 text-[22px] font-bold leading-[1.3] tracking-[-0.01em] text-ink">
+        <p className="m-0 text-xl font-bold leading-[1.3] tracking-[-0.01em] text-ink">
           Thanks, {values.firstName.trim()}.
         </p>
-        <p className="m-0 text-[16px] leading-[1.6] text-ink-soft">
+        <p className="m-0 text-base leading-[1.6] text-ink-soft">
           {isHost
             ? "We have your enquiry and will come back to you with themes, cities and a plan."
             : "We have your details and will invite you when a room is set in your city."}
@@ -236,7 +236,7 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
       )}
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={id("consent")} className="flex cursor-pointer items-start gap-3 text-[14px] leading-[1.5] text-ink-soft">
+        <label htmlFor={id("consent")} className="flex cursor-pointer items-start gap-3 text-sm leading-[1.5] text-ink-soft">
           <input
             id={id("consent")}
             type="checkbox"
@@ -257,14 +257,14 @@ const GccConnectForm = ({ form, themeCities }: { form: GccForm; themeCities?: st
           </span>
         </label>
         {errors.consent ? (
-          <p id={`${id("consent")}-error`} className="m-0 text-[14px] text-destructive">
+          <p id={`${id("consent")}-error`} className="m-0 text-sm text-destructive">
             {errors.consent}
           </p>
         ) : null}
       </div>
 
       {status === "failed" ? (
-        <p role="alert" className="m-0 rounded-[10px] bg-destructive/10 px-4 py-3 text-[14px] leading-[1.5] text-destructive">
+        <p role="alert" className="m-0 rounded-[10px] bg-destructive/10 px-4 py-3 text-sm leading-[1.5] text-destructive">
           We couldn&apos;t send your details. Please try again, or write to{" "}
           <a href={`mailto:${GCC_CONNECT_EMAIL}`} className="font-semibold text-destructive underline">
             {GCC_CONNECT_EMAIL}

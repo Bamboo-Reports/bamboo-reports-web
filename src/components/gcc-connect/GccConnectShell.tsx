@@ -50,7 +50,7 @@ type FormLinks = {
   formAnchors?: { host: string; rsvp: string };
 };
 
-const barLink = cn("cursor-pointer border-none bg-transparent p-0 py-4 text-[15px] font-medium text-ink no-underline hover:text-primary", focusRing);
+const barLink = cn("cursor-pointer border-none bg-transparent p-0 py-4 text-sm font-medium text-ink no-underline hover:text-primary", focusRing);
 
 /** The GCC Connect section bar. Sticky under the site header on desktop; scrolls away on phones. */
 const SubNav = ({ active, formAnchors }: { active: GccConnectSection } & FormLinks) => {
@@ -65,9 +65,9 @@ const SubNav = ({ active, formAnchors }: { active: GccConnectSection } & FormLin
     >
       <nav
         aria-label="GCC Connect"
-        className="mx-auto flex max-w-[1168px] flex-wrap items-center gap-x-8 gap-y-1 max-[760px]:flex-nowrap max-[760px]:overflow-x-auto max-[760px]:whitespace-nowrap max-[760px]:[scrollbar-width:none]"
+        className="mx-auto flex w-full max-w-page flex-wrap px-gutter lg:px-8 items-center gap-x-8 gap-y-1 max-[760px]:flex-nowrap max-[760px]:overflow-x-auto max-[760px]:whitespace-nowrap max-[760px]:[scrollbar-width:none]"
       >
-        <span className="mr-2 py-4 text-[15px] font-bold">GCC Connect</span>
+        <span className="mr-2 py-4 text-sm font-bold">GCC Connect</span>
         {LINKS.map((link) => {
           const current = link.key === active;
           return (
@@ -76,7 +76,7 @@ const SubNav = ({ active, formAnchors }: { active: GccConnectSection } & FormLin
               href={link.href}
               aria-current={current ? "page" : undefined}
               className={cn(
-                "py-4 text-[15px] text-ink no-underline transition-colors hover:text-primary",
+                "py-4 text-sm text-ink no-underline transition-colors hover:text-primary",
                 focusRing,
                 current
                   ? "font-semibold shadow-[inset_0_-2px_0_hsl(var(--accent))]"
@@ -120,7 +120,7 @@ const GccConnectShell = ({
   ...formLinks
 }: { active: GccConnectSection; children: ReactNode } & FormLinks) => (
   <GccFormsProvider>
-    <div className="gc-page flex min-h-screen flex-col bg-white text-[18px] leading-[1.6] text-ink">
+    <div className="gc-page flex min-h-screen flex-col bg-white text-base leading-[1.6] text-ink">
       <Header />
       <SubNav active={active} {...formLinks} />
       <main>{children}</main>

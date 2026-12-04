@@ -94,8 +94,8 @@ const SeatingDiagram = () => (
   <div className="overflow-x-auto py-2 max-[760px]:hidden">
     <div className="relative aspect-[2.35/1] w-full min-w-[640px]">
       <div className="absolute inset-x-[11%] inset-y-[22%] flex flex-col items-center justify-center gap-1 rounded-full bg-[#171717] text-center text-white">
-        <div className="text-[30px] font-bold leading-[1.1] tracking-[-0.02em]">15 leaders, one table</div>
-        <div className="text-[15px] text-[#C9CED6]">Hilton Bengaluru, November 2025</div>
+        <div className="text-2xl font-bold leading-[1.1] tracking-[-0.02em]">15 leaders, one table</div>
+        <div className="text-sm text-[#C9CED6]">Hilton Bengaluru, November 2025</div>
       </div>
       {PARTICIPANTS.map((person, index) => (
         <div key={person.name} className="contents">
@@ -146,13 +146,13 @@ const RoundtableH1b = () => (
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,23,23,0.16)_0,rgba(23,23,23,0.08)_210px,rgba(23,23,23,0.88)_350px,rgba(23,23,23,0.96)_100%)] max-[760px]:!bg-[linear-gradient(180deg,rgba(23,23,23,0.1)_0,rgba(23,23,23,0.1)_130px,#171717_290px)]"
       />
-      <div className={cn(pageX, "relative pb-16 pt-[360px] max-[760px]:!pb-10 max-[760px]:!pt-[236px]")}>
+      <div className={cn(pageX, "relative pb-14 pt-[300px] max-[760px]:!pb-10 max-[760px]:!pt-[236px]")}>
         <div className={cn(column, "flex flex-col gap-4")}>
           <HeroBreadcrumb items={[{ label: "GCC Connect", href: GCC_CONNECT_PATH }, { label: "Past roundtables" }]} />
-          <h1 className={cn(h1Class, "text-[60px]")}>
+          <h1 className={h1Class}>
             H-1B shock or <span className={heroHighlight}>strategic reset?</span>
           </h1>
-          <p className="m-0 max-w-[720px] text-[20px] leading-[1.55] text-[#E4E7EB]">
+          <p className="m-0 max-w-[720px] text-lg leading-[1.55] text-[#E4E7EB]">
             Fifteen leaders across marketing, strategy, sales and GCC operations on how global delivery and
             decision-making are being rebuilt around India.
           </p>
@@ -180,18 +180,18 @@ const RoundtableH1b = () => (
 
     {/* Highlights */}
     <section id="highlights" className={cn(pageX, sectionY)}>
-      <div className={cn(column, "flex flex-col gap-[72px]")}>
+      <div className={cn(column, "flex flex-col gap-16")}>
         <figure className="m-0 flex flex-wrap items-end gap-x-16 gap-y-8">
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
-            <figcaption className="flex items-center gap-2 text-[15px] font-semibold text-[#5E6672]">
+            <figcaption className="flex items-center gap-2 text-sm font-semibold text-[#5E6672]">
               <Dash />
               <span>Heard at the table</span>
             </figcaption>
-            <blockquote className="m-0 max-w-[800px] text-[60px] font-extrabold leading-[1.04] tracking-[-0.03em] text-ink max-[760px]:!text-[40px]">
+            <blockquote className="m-0 max-w-[800px] text-display-sm font-display text-ink">
               “This is not outsourcing shock. It is <span className="text-primary">intelligent insourcing.</span>”
             </blockquote>
           </div>
-          <blockquote className="m-0 max-w-[340px] flex-[1_1_280px] border-l-2 border-ink pl-6 text-[22px] font-medium leading-[1.4] text-ink-soft">
+          <blockquote className="m-0 max-w-[340px] flex-[1_1_280px] border-l-2 border-ink pl-6 text-xl font-medium leading-[1.4] text-ink-soft">
             “Global capability centres are in India because capability is higher.”
           </blockquote>
         </figure>
@@ -201,10 +201,10 @@ const RoundtableH1b = () => (
           <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-8">
             {AGREED.map((point) => (
               <div key={point.title} className="min-w-0">
-                <h3 className="m-0 border-t-2 border-ink py-4 text-[22px] font-bold leading-[1.3] tracking-[-0.01em]">
+                <h3 className="m-0 border-t-2 border-ink py-4 text-xl font-bold leading-[1.3] tracking-[-0.01em]">
                   {point.title}
                 </h3>
-                <p className="m-0 border-t border-line pt-4 text-[17px] leading-[1.6] text-ink-soft">{point.body}</p>
+                <p className="m-0 border-t border-line pt-4 text-base leading-[1.6] text-ink-soft">{point.body}</p>
               </div>
             ))}
           </div>
@@ -213,7 +213,7 @@ const RoundtableH1b = () => (
     </section>
 
     {/* Photo mosaic */}
-    <section className={cn(pageX, "pb-[104px]")}>
+    <section className={cn(pageX, "pb-20 sm:pb-28")}>
       <div className={cn(column, "grid auto-rows-[232px] grid-cols-12 gap-4")}>
         {MOSAIC.map((photo) => (
           <img
@@ -247,9 +247,9 @@ const RoundtableH1b = () => (
         <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-x-12 p-0">
           {PARTICIPANTS.map((person, index) => (
             <li key={person.name} className="flex items-baseline gap-3 border-t border-line py-4">
-              <span className="w-6 flex-none text-[14px] font-semibold tabular-nums text-[#5E6672]">{index + 1}</span>
-              <span className="text-[16px] text-ink-soft">
-                <strong className="block text-[17px] text-ink">{person.name}</strong>
+              <span className="w-6 flex-none text-sm font-semibold tabular-nums text-[#5E6672]">{index + 1}</span>
+              <span className="text-base text-ink-soft">
+                <strong className="block text-base text-ink">{person.name}</strong>
                 {person.role}
               </span>
             </li>
@@ -275,12 +275,12 @@ const RoundtableH1b = () => (
                   decoding="async"
                   className="block size-14 flex-none rounded-full object-cover"
                 />
-                <span className="text-[15px] leading-[1.45] text-ink-soft">
-                  <strong className="block text-[17px] text-ink">{person.name}</strong>
+                <span className="text-sm leading-[1.45] text-ink-soft">
+                  <strong className="block text-base text-ink">{person.name}</strong>
                   {person.role}
                 </span>
               </figcaption>
-              <blockquote className="m-0 border-t border-line pt-5 text-[18px] leading-[1.55] text-ink">“{quote}”</blockquote>
+              <blockquote className="m-0 border-t border-line pt-5 text-base leading-[1.55] text-ink">“{quote}”</blockquote>
             </figure>
           ))}
         </div>
