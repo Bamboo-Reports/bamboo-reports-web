@@ -60,6 +60,13 @@ const PAGE_META = {
     image: `${SITE_URL}/gcc/india-gcc-report-share-card-q2-2026.png`,
     type: "article",
   },
+  "/reports/india-gcc-report-q3-2026": {
+    title: "India GCC Quarterly Report, Q3 2026 | Bamboo Reports",
+    ogTitle: "India GCC Quarterly Report, Q3 2026 (July to September)",
+    description: "The Q3 2026 India GCC Quarterly Report: 164 centres across 143 companies and 38 cities, 51 first-time entrants, 80K+ announced roles and an industrial surge.",
+    image: `${SITE_URL}/gcc/india-gcc-report-share-card-q3-2026.png`,
+    type: "article",
+  },
   "/gcc-connect": {
     title: "GCC Connect Roundtables for GCC Leaders | Bamboo Reports",
     description: "Closed-door roundtables with senior leaders of India's GCCs. You host the conversation on one theme; Bamboo Reports picks and fills the room.",
