@@ -84,7 +84,10 @@ const GccSelect = ({
   describedBy,
   className,
 }: GccSelectProps) => (
-  <Select.Root value={value || undefined} onValueChange={onValueChange}>
+  // Always controlled: an empty value shows the placeholder. Passing undefined
+  // instead would hand the select back its own memory of the last pick, so a
+  // cleared city would still show the old one.
+  <Select.Root value={value} onValueChange={onValueChange}>
     <Select.Trigger
       id={id}
       aria-invalid={invalid}
