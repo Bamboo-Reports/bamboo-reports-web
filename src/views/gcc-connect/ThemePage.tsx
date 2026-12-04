@@ -12,7 +12,6 @@ import {
 import { THEME_ART } from "@/components/gcc-connect/theme-art";
 import { THEMES } from "@/components/gcc-connect/themes";
 import {
-  Dash,
   GcButton,
   HeroBreadcrumb,
   MetaStrip,
@@ -31,13 +30,6 @@ import {
   type TimelineStep,
 } from "@/components/gcc-connect/ui";
 import { cn } from "@/lib/utils";
-
-// Every theme page carries the same guest quote in the design.
-const QUOTE = {
-  text: "A great experience. I have already shared the insights with my team.",
-  name: "Sambhavi Nandakumar",
-  context: "guest at the Thoughtworks roundtable in Bengaluru",
-};
 
 const HOST_STEPS: TimelineStep[] = [
   { label: "Week 1", title: "Agree the plan", body: "Theme, city, date and the accounts you want at the table." },
@@ -132,17 +124,6 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
                 </li>
               ))}
             </ul>
-            <figure className="m-0 mt-4 flex max-w-[600px] flex-col gap-3">
-              <blockquote className="m-0 text-xl font-semibold leading-[1.4] tracking-[-0.01em] text-ink">
-                “{QUOTE.text}”
-              </blockquote>
-              <figcaption className="flex items-start gap-2 text-sm text-ink-soft">
-                <Dash className="mt-2.5" />
-                <span>
-                  <strong className="text-ink">{QUOTE.name}</strong>, {QUOTE.context}
-                </span>
-              </figcaption>
-            </figure>
           </div>
 
           <div id="rsvp" className={cn(formCard, "bg-[#F2F5F8]")}>

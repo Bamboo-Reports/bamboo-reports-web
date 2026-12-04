@@ -87,7 +87,6 @@ const TESTIMONIAL_GROUPS: { host: string; city: string; quotes: { text?: string;
       { text: "A great session, and I would definitely join future roundtables.", name: "Abhishek Shrimali" },
       { text: "A really good, informative session.", name: "Hemes S" },
       { text: "An interesting morning. Thank you for hosting it.", name: "Jagadeesh Jeeva" },
-      { text: "A great experience. I have already shared the insights with my team.", name: "Sambhavi Nandakumar" },
     ],
   },
   {
