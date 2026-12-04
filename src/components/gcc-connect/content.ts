@@ -9,11 +9,23 @@ export const H1B_ROUNDTABLE_PATH = `${GCC_CONNECT_PATH}/roundtables/h-1b-shock-o
 
 export const GCC_CONNECT_EMAIL = "sales@researchnxt.com";
 
-// Until the Jotform host and RSVP forms exist, the "Host a roundtable" and
-// "Join as a GCC leader" calls to action open an email instead. Swap these
-// for the form URLs when the forms are ready.
-export const HOST_HREF = `mailto:${GCC_CONNECT_EMAIL}?subject=${encodeURIComponent("Host a GCC Connect roundtable")}`;
-export const RSVP_HREF = `mailto:${GCC_CONNECT_EMAIL}?subject=${encodeURIComponent("Join GCC Connect as a GCC leader")}`;
+export type GccForm = "host" | "rsvp";
+
+/** The two Jotform forms behind every "Host a roundtable" and "Join as a GCC leader" call to action. */
+export const GCC_FORMS: Record<GccForm, { id: string; title: string; heading: string; lede: string }> = {
+  host: {
+    id: "263370865915466",
+    title: "BR - Host",
+    heading: "Host a roundtable",
+    lede: "Tell us the leaders you want to meet. We will come back with themes, cities and a plan.",
+  },
+  rsvp: {
+    id: "263370689446469",
+    title: "BR - RSVP",
+    heading: "Join as a GCC leader",
+    lede: "Seats are by invitation. Tell us who you are and we will invite you when a room fits.",
+  },
+};
 
 export type ThemeTrack = "AI" | "Industry" | "Engineering" | "City" | "Operations";
 

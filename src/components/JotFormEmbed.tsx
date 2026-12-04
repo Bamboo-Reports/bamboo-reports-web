@@ -17,6 +17,8 @@ interface JotFormEmbedProps {
    *  falling back to height/heightClassName until the first report arrives. */
   autoHeight?: boolean;
   autoReloadAfterSubmit?: boolean;
+  /** Field values set by the page, keyed by the Jotform field's unique name. */
+  prefill?: Record<string, string>;
 }
 
 /** Form-like placeholder shown while the iframe loads. */
@@ -65,6 +67,7 @@ const JotFormFrame = ({
   heightClassName,
   autoHeight = false,
   autoReloadAfterSubmit = false,
+  prefill,
 }: JotFormEmbedProps) => {
   const search = useSearchParams().toString();
   const [isLoaded, setIsLoaded] = useState(false);
@@ -75,7 +78,7 @@ const JotFormFrame = ({
   const resetTimerRef = useRef<number | null>(null);
   const reactId = useId();
   const iframeId = `JotFormIFrame-${formId}-${reactId.replace(/:/g, "")}`;
-  const embedSrc = getJotformEmbedSrc(formId, search);
+  const embedSrc = getJotformEmbedSrc(formId, search, prefill);
 
   const clearFallbackTimer = useCallback(() => {
     if (fallbackTimerRef.current === null) return;

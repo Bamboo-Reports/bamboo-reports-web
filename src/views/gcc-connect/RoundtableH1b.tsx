@@ -1,5 +1,6 @@
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
-import { GCC_CONNECT_PATH, HOST_HREF, RSVP_HREF, THEMES_HREF, img } from "@/components/gcc-connect/content";
+import { FormButton } from "@/components/gcc-connect/GccForms";
+import { GCC_CONNECT_PATH, THEMES_HREF, img } from "@/components/gcc-connect/content";
 import { THEMES } from "@/components/gcc-connect/themes";
 import {
   CtaCard,
@@ -156,12 +157,12 @@ const RoundtableH1b = () => (
             decision-making are being rebuilt around India.
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <GcButton href={HOST_HREF} size="lg" arrow>
+            <FormButton form="host" size="lg" arrow>
               Host a room like this
-            </GcButton>
-            <GcButton href={RSVP_HREF} variant="outlineLight" size="lg">
+            </FormButton>
+            <FormButton form="rsvp" variant="outlineLight" size="lg">
               Join the next one
-            </GcButton>
+            </FormButton>
           </div>
         </div>
       </div>
@@ -295,9 +296,9 @@ const RoundtableH1b = () => (
           title="Host a room like this"
           body={`Pick from ${THEMES.length} themes for 2027, or tell us the leaders you want to meet.`}
         >
-          <GcButton href={HOST_HREF} arrow>
+          <FormButton form="host" arrow>
             Send a host enquiry
-          </GcButton>
+          </FormButton>
           <GcButton href={THEMES_HREF} variant="outline" arrow>
             See the 2027 themes
           </GcButton>
@@ -308,9 +309,9 @@ const RoundtableH1b = () => (
           title="Join the next one"
           body="Tell us your role, your city and the topics you care about. We will invite you when a room fits."
         >
-          <GcButton href={RSVP_HREF} variant="blue" arrow>
+          <FormButton form="rsvp" variant="blue" arrow>
             RSVP for 2027
-          </GcButton>
+          </FormButton>
         </CtaCard>
       </div>
     </section>

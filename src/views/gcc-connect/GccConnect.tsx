@@ -1,6 +1,7 @@
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import { FormButton } from "@/components/gcc-connect/GccForms";
 import ThemeExplorer from "@/components/gcc-connect/ThemeExplorer";
-import { H1B_ROUNDTABLE_PATH, HOST_HREF, RSVP_HREF, img } from "@/components/gcc-connect/content";
+import { H1B_ROUNDTABLE_PATH, img } from "@/components/gcc-connect/content";
 import { THEMES } from "@/components/gcc-connect/themes";
 import {
   CtaCard,
@@ -149,12 +150,12 @@ const GccConnect = () => (
               conversation. We fill the room.
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
-              <GcButton href={HOST_HREF} size="lg" arrow>
+              <FormButton form="host" size="lg" arrow>
                 Host a roundtable
-              </GcButton>
-              <GcButton href={RSVP_HREF} variant="outlineLight" size="lg">
+              </FormButton>
+              <FormButton form="rsvp" variant="outlineLight" size="lg">
                 Join as a GCC leader
-              </GcButton>
+              </FormButton>
             </div>
           </div>
         </div>
@@ -224,9 +225,9 @@ const GccConnect = () => (
           })}
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <GcButton href={HOST_HREF} arrow>
+          <FormButton form="host" arrow>
             Ask about a format
-          </GcButton>
+          </FormButton>
           <span className="text-[16px] text-[#5E6672]">We quote each roundtable once the theme and city are set.</span>
         </div>
       </div>
@@ -363,9 +364,9 @@ const GccConnect = () => (
           title="Host a roundtable"
           body="Tell us the leaders you want to meet. We will come back with themes, cities and a plan."
         >
-          <GcButton href={HOST_HREF} arrow>
+          <FormButton form="host" arrow>
             Send a host enquiry
-          </GcButton>
+          </FormButton>
         </CtaCard>
         <CtaCard
           surface="subtle"
@@ -373,9 +374,9 @@ const GccConnect = () => (
           title="Join a room of peers"
           body="Tell us your role, your city and the topics you care about. We will invite you when a room fits."
         >
-          <GcButton href={RSVP_HREF} variant="blue" arrow>
+          <FormButton form="rsvp" variant="blue" arrow>
             RSVP for 2027
-          </GcButton>
+          </FormButton>
         </CtaCard>
       </div>
     </section>

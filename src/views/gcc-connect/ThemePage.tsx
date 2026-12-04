@@ -4,14 +4,15 @@ import {
   FORMATS_HREF,
   GCC_CONNECT_EMAIL,
   GCC_CONNECT_PATH,
+  GCC_FORMS,
   THEMES_HREF,
   type Theme,
 } from "@/components/gcc-connect/content";
+import JotFormEmbed from "@/components/JotFormEmbed";
 import { THEME_ART } from "@/components/gcc-connect/theme-art";
 import { THEMES } from "@/components/gcc-connect/themes";
 import {
   Dash,
-  FormPlaceholder,
   GcButton,
   HeroBreadcrumb,
   MetaStrip,
@@ -63,7 +64,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
 
   return (
     // On a theme page the bar's form links go to this page's own forms.
-    <GccConnectShell active="themes" hostHref="#host" rsvpHref="#rsvp">
+    <GccConnectShell active="themes" inPageForms>
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#171717] text-white">
         {art ? (
@@ -153,7 +154,12 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
                 Seats are by invitation. Tell us who you are and we will confirm when a room is set in your city.
               </p>
             </div>
-            <FormPlaceholder label="RSVP form" minHeight="460px" />
+            <JotFormEmbed
+              formId={GCC_FORMS.rsvp.id}
+              title={GCC_FORMS.rsvp.title}
+              autoHeight
+              prefill={{ theme: theme.title }}
+            />
             <p className="m-0 text-[14px] leading-[1.6] text-[#5E6672]">
               We use your details only to invite you to GCC Connect roundtables.
             </p>
@@ -181,7 +187,12 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
 
           <div className={cn(formCard, "bg-white")}>
             <h2 className={formTitle}>Send a host enquiry</h2>
-            <FormPlaceholder label="Host enquiry form" minHeight="560px" />
+            <JotFormEmbed
+              formId={GCC_FORMS.host.id}
+              title={GCC_FORMS.host.title}
+              autoHeight
+              prefill={{ theme: theme.title }}
+            />
             <p className="m-0 text-[14px] leading-[1.6] text-[#5E6672]">
               Or write to{" "}
               <a href={`mailto:${GCC_CONNECT_EMAIL}`} className="text-primary hover:text-primary-hover">

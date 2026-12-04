@@ -55,27 +55,34 @@ const buttonSizes = {
   lg: "min-h-[52px] px-7 text-[17px]",
 } as const;
 
-type GcButtonProps = {
-  href: string;
-  variant?: keyof typeof buttonVariants;
-  size?: keyof typeof buttonSizes;
-  arrow?: boolean;
-  className?: string;
-  children: ReactNode;
-};
-
 export const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-/** Pill button link. Internal paths use next/link; mailto and hash links a plain anchor. */
-export const GcButton = ({ href, variant = "orange", size = "md", arrow = false, className, children }: GcButtonProps) => {
-  const classes = cn(
-    "inline-flex items-center gap-2 whitespace-nowrap rounded-full font-semibold leading-none no-underline transition-colors duration-150",
+export type GcButtonStyle = {
+  variant?: keyof typeof buttonVariants;
+  size?: keyof typeof buttonSizes;
+};
+
+/** Pill button classes, shared by links (GcButton) and form buttons (FormButton). */
+export const gcButtonClass = ({ variant = "orange", size = "md", className }: GcButtonStyle & { className?: string }) =>
+  cn(
+    "inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border-none font-semibold leading-none no-underline transition-colors duration-150",
     focusRing,
     buttonVariants[variant],
     buttonSizes[size],
     className,
   );
+
+type GcButtonProps = GcButtonStyle & {
+  href: string;
+  arrow?: boolean;
+  className?: string;
+  children: ReactNode;
+};
+
+/** Pill button link. Internal paths use next/link; hash links a plain anchor. */
+export const GcButton = ({ href, variant, size, arrow = false, className, children }: GcButtonProps) => {
+  const classes = gcButtonClass({ variant, size, className });
   const content = (
     <>
       {children}
@@ -216,20 +223,6 @@ export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; classNam
         </li>
       ))}
     </ul>
-  </div>
-);
-
-/**
- * Where a Jotform form will go. Holds the space the form will take so the
- * layout reads as designed until the embed is added.
- */
-export const FormPlaceholder = ({ label, minHeight }: { label: string; minHeight: string }) => (
-  <div
-    data-form-placeholder={label}
-    className="flex items-center justify-center rounded-[10px] border border-dashed border-[#C5CED8] bg-white/60 px-6 py-10 text-center text-[15px] font-medium text-[#5E6672]"
-    style={{ minHeight }}
-  >
-    {label}: Jotform form to come
   </div>
 );
 

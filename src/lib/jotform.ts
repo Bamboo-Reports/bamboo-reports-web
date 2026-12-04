@@ -12,7 +12,7 @@ let jotformScriptPromise: Promise<void> | null = null;
 // prefill the visitor's name/company/email in the form.
 const FORWARDED_PREFILL_PARAMS = ["firstName", "lastName", "companyName", "email"];
 
-export const getJotformEmbedSrc = (formId: string, search: string) => {
+export const getJotformEmbedSrc = (formId: string, search: string, prefill?: Record<string, string>) => {
   // jsForm keeps Jotform’s handler from cloning the React-owned iframe.
   const params = new URLSearchParams({ isIframeEmbed: "1", jsForm: "true" });
 
@@ -23,6 +23,10 @@ export const getJotformEmbedSrc = (formId: string, search: string) => {
       params.set(key, value);
     }
   });
+
+  // Values the page itself sets, such as the theme a form was sent from.
+  // Jotform fills the field whose unique name matches each key.
+  Object.entries(prefill ?? {}).forEach(([key, value]) => params.set(key, value));
 
   return `https://form.jotform.com/${formId}?${params.toString()}`;
 };

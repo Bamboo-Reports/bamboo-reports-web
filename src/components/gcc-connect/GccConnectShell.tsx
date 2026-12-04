@@ -7,10 +7,9 @@ import Header from "@/components/layout/Header";
 import {
   GCC_CONNECT_PATH,
   H1B_ROUNDTABLE_PATH,
-  HOST_HREF,
-  RSVP_HREF,
   THEMES_HREF,
 } from "@/components/gcc-connect/content";
+import { FormButton, GccFormsProvider } from "@/components/gcc-connect/GccForms";
 import { GcButton, focusRing, pageX } from "@/components/gcc-connect/ui";
 import { cn } from "@/lib/utils";
 
@@ -44,14 +43,17 @@ const useHeaderHeight = () => {
 };
 
 type FormLinks = {
-  /** Where "Host a roundtable" goes. Defaults to HOST_HREF. */
-  hostHref?: string;
-  /** Where "Join as a GCC leader" goes. Defaults to RSVP_HREF. */
-  rsvpHref?: string;
+  /**
+   * The page has its own host and RSVP forms (#host and #rsvp), so the bar
+   * links jump to them instead of opening the forms in a dialog.
+   */
+  inPageForms?: boolean;
 };
 
+const barLink = cn("cursor-pointer border-none bg-transparent p-0 py-4 text-[15px] font-medium text-ink no-underline hover:text-primary", focusRing);
+
 /** The GCC Connect section bar. Sticky under the site header on desktop; scrolls away on phones. */
-const SubNav = ({ active, hostHref = HOST_HREF, rsvpHref = RSVP_HREF }: { active: GccConnectSection } & FormLinks) => {
+const SubNav = ({ active, inPageForms = false }: { active: GccConnectSection } & FormLinks) => {
   useHeaderHeight();
 
   return (
@@ -86,12 +88,25 @@ const SubNav = ({ active, hostHref = HOST_HREF, rsvpHref = RSVP_HREF }: { active
           );
         })}
         <span className="ml-auto flex items-center gap-6 max-[760px]:hidden">
-          <a href={rsvpHref} className={cn("py-4 text-[15px] font-medium text-ink no-underline hover:text-primary", focusRing)}>
-            Join as a GCC leader
-          </a>
-          <GcButton href={hostHref} size="sm">
-            Host a roundtable
-          </GcButton>
+          {inPageForms ? (
+            <>
+              <a href="#rsvp" className={barLink}>
+                Join as a GCC leader
+              </a>
+              <GcButton href="#host" size="sm">
+                Host a roundtable
+              </GcButton>
+            </>
+          ) : (
+            <>
+              <FormButton form="rsvp" plain className={barLink}>
+                Join as a GCC leader
+              </FormButton>
+              <FormButton form="host" size="sm">
+                Host a roundtable
+              </FormButton>
+            </>
+          )}
         </span>
       </nav>
     </div>
@@ -104,12 +119,14 @@ const GccConnectShell = ({
   children,
   ...formLinks
 }: { active: GccConnectSection; children: ReactNode } & FormLinks) => (
-  <div className="gc-page flex min-h-screen flex-col bg-white text-[18px] leading-[1.6] text-ink">
-    <Header />
-    <SubNav active={active} {...formLinks} />
-    <main>{children}</main>
-    <Footer showCta={false} />
-  </div>
+  <GccFormsProvider>
+    <div className="gc-page flex min-h-screen flex-col bg-white text-[18px] leading-[1.6] text-ink">
+      <Header />
+      <SubNav active={active} {...formLinks} />
+      <main>{children}</main>
+      <Footer showCta={false} />
+    </div>
+  </GccFormsProvider>
 );
 
 export default GccConnectShell;
