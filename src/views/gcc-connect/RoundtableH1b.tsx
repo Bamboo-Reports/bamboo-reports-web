@@ -1,10 +1,7 @@
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
-import { THEME_OPTIONS } from "@/components/gcc-connect/theme-options";
-import { FormButton } from "@/components/gcc-connect/GccForms";
+import { ScheduleCallSection } from "@/components/gcc-connect/ScheduleCall";
 import { GCC_CONNECT_PATH, THEMES_HREF, img } from "@/components/gcc-connect/content";
-import { THEMES } from "@/components/gcc-connect/themes";
 import {
-  CtaCard,
   Dash,
   GcButton,
   HeroBreadcrumb,
@@ -132,7 +129,7 @@ const SeatingDiagram = () => (
 );
 
 const RoundtableH1b = () => (
-  <GccConnectShell active="past" themeOptions={THEME_OPTIONS}>
+  <GccConnectShell active="past">
     {/* Hero */}
     <section className="relative overflow-hidden bg-[#171717] text-white">
       <img
@@ -158,12 +155,12 @@ const RoundtableH1b = () => (
             decision-making are being rebuilt around India.
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <FormButton form="host" size="lg" arrow>
+            <GcButton href={THEMES_HREF} size="lg" arrow>
               Host a room like this
-            </FormButton>
-            <FormButton form="rsvp" variant="outlineLight" size="lg">
+            </GcButton>
+            <GcButton href={THEMES_HREF} variant="outlineLight" size="lg">
               Join the next one
-            </FormButton>
+            </GcButton>
           </div>
         </div>
       </div>
@@ -288,34 +285,7 @@ const RoundtableH1b = () => (
       </div>
     </section>
 
-    {/* Closing call to action */}
-    <section className={cn(pageX, sectionY, "bg-[#F2F5F8]")}>
-      <div className={cn(column, "flex flex-wrap gap-6")}>
-        <CtaCard
-          surface="white"
-          eyebrow="For companies that sell to GCCs"
-          title="Host a room like this"
-          body={`Pick from ${THEMES.length} themes for 2027, or tell us the leaders you want to meet.`}
-        >
-          <FormButton form="host" arrow>
-            Send a host enquiry
-          </FormButton>
-          <GcButton href={THEMES_HREF} variant="outline" arrow>
-            See the 2027 themes
-          </GcButton>
-        </CtaCard>
-        <CtaCard
-          surface="white"
-          eyebrow="For GCC leaders"
-          title="Join the next one"
-          body="Tell us your role, your city and the topics you care about. We will invite you when a room fits."
-        >
-          <FormButton form="rsvp" variant="blue" arrow>
-            RSVP for 2027
-          </FormButton>
-        </CtaCard>
-      </div>
-    </section>
+    <ScheduleCallSection surface="subtle" />
   </GccConnectShell>
 );
 

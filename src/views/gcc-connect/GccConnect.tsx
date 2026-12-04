@@ -1,20 +1,15 @@
-import { CalSchedulingButton } from "@/components/CalSchedulingButton";
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
-import { THEME_OPTIONS } from "@/components/gcc-connect/theme-options";
-import { FormButton } from "@/components/gcc-connect/GccForms";
+import { ScheduleCallButton, ScheduleCallSection } from "@/components/gcc-connect/ScheduleCall";
 import ThemeExplorer from "@/components/gcc-connect/ThemeExplorer";
 import { H1B_ROUNDTABLE_PATH, img } from "@/components/gcc-connect/content";
 import { THEMES } from "@/components/gcc-connect/themes";
 import {
-  ArrowIcon,
-  CtaCard,
   Dash,
   GcButton,
   MetaItem,
   Timeline,
   column,
   eyebrowClass,
-  gcButtonClass,
   h1Class,
   h2Class,
   heroHighlight,
@@ -128,7 +123,7 @@ const CLIENT_LOGOS = [
 ];
 
 const GccConnect = () => (
-  <GccConnectShell active="roundtables" themeOptions={THEME_OPTIONS} formAnchors={{ host: "#themes", rsvp: "#themes" }}>
+  <GccConnectShell active="roundtables" formAnchors={{ host: "#themes", rsvp: "#themes" }}>
     {/* Hero */}
     <section className="relative overflow-hidden bg-[#171717] text-white">
       <img
@@ -229,9 +224,7 @@ const GccConnect = () => (
           })}
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <FormButton form="host" arrow>
-            Ask about a format
-          </FormButton>
+          <ScheduleCallButton>Ask about a format</ScheduleCallButton>
           <span className="text-base text-[#5E6672]">We quote each roundtable once the theme and city are set.</span>
         </div>
       </div>
@@ -359,23 +352,7 @@ const GccConnect = () => (
       </div>
     </section>
 
-    {/* Closing call to action: a call for anyone unsure where to start, or after a theme of their own */}
-    <section className={cn(pageX, sectionY)}>
-      <div className={column}>
-        <CtaCard
-          id="talk"
-          surface="subtle"
-          eyebrow="Not sure where to start?"
-          title="Need a custom theme, or not sure which room fits?"
-          body="Schedule a call with us. We will talk through what you have in mind and shape a roundtable around it."
-        >
-          <CalSchedulingButton className={gcButtonClass({})}>
-            Schedule a call
-            <ArrowIcon />
-          </CalSchedulingButton>
-        </CtaCard>
-      </div>
-    </section>
+    <ScheduleCallSection />
   </GccConnectShell>
 );
 

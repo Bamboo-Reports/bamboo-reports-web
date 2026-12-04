@@ -65,7 +65,7 @@ export type GcButtonStyle = {
   size?: keyof typeof buttonSizes;
 };
 
-/** Pill button classes, shared by links (GcButton) and form buttons (FormButton). */
+/** Pill button classes, shared by links (GcButton) and buttons (the forms' submit, ScheduleCallButton). */
 export const gcButtonClass = ({ variant = "orange", size = "md", className }: GcButtonStyle & { className?: string }) =>
   cn(
     "inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border-none font-semibold leading-none no-underline transition-colors duration-150",
