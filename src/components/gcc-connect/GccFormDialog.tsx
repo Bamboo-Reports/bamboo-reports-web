@@ -23,7 +23,8 @@ const GccFormDialog = ({ form, open, onOpenChange, formKey, openerRef }: GccForm
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         aria-modal="true"
-        className="max-h-[95vh] w-[95vw] max-w-[560px] gap-0 overflow-y-auto border border-line bg-white p-0 font-sans shadow-2xl"
+        // Scrolls when the form is taller than the window, without a scrollbar gutter down its right edge.
+        className="max-h-[95vh] w-[95vw] max-w-[560px] gap-0 overflow-y-auto overscroll-contain border border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-white p-0 font-sans shadow-2xl"
         onCloseAutoFocus={(event) => {
           // Return focus to the button that opened the form.
           if (!openerRef.current) return;
