@@ -4,7 +4,6 @@ import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
 import { THEME_OPTIONS } from "@/components/gcc-connect/theme-options";
 import {
   FORMATS_HREF,
-  GCC_CONNECT_EMAIL,
   GCC_CONNECT_PATH,
   THEMES_HREF,
   type Theme,
@@ -167,12 +166,6 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
           <div className={cn(formCard, "bg-white")}>
             <h2 className={formTitle}>Send a host enquiry</h2>
             <GccConnectForm form="host" themeOptions={THEME_OPTIONS} currentTheme={theme.title} themeCities={theme.cities} />
-            <p className="m-0 text-sm leading-[1.6] text-ink-muted">
-              Or write to{" "}
-              <a href={`mailto:${GCC_CONNECT_EMAIL}`} className="text-primary hover:text-primary-hover">
-                {GCC_CONNECT_EMAIL}
-              </a>
-            </p>
           </div>
         </div>
       </section>
