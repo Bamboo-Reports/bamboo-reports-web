@@ -111,9 +111,9 @@ const validate = (form: GccForm, values: Values, consent: boolean): Errors => {
 // Field styling from the design's .fld rules.
 const controlClass = (invalid: boolean) =>
   cn(
-    "min-h-12 w-full rounded-[10px] border bg-white px-4 py-3 text-base font-normal text-ink",
+    "min-h-12 w-full rounded-md border bg-white px-4 py-3 text-base font-normal text-ink",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-    invalid ? "border-destructive" : "border-[#C5CED8]",
+    invalid ? "border-destructive" : "border-line-strong",
   );
 
 const Field = ({
@@ -243,7 +243,7 @@ const GccConnectForm = ({ form, themeOptions, currentTheme, themeCities }: GccCo
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex flex-col gap-2 rounded-[10px] border border-[#C5CED8] bg-white px-6 py-8">
+      <div role="status" className="flex flex-col gap-2 rounded-md border border-line-strong bg-white px-6 py-8">
         <p className="m-0 text-xl font-bold leading-[1.3] tracking-[-0.01em] text-ink">
           Thanks, {values.firstName.trim()}.
         </p>
@@ -342,7 +342,7 @@ const GccConnectForm = ({ form, themeOptions, currentTheme, themeCities }: GccCo
       </div>
 
       {status === "failed" ? (
-        <p role="alert" className="m-0 rounded-[10px] bg-destructive/10 px-4 py-3 text-sm leading-[1.5] text-destructive">
+        <p role="alert" className="m-0 rounded-md bg-destructive/10 px-4 py-3 text-sm leading-[1.5] text-destructive">
           We couldn&apos;t send your details. Please try again, or write to{" "}
           <a href={`mailto:${GCC_CONNECT_EMAIL}`} className="font-semibold text-destructive underline">
             {GCC_CONNECT_EMAIL}

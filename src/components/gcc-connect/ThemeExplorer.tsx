@@ -30,18 +30,18 @@ const ThemeExplorer = ({ themes }: { themes: ThemeRow[] }) => {
               aria-pressed={on}
               onClick={() => setFilter(option)}
               className={cn(
-                "min-h-11 cursor-pointer rounded-full border-none px-5 text-sm font-semibold",
+                "min-h-11 cursor-pointer rounded-full border-none px-5 text-sm font-semibold transition-colors",
                 focusRing,
                 on
-                  ? "bg-ink text-white shadow-[inset_0_0_0_1px_var(--ink)]"
-                  : "bg-white text-ink shadow-[inset_0_0_0_1px_#C5CED8]",
+                  ? "bg-primary text-white shadow-[inset_0_0_0_1px_hsl(var(--primary))]"
+                  : "bg-white text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface-subtle",
               )}
             >
               {option === "All" ? `All ${themes.length}` : option}
             </button>
           );
         })}
-        <span aria-live="polite" className="ml-auto text-sm tabular-nums text-[#5E6672]">
+        <span aria-live="polite" className="ml-auto text-sm tabular-nums text-ink-muted">
           {rows.length} of {themes.length} themes
         </span>
       </div>

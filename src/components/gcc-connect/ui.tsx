@@ -22,7 +22,7 @@ export const h1Base = "m-0 text-balance font-display";
 export const h1Class = cn(h1Base, "text-display-sm");
 export const h2Class = "m-0 text-balance text-headline font-display-soft text-ink";
 export const ledeClass = "m-0 text-lg leading-relaxed text-ink-soft";
-export const eyebrowClass = "text-sm font-semibold text-[#5E6672]";
+export const eyebrowClass = "text-sm font-semibold text-ink-muted";
 /**
  * A section's opening label, in the site's own style (as SectionHeading):
  * an orange tick, the label in blue, and a dotted rule out to the edge.
@@ -36,7 +36,7 @@ export const Eyebrow = ({ as: Tag = "p", className, children }: { as?: "p" | "fi
 );
 
 /** The orange highlight inside dark-hero headlines. */
-export const heroHighlight = "text-[#FFA940]";
+export const heroHighlight = "text-[hsl(33_100%_62%)]";
 
 export const ArrowIcon = ({ className }: { className?: string }) => (
   <svg
@@ -56,10 +56,11 @@ export const ArrowIcon = ({ className }: { className?: string }) => (
 );
 
 const buttonVariants = {
-  orange: "bg-accent text-ink hover:bg-[#F39A2B] hover:text-ink",
-  blue: "bg-primary text-white hover:bg-[#005F9F] hover:text-white",
+  // As the home page hero's "Get a demo": white on orange, deepening on hover.
+  orange: "bg-accent text-white hover:bg-accent-deep hover:text-white",
+  blue: "bg-primary text-white hover:bg-primary-hover hover:text-white",
   outlineLight: "bg-transparent text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)] hover:bg-white/[0.12] hover:text-white",
-  outline: "bg-white text-ink shadow-[inset_0_0_0_1px_#C5CED8] hover:bg-[#F2F5F8] hover:text-ink",
+  outline: "bg-white text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface-subtle hover:text-ink",
 } as const;
 
 // Matches the site's <Button> sizes.
@@ -117,7 +118,7 @@ export const GcButton = ({ href, variant, size, arrow = false, className, childr
 /** A label-over-value pair, as in the strips under each hero. */
 export const MetaItem = ({ label, value }: { label: string; value: string }) => (
   <div className="flex flex-col gap-0.5">
-    <span className="text-sm text-[#5E6672]">{label}</span>
+    <span className="text-sm text-ink-muted">{label}</span>
     <span className="text-base font-semibold text-ink">{value}</span>
   </div>
 );
@@ -137,11 +138,11 @@ export type Crumb = { label: string; href?: string };
 
 /** Breadcrumb on a dark hero. */
 export const HeroBreadcrumb = ({ items }: { items: Crumb[] }) => (
-  <nav aria-label="Breadcrumb" className="flex flex-wrap gap-x-2 text-sm font-medium text-[#D5DAE0]">
+  <nav aria-label="Breadcrumb" className="flex flex-wrap gap-x-2 text-sm font-medium text-white/75">
     {items.map((item, index) => (
       <span key={item.label} className="contents">
         {index > 0 ? (
-          <span aria-hidden="true" className="py-2 text-[#9AA3AF]">
+          <span aria-hidden="true" className="py-2 text-white/50">
             /
           </span>
         ) : null}
@@ -166,7 +167,7 @@ export const Dash = ({ className }: { className?: string }) => (
 
 export type TimelineStep = { label: string; title: string; body: string; highlight?: boolean };
 
-/** Vertical timeline: a dot per step joined by a rule. The highlighted dot is orange. */
+/** Vertical timeline: a blue dot per step joined by a rule. The highlighted dot is orange. */
 export const Timeline = ({
   steps,
   rule = "bg-line",
@@ -186,12 +187,12 @@ export const Timeline = ({
           <div className="flex w-3 flex-none flex-col items-center">
             <span
               aria-hidden="true"
-              className={cn("mt-2 size-3 flex-none rounded-full", step.highlight ? "bg-accent" : "bg-ink")}
+              className={cn("mt-2 size-3 flex-none rounded-full", step.highlight ? "bg-accent" : "bg-primary")}
             />
             {last ? null : <span aria-hidden="true" className={cn("mt-2 w-0.5 flex-1", rule)} />}
           </div>
           <div className={last ? "pb-0" : gap}>
-            <div className="text-sm font-semibold text-[#5E6672]">{step.label}</div>
+            <div className="text-sm font-semibold text-ink-muted">{step.label}</div>
             <div className="text-lg font-bold leading-[1.3]">{step.title}</div>
             <div className="mt-1 text-base text-ink-soft">{step.body}</div>
           </div>
@@ -213,8 +214,8 @@ export const toThemeRow = ({ slug, title, track, room, cities }: Theme): ThemeRo
 
 /** The theme list: one row per theme, linking to its page, with who is in the room and where it runs. */
 export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; className?: string }) => (
-  <div className={cn("overflow-hidden rounded-[20px] border border-line bg-white", className)}>
-    <div className={cn(themeGrid, "bg-[#FAFBFC] py-4 text-sm font-semibold text-[#5E6672] max-[760px]:hidden")}>
+  <div className={cn("overflow-hidden rounded-lg border border-line bg-white", className)}>
+    <div className={cn(themeGrid, "bg-surface py-4 text-sm font-semibold text-ink-muted max-[760px]:hidden")}>
       <span>Theme</span>
       <span>In the room</span>
       <span>Cities</span>
@@ -228,7 +229,7 @@ export const ThemeTable = ({ themes, className }: { themes: ThemeRow[]; classNam
             className={cn(
               themeGrid,
               focusRing,
-              "relative items-center border-t border-line py-5 text-ink no-underline transition-colors duration-150 hover:bg-[#F2F5F8] hover:text-ink max-[760px]:pr-14",
+              "relative items-center border-t border-line py-5 text-ink no-underline transition-colors duration-150 hover:bg-surface-subtle hover:text-ink max-[760px]:pr-14",
             )}
           >
             <span className="text-base font-semibold leading-[1.35]">{theme.title}</span>

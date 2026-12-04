@@ -91,9 +91,9 @@ const personPhoto = (photo: string) => img(`people/${photo}`);
 const SeatingDiagram = () => (
   <div className="overflow-x-auto py-2 max-[760px]:hidden">
     <div className="relative aspect-[2.35/1] w-full min-w-[640px]">
-      <div className="absolute inset-x-[11%] inset-y-[22%] flex flex-col items-center justify-center gap-1 rounded-full bg-[#171717] text-center text-white">
+      <div className="absolute inset-x-[11%] inset-y-[22%] flex flex-col items-center justify-center gap-1 rounded-full bg-neutral-900 text-center text-white">
         <div className="text-2xl font-bold leading-[1.1] tracking-[-0.02em]">15 leaders, one table</div>
-        <div className="text-sm text-[#C9CED6]">Hilton Bengaluru, November 2025</div>
+        <div className="text-sm text-white/75">Hilton Bengaluru, November 2025</div>
       </div>
       {PARTICIPANTS.map((person, index) => (
         <div key={person.name} className="contents">
@@ -131,7 +131,7 @@ const SeatingDiagram = () => (
 const RoundtableH1b = () => (
   <GccConnectShell active="past">
     {/* Hero */}
-    <section className="relative overflow-hidden bg-[#171717] text-white">
+    <section className="relative overflow-hidden bg-neutral-900 text-white">
       <img
         src={img("h-1b-group-photo")}
         alt="The fifteen leaders who joined the roundtable, outside the Hilton Bengaluru"
@@ -150,7 +150,7 @@ const RoundtableH1b = () => (
           <h1 className={h1Class}>
             H-1B shock or <span className={heroHighlight}>strategic reset?</span>
           </h1>
-          <p className="m-0 max-w-[720px] text-lg leading-[1.55] text-[#E4E7EB]">
+          <p className="m-0 max-w-[720px] text-lg leading-[1.55] text-white/90">
             Fifteen leaders across marketing, strategy, sales and GCC operations on how global delivery and
             decision-making are being rebuilt around India.
           </p>
@@ -192,7 +192,10 @@ const RoundtableH1b = () => (
         </figure>
 
         <div className="flex flex-col gap-8">
-          <h2 className={h2Class}>What the room agreed on</h2>
+          <div className="flex flex-col gap-4">
+            <Eyebrow>Takeaways</Eyebrow>
+            <h2 className={h2Class}>What the room agreed on</h2>
+          </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-8">
             {AGREED.map((point) => (
               <div key={point.title} className="min-w-0">
@@ -225,7 +228,7 @@ const RoundtableH1b = () => (
             loading="lazy"
             decoding="async"
             className={cn(
-              "block size-full min-h-0 rounded-2xl object-cover",
+              "block size-full min-h-0 rounded-lg object-cover",
               // On phones: the lead photo large across both columns, the rest in
               // pairs, and an odd one out across both.
               index === 0
@@ -242,9 +245,10 @@ const RoundtableH1b = () => (
     </section>
 
     {/* Who was there */}
-    <section id="room" className={cn(pageX, sectionY, "bg-[#F2F5F8]")}>
+    <section id="room" className={cn(pageX, sectionY, "bg-surface-subtle")}>
       <div className={cn(column, "flex flex-col gap-14")}>
         <div className="flex max-w-[720px] flex-col gap-4">
+          <Eyebrow>Participants</Eyebrow>
           <h2 className={h2Class}>Who was at the table</h2>
           <p className={ledeClass}>
             Marketing, sales and operations leaders from GCCs and from the companies that work with them.
@@ -254,7 +258,7 @@ const RoundtableH1b = () => (
         <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-x-12 p-0">
           {PARTICIPANTS.map((person, index) => (
             <li key={person.name} className="flex items-baseline gap-3 border-t border-line py-4">
-              <span className="w-6 flex-none text-sm font-semibold tabular-nums text-[#5E6672]">{index + 1}</span>
+              <span className="w-6 flex-none text-sm font-semibold tabular-nums text-ink-muted">{index + 1}</span>
               <span className="text-base text-ink-soft">
                 <strong className="block text-base text-ink">{person.name}</strong>
                 {person.role}
@@ -268,7 +272,10 @@ const RoundtableH1b = () => (
     {/* What participants said */}
     <section className={cn(pageX, sectionY)}>
       <div className={cn(column, "flex flex-col gap-10")}>
-        <h2 className={h2Class}>What participants said</h2>
+        <div className="flex flex-col gap-4">
+          <Eyebrow>Feedback</Eyebrow>
+          <h2 className={h2Class}>What participants said</h2>
+        </div>
         <div className="flex flex-wrap items-start gap-x-8 gap-y-10">
           {TESTIMONIALS.map(({ person, quote }) => (
             <figure key={person.name} className="m-0 min-w-0 flex-[1_1_300px]">

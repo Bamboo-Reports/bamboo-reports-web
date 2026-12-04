@@ -23,16 +23,17 @@ const triggerClass = "flex min-w-0 cursor-pointer items-center justify-between g
 
 const menuClass = cn(
   "z-[60] flex max-h-[min(360px,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] max-w-[calc(100vw-32px)] flex-col overflow-hidden",
-  "rounded-[12px] border border-[#C5CED8] bg-white font-sans text-ink shadow-[0_12px_32px_rgba(16,24,40,0.14)]",
+  // As the site header's menus.
+  "rounded-lg border border-line bg-background font-sans text-ink shadow-xl shadow-black/10",
   "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
 );
 
 const itemClass = cn(
-  "relative flex min-h-10 cursor-pointer select-none items-center rounded-[8px] py-2 pl-3 pr-9 text-base leading-snug outline-none",
-  "data-[highlighted]:bg-[#F2F5F8] data-[state=checked]:font-semibold",
+  "relative flex min-h-10 cursor-pointer select-none items-center rounded-md py-2 pl-3 pr-9 text-base leading-snug outline-none",
+  "data-[highlighted]:bg-surface-subtle data-[state=checked]:font-semibold",
 );
 
-const groupLabelClass = "px-3 pb-1 pt-3 text-sm font-semibold text-[#5E6672]";
+const groupLabelClass = "px-3 pb-1 pt-3 text-sm font-semibold text-ink-muted";
 const separatorClass = "mx-1 my-1.5 h-px bg-line";
 
 const Chevron = () => (
@@ -88,7 +89,7 @@ const GccSelect = ({
       id={id}
       aria-invalid={invalid}
       aria-describedby={describedBy}
-      className={cn(className, triggerClass, "data-[placeholder]:text-[#5E6672]")}
+      className={cn(className, triggerClass, "data-[placeholder]:text-ink-muted")}
     >
       <span className="line-clamp-2 min-w-0 flex-1">
         <Select.Value placeholder={placeholder} />

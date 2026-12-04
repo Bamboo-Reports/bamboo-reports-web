@@ -22,13 +22,13 @@ export const ScheduleCallButton = ({
  * The card sits on the other surface from its section.
  */
 export const ScheduleCallSection = ({ surface = "white" }: { surface?: "white" | "subtle" }) => (
-  <section className={cn(sectionY, surface === "subtle" && "bg-[#F2F5F8]")}>
+  <section className={cn(sectionY, surface === "subtle" && "bg-surface-subtle")}>
     <div className={column}>
       <div
         id="talk"
         className={cn(
-          "grid items-end gap-x-12 gap-y-8 rounded-[24px] p-8 sm:p-10 md:grid-cols-[minmax(0,1fr)_auto]",
-          surface === "white" ? "bg-[#F2F5F8]" : "bg-white",
+          "grid items-end gap-x-12 gap-y-8 rounded-lg p-8 sm:p-10 md:grid-cols-[minmax(0,1fr)_auto]",
+          surface === "white" ? "bg-surface-subtle" : "bg-white",
         )}
       >
         <div className="flex max-w-[640px] flex-col gap-4">
