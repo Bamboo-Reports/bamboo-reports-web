@@ -2,20 +2,39 @@ import { RiArrowRightLine } from "@remixicon/react";
 import type { ReactNode } from "react";
 import { CalSchedulingButton } from "@/components/CalSchedulingButton";
 import PageHero from "@/components/layout/PageHero";
-import { Button } from "@/components/ui/button";
+import { Button, TrailingArrow } from "@/components/ui/button";
 
 export const MarketingHero = ({
   eyebrow,
   title,
   description,
   backgroundImage,
+  demoCta = false,
 }: {
   eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
   /** Path under public/ for hero artwork, e.g. "/hero-backgrounds/gcc-abm.png". */
   backgroundImage?: string;
-}) => <PageHero eyebrow={eyebrow} title={title} lede={description} backgroundImage={backgroundImage} />;
+  /**
+   * Shows "Get a demo" under the lede. For the offer pages, where the visitor
+   * should be able to act from the first screen, not only at the foot.
+   */
+  demoCta?: boolean;
+}) => (
+  <PageHero eyebrow={eyebrow} title={title} lede={description} backgroundImage={backgroundImage}>
+    {demoCta ? (
+      <div>
+        <Button asChild size="lg" className="group w-full sm:w-auto">
+          <CalSchedulingButton>
+            Get a demo
+            <TrailingArrow />
+          </CalSchedulingButton>
+        </Button>
+      </div>
+    ) : null}
+  </PageHero>
+);
 
 export const SectionIntro = ({
   label,

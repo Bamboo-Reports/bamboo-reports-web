@@ -123,6 +123,7 @@ const AccountMarketIntelligence = () => {
         backgroundImage="/hero-backgrounds/account-market-intelligence.webp"
         eyebrow="What we offer"
         title="Account & Market Intelligence"
+        demoCta
         description="Centre-level GCC intelligence you can filter by city, sector, function or company, with three years of history."
       />
 

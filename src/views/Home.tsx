@@ -23,12 +23,12 @@ const Home = () => {
       <main>
         <Hero />
         <GccStatsBand />
+        <ResearchNXT />
         <LatestReportSection />
         <Features />
         <IntelligenceSpans />
         <WhoBenefits />
         <RealTimeData />
-        <ResearchNXT />
         <WhatIsGccIntelligence />
       </main>
       <Footer />
