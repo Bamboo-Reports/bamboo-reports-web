@@ -195,10 +195,15 @@ const RetailConsumerGccAi2026 = () => {
             <p className="hero-rise m-0 mt-4 text-base text-ink-muted [animation-delay:160ms]">
               For GCC leaders, technology providers and investors.
             </p>
-            <OrderButton size="lg" className="hero-rise mt-8 [animation-delay:200ms]">
-              Order the report
-              <RiArrowRightLine className="h-4 w-4" aria-hidden />
-            </OrderButton>
+            <div className="hero-rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 [animation-delay:200ms]">
+              <OrderButton size="lg">
+                Order the report
+                <RiArrowRightLine className="h-4 w-4" aria-hidden />
+              </OrderButton>
+              <span className="text-base text-ink-soft">
+                From <strong className="font-semibold text-ink">USD 699</strong>
+              </span>
+            </div>
           </div>
           <ReportCover className="hero-rise w-56 justify-self-start [animation-delay:160ms] sm:w-64 lg:w-72 lg:justify-self-end" />
         </div>

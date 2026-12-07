@@ -263,6 +263,12 @@ const GccConnect = () => (
             </p>
           </div>
           <Timeline steps={STEPS} />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <GcButton href="#themes" arrow>
+              Pick a theme to host
+            </GcButton>
+            <span className="text-base text-ink-muted">Each theme page has the host enquiry form.</span>
+          </div>
         </div>
         <img
           src={img("leader-making-a-point")}
@@ -347,7 +353,7 @@ const GccConnect = () => (
           <Eyebrow>2027 themes</Eyebrow>
           <h2 className={h2Class}>{THEMES.length} themes for 2027, picked from what GCC leaders are working on</h2>
           <p className={ledeClass}>
-            Each theme lists who would be in the room and the cities where it can run. Open one for its agenda.
+            Each theme lists who would be in the room and where it can run. Open one to host it or RSVP.
           </p>
         </div>
         <ThemeExplorer themes={THEMES.map(toThemeRow)} />

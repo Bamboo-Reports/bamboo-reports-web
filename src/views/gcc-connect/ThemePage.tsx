@@ -1,6 +1,7 @@
 import Link from "next/link";
 import GccConnectForm from "@/components/gcc-connect/GccConnectForm";
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import { ScheduleCallSection } from "@/components/gcc-connect/ScheduleCall";
 import StructuredData from "@/components/StructuredData";
 import { SITE_URL, themePath } from "@/lib/seo";
 import { THEME_OPTIONS } from "@/components/gcc-connect/theme-options";
@@ -122,7 +123,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
       />
 
       {/* What we will talk about, and the RSVP form */}
-      <section id="talk" className={cn(pageX, sectionY)}>
+      <section id="agenda" className={cn(pageX, sectionY)}>
         <div className={cn(column, "flex flex-wrap items-start gap-x-16 gap-y-14")}>
           <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-8">
             <div className="flex flex-col gap-4">
@@ -200,6 +201,8 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
           </div>
         </section>
       ) : null}
+
+      <ScheduleCallSection surface="subtle" />
     </GccConnectShell>
   );
 };
