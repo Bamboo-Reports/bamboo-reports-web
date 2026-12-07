@@ -157,8 +157,13 @@ const GccConnect = () => (
 
     {/* Who we have run roundtables for */}
     <div className="border-b border-line py-7">
-      <div className={cn(column, "flex flex-wrap items-center gap-x-14 gap-y-5")}>
-        <span className="text-sm font-semibold text-ink-muted">We have run roundtables for</span>
+      <div
+        className={cn(
+          column,
+          "flex flex-wrap items-center gap-x-14 gap-y-5 max-[760px]:grid max-[760px]:grid-cols-2 max-[760px]:gap-x-8 max-[760px]:gap-y-6",
+        )}
+      >
+        <span className="text-sm font-semibold text-ink-muted max-[760px]:col-span-2">We have run roundtables for</span>
         {CLIENT_LOGOS.map((logo) => (
           <img
             key={logo.alt}
@@ -277,7 +282,7 @@ const GccConnect = () => (
           height={386}
           loading="lazy"
           decoding="async"
-          className="block aspect-[4/5] w-full min-w-0 flex-[1_1_380px] rounded-lg object-cover"
+          className="block aspect-[4/5] w-full min-w-0 flex-[1_1_380px] rounded-lg object-cover max-[760px]:aspect-[5/4]"
         />
       </div>
     </section>
@@ -325,9 +330,10 @@ const GccConnect = () => (
           <h2 className={h2Class}>What guests said afterwards</h2>
           <p className={ledeClass}>Feedback from leaders who joined roundtables we ran for our clients.</p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] items-start gap-x-8 gap-y-10">
+        {/* On phones the four hosts sit side by side and swipe, with the next one showing at the edge. */}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] items-start gap-x-8 gap-y-10 max-[760px]:-mx-gutter max-[760px]:flex max-[760px]:snap-x max-[760px]:snap-mandatory max-[760px]:gap-x-6 max-[760px]:overflow-x-auto max-[760px]:px-gutter max-[760px]:[scroll-padding-inline:1.5rem] max-[760px]:[scrollbar-width:none]">
           {TESTIMONIALS.map((group) => (
-            <div key={`${group.host}-${group.city}`} className="min-w-0">
+            <div key={`${group.host}-${group.city}`} className="min-w-0 max-[760px]:w-[82%] max-[760px]:flex-none max-[760px]:snap-start">
               <h3 className="m-0 border-t-2 border-ink py-4 text-lg font-bold leading-[1.3] tracking-[-0.01em]">
                 {group.host} <span className="font-medium text-ink-muted">{group.city}</span>
               </h3>

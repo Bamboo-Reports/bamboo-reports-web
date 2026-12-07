@@ -188,7 +188,7 @@ const RoundtableH1b = () => (
       <div className={cn(column, "flex flex-col gap-16")}>
         <figure className="m-0 flex flex-col gap-6">
           <Eyebrow as="figcaption">Heard at the table</Eyebrow>
-          <blockquote className="m-0 max-w-[800px] text-display-sm font-display text-ink">
+          <blockquote className="m-0 max-w-[800px] text-balance text-display-sm font-display text-ink">
             “This is not outsourcing shock. It is intelligent insourcing.”
           </blockquote>
         </figure>

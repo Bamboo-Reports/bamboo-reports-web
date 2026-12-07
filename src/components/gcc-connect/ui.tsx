@@ -142,16 +142,16 @@ export const HeroBreadcrumb = ({ items }: { items: Crumb[] }) => (
     {items.map((item, index) => (
       <span key={item.label} className="contents">
         {index > 0 ? (
-          <span aria-hidden="true" className="py-2 text-white/50">
+          <span aria-hidden="true" className="py-2 text-white/50 max-[760px]:py-3">
             /
           </span>
         ) : null}
         {item.href ? (
-          <Link href={item.href} className={cn("py-2 text-white no-underline hover:text-white", focusRing)}>
+          <Link href={item.href} className={cn("py-2 text-white no-underline hover:text-white max-[760px]:py-3", focusRing)}>
             {item.label}
           </Link>
         ) : (
-          <span className="py-2" aria-current="page">
+          <span className="py-2 max-[760px]:py-3" aria-current="page">
             {item.label}
           </span>
         )}
@@ -221,7 +221,7 @@ export const ThemeList = ({ themes, className }: { themes: ThemeRow[]; className
           href={themeHref(theme.slug)}
           className={cn(
             focusRing,
-            "group grid grid-cols-[minmax(0,1fr)_minmax(0,260px)_auto] items-baseline gap-x-10 gap-y-2 py-5 text-ink no-underline hover:text-ink max-[760px]:grid-cols-1",
+            "group grid grid-cols-[minmax(0,1fr)_minmax(0,260px)_auto] items-baseline gap-x-10 gap-y-2 py-5 text-ink no-underline hover:text-ink max-[760px]:grid-cols-[minmax(0,1fr)_auto] max-[760px]:gap-x-4",
           )}
         >
           <span className="flex min-w-0 flex-col gap-1">
@@ -230,9 +230,9 @@ export const ThemeList = ({ themes, className }: { themes: ThemeRow[]; className
             </span>
             <span className="text-base text-ink-soft">{theme.room}</span>
           </span>
-          <span className="text-sm leading-[1.5] text-ink-muted">{theme.cities}</span>
+          <span className="text-sm leading-[1.5] text-ink-muted max-[760px]:col-start-1">{theme.cities}</span>
           {/* Always visible, so the row reads as a link before any hover. */}
-          <ArrowIcon className="size-5 self-center text-primary transition-transform duration-150 group-hover:translate-x-0.5 max-[760px]:self-start" />
+          <ArrowIcon className="size-5 self-center text-primary transition-transform duration-150 group-hover:translate-x-0.5 max-[760px]:col-start-2 max-[760px]:row-span-2 max-[760px]:row-start-1" />
         </Link>
       </li>
     ))}

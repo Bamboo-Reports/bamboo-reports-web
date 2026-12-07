@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { THEME_TRACKS, type ThemeTrack } from "@/components/gcc-connect/content";
 import { ThemeList, focusRing, type ThemeRow } from "@/components/gcc-connect/ui";
 import { cn } from "@/lib/utils";
@@ -16,6 +16,12 @@ const FILTERS: Filter[] = [...THEME_TRACKS, "All"];
  */
 const ThemeExplorer = ({ themes }: { themes: ThemeRow[] }) => {
   const [filter, setFilter] = useState<Filter>("All");
+  // All 24 rows run to several screens on a phone, so a phone opens on the
+  // first track. The page is rendered with every track showing, so the links
+  // are in the HTML either way.
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 760px)").matches) setFilter(THEME_TRACKS[0]);
+  }, []);
   const groups = THEME_TRACKS.map((track) => ({ track, rows: themes.filter((theme) => theme.track === track) }));
   const shownCount = filter === "All" ? themes.length : groups.find((group) => group.track === filter)!.rows.length;
 
