@@ -20,27 +20,30 @@ import { cn } from "@/lib/utils";
 
 type Seat = { left: number; top: number; dot?: number };
 
-type Participant = { name: string; role: string; photo: string; seat: Seat };
+type Participant = { name: string; title?: string; company?: string; photo: string; seat: Seat };
+
+/** "Title, Company" on one line, for captions and image descriptions. */
+const roleOf = (person: Participant) => [person.title, person.company].filter(Boolean).join(", ");
 
 // Seats around the table, as percentages of the diagram. Guests along the
 // top and bottom edges have a yellow place marker on the table edge (dot is
 // its vertical position); the four at the ends sit off the table.
 const PARTICIPANTS: Participant[] = [
-  { name: "Anisha Chawla", role: "Lead Global Events, Amagi", photo: "anisha-chawla", seat: { left: 20, top: 12, dot: 30 } },
-  { name: "Diptarup Chakrabarti", role: "Fractional CMO", photo: "diptarup-chakrabarti", seat: { left: 32, top: 12, dot: 30 } },
-  { name: "Glen Mary George", role: "Marketing Director, Bloom Value Corporation", photo: "glen-mary-george", seat: { left: 44, top: 12, dot: 30 } },
-  { name: "Kieran Thakky", role: "Director Marketing Global, Harman", photo: "kieran-thakky", seat: { left: 56, top: 12, dot: 30 } },
-  { name: "Madhav Vemuri", role: "Inpace, formerly ABB", photo: "madhav-vemuri", seat: { left: 68, top: 12, dot: 30 } },
-  { name: "Pamela Kundu", role: "Sales Director, Celonis", photo: "pamela-kundu", seat: { left: 80, top: 12, dot: 30 } },
-  { name: "Prem Kumar", role: "VP Sales and Demand Generation, NLB Services", photo: "prem-kumar", seat: { left: 94.5, top: 36 } },
-  { name: "Randeep Singh", role: "Head Captive Business, Yethi Consulting", photo: "randeep-singh", seat: { left: 94.5, top: 64 } },
-  { name: "Ritesh Kapoor", role: "VP Marketing and Comms, Accenture", photo: "ritesh-kapoor", seat: { left: 80, top: 88, dot: 70 } },
-  { name: "Shivam Gupta", role: "Growth Marketing Lead, Routematic", photo: "shivam-gupta", seat: { left: 68, top: 88, dot: 70 } },
-  { name: "Shivendra Tripathi", role: "Associate Director Performance Marketing, Facilio", photo: "shivendra-tripathi", seat: { left: 56, top: 88, dot: 70 } },
-  { name: "Souvik Mukherjee", role: "Marketing and Communications Lead, Tietoevry India", photo: "souvik-mukherjee", seat: { left: 44, top: 88, dot: 70 } },
-  { name: "Tarun Devasia", role: "CMO, Ramco", photo: "tarun-devasia", seat: { left: 32, top: 88, dot: 70 } },
-  { name: "Vinod Kumar", role: "SVP Head Marketing, 247.ai", photo: "vinod-kumar", seat: { left: 20, top: 88, dot: 70 } },
-  { name: "Vivek Veeraraghavan", role: "Senior VP Digital Transformation APAC, Northern Trust", photo: "vivek-veeraraghavan", seat: { left: 5.5, top: 50 } },
+  { name: "Anisha Chawla", title: "Lead Global Events", company: "Amagi", photo: "anisha-chawla", seat: { left: 20, top: 12, dot: 30 } },
+  { name: "Diptarup Chakrabarti", title: "Fractional CMO", photo: "diptarup-chakrabarti", seat: { left: 32, top: 12, dot: 30 } },
+  { name: "Glen Mary George", title: "Marketing Director", company: "Bloom Value Corporation", photo: "glen-mary-george", seat: { left: 44, top: 12, dot: 30 } },
+  { name: "Kieran Thakky", title: "Director Marketing Global", company: "Harman", photo: "kieran-thakky", seat: { left: 56, top: 12, dot: 30 } },
+  { name: "Madhav Vemuri", company: "Inpace, formerly ABB", photo: "madhav-vemuri", seat: { left: 68, top: 12, dot: 30 } },
+  { name: "Pamela Kundu", title: "Sales Director", company: "Celonis", photo: "pamela-kundu", seat: { left: 80, top: 12, dot: 30 } },
+  { name: "Prem Kumar", title: "VP Sales and Demand Generation", company: "NLB Services", photo: "prem-kumar", seat: { left: 94.5, top: 36 } },
+  { name: "Randeep Singh", title: "Head Captive Business", company: "Yethi Consulting", photo: "randeep-singh", seat: { left: 94.5, top: 64 } },
+  { name: "Ritesh Kapoor", title: "VP Marketing and Comms", company: "Accenture", photo: "ritesh-kapoor", seat: { left: 80, top: 88, dot: 70 } },
+  { name: "Shivam Gupta", title: "Growth Marketing Lead", company: "Routematic", photo: "shivam-gupta", seat: { left: 68, top: 88, dot: 70 } },
+  { name: "Shivendra Tripathi", title: "Associate Director Performance Marketing", company: "Facilio", photo: "shivendra-tripathi", seat: { left: 56, top: 88, dot: 70 } },
+  { name: "Souvik Mukherjee", title: "Marketing and Communications Lead", company: "Tietoevry India", photo: "souvik-mukherjee", seat: { left: 44, top: 88, dot: 70 } },
+  { name: "Tarun Devasia", title: "CMO", company: "Ramco", photo: "tarun-devasia", seat: { left: 32, top: 88, dot: 70 } },
+  { name: "Vinod Kumar", title: "SVP Head Marketing", company: "247.ai", photo: "vinod-kumar", seat: { left: 20, top: 88, dot: 70 } },
+  { name: "Vivek Veeraraghavan", title: "Senior VP Digital Transformation APAC", company: "Northern Trust", photo: "vivek-veeraraghavan", seat: { left: 5.5, top: 50 } },
 ];
 
 const byName = (name: string) => PARTICIPANTS.find((person) => person.name === name)!;
@@ -71,19 +74,12 @@ const MOSAIC = [
 
 const TESTIMONIALS = [
   {
-    person: byName("Vivek Veeraraghavan"),
-    quote:
-      "Was great to be a part of the roundtable on future of GCC’s to exchange thoughts and ideas. Great perspectives and a lot of learning.",
-  },
-  {
     person: byName("Kieran Thakky"),
-    quote:
-      "Getting to both share my thoughts and soak up insights from some of the sharpest marketing minds in the GCC space was energizing. The level of conversation, the real-talk about challenges we’re all facing, and the actionable ideas that came out of it? Awesome.",
+    quote: "The room was packed with CMOs and GCC leaders who aren’t just talking strategy, they’re living it.",
   },
   {
-    person: byName("Madhav Vemuri"),
-    quote:
-      "It was an excellent opportunity and a truly enriching experience to connect with so many GCC leaders across a diverse range of industries and business domains.",
+    person: byName("Glen Mary George"),
+    quote: "An energizing roundtable with sharp insights on global marketing and GCCs.",
   },
 ];
 
@@ -112,8 +108,8 @@ const SeatingDiagram = () => (
           >
             <img
               src={personPhoto(person.photo)}
-              alt={`${person.name}, ${person.role}`}
-              title={`${person.name}, ${person.role}`}
+              alt={`${person.name}, ${roleOf(person)}`}
+              title={`${person.name}, ${roleOf(person)}`}
               width={240}
               height={240}
               loading="lazy"
@@ -131,7 +127,7 @@ const SeatingDiagram = () => (
 );
 
 const RoundtableH1b = () => (
-  <GccConnectShell active="past">
+  <GccConnectShell>
     <StructuredData
       type="breadcrumb"
       data={{
@@ -190,15 +186,10 @@ const RoundtableH1b = () => (
     {/* Highlights */}
     <section id="highlights" className={cn(pageX, sectionY)}>
       <div className={cn(column, "flex flex-col gap-16")}>
-        <figure className="m-0 flex flex-wrap items-end gap-x-16 gap-y-8">
-          <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-6">
-            <Eyebrow as="figcaption">Heard at the table</Eyebrow>
-            <blockquote className="m-0 max-w-[800px] text-display-sm font-display text-ink">
-              “This is not outsourcing shock. It is <span className="text-primary">intelligent insourcing.</span>”
-            </blockquote>
-          </div>
-          <blockquote className="m-0 max-w-[340px] flex-[1_1_280px] border-l-2 border-ink pl-6 text-xl font-medium leading-[1.4] text-ink-soft">
-            “Global capability centres are in India because capability is higher.”
+        <figure className="m-0 flex flex-col gap-6">
+          <Eyebrow as="figcaption">Heard at the table</Eyebrow>
+          <blockquote className="m-0 max-w-[800px] text-display-sm font-display text-ink">
+            “This is not outsourcing shock. It is intelligent insourcing.”
           </blockquote>
         </figure>
 
@@ -210,13 +201,20 @@ const RoundtableH1b = () => (
           <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-8">
             {AGREED.map((point) => (
               <div key={point.title} className="min-w-0">
-                <h3 className="m-0 border-t-2 border-ink py-4 text-xl font-bold leading-[1.3] tracking-[-0.01em]">
+                <h3 className="m-0 border-t-2 border-ink py-4 text-title font-bold">
                   {point.title}
                 </h3>
                 <p className="m-0 border-t border-line pt-4 text-base leading-[1.6] text-ink-soft">{point.body}</p>
               </div>
             ))}
           </div>
+        </div>
+
+        {/* The room's conclusion, as the closing line of the discussion. */}
+        <div className="border-t border-line-strong pt-10">
+          <p className="m-0 max-w-[800px] text-balance text-figure-sm font-display-soft text-ink">
+            Global capability centres are in India because capability is higher.
+          </p>
         </div>
       </div>
     </section>
@@ -270,9 +268,10 @@ const RoundtableH1b = () => (
           {PARTICIPANTS.map((person, index) => (
             <li key={person.name} className="flex items-baseline gap-3 border-t border-line py-4">
               <span className="w-6 flex-none text-sm font-semibold tabular-nums text-ink-muted">{index + 1}</span>
-              <span className="text-base text-ink-soft">
-                <strong className="block text-base text-ink">{person.name}</strong>
-                {person.role}
+              <span className="flex min-w-0 flex-col text-base text-ink-soft">
+                <strong className="text-ink">{person.name}</strong>
+                {person.title ? <span>{person.title}</span> : null}
+                {person.company ? <span>{person.company}</span> : null}
               </span>
             </li>
           ))}
@@ -287,13 +286,14 @@ const RoundtableH1b = () => (
           <Eyebrow>Feedback</Eyebrow>
           <h2 className={h2Class}>What participants said</h2>
         </div>
-        <div className="flex flex-wrap items-start gap-x-8 gap-y-10">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-16 gap-y-10">
           {TESTIMONIALS.map(({ person, quote }) => (
-            <figure key={person.name} className="m-0 min-w-0 flex-[1_1_300px]">
-              <figcaption className="flex min-h-[108px] items-center gap-4 border-t-2 border-ink py-4">
+            <figure key={person.name} className="m-0 flex flex-col gap-8 border-t-2 border-ink pt-8">
+              <blockquote className="m-0 text-pretty text-title font-semibold text-ink">“{quote}”</blockquote>
+              <figcaption className="mt-auto flex items-center gap-4">
                 <img
                   src={personPhoto(person.photo)}
-                  alt={person.name}
+                  alt=""
                   width={240}
                   height={240}
                   loading="lazy"
@@ -302,12 +302,17 @@ const RoundtableH1b = () => (
                 />
                 <span className="text-sm leading-[1.45] text-ink-soft">
                   <strong className="block text-base text-ink">{person.name}</strong>
-                  {person.role}
+                  {roleOf(person)}
                 </span>
               </figcaption>
-              <blockquote className="m-0 border-t border-line pt-5 text-base leading-[1.55] text-ink">“{quote}”</blockquote>
             </figure>
           ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-line pt-10">
+          <GcButton href={THEMES_HREF} variant="outline" arrow>
+            See the 2027 themes
+          </GcButton>
+          <span className="text-base text-ink-muted">The themes for the next roundtables, and who would be in each room.</span>
         </div>
       </div>
     </section>

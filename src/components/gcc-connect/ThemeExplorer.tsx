@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { THEME_TRACKS, type ThemeTrack } from "@/components/gcc-connect/content";
-import { ThemeTable, focusRing, type ThemeRow } from "@/components/gcc-connect/ui";
+import { ThemeList, focusRing, type ThemeRow } from "@/components/gcc-connect/ui";
 import { cn } from "@/lib/utils";
 
 type Filter = ThemeTrack | "All";
@@ -10,20 +10,21 @@ type Filter = ThemeTrack | "All";
 const FILTERS: Filter[] = [...THEME_TRACKS, "All"];
 
 /**
- * Track chips over the theme table. Opens on the AI track, as in the design.
- * Takes only the table fields, so the full theme copy stays out of the
+ * The themes as an index grouped by track, with underlined text tabs to narrow it
+ * to one track. Takes only the row fields, so the full theme copy stays out of the
  * browser bundle.
  */
 const ThemeExplorer = ({ themes }: { themes: ThemeRow[] }) => {
-  const [filter, setFilter] = useState<Filter>("AI");
-  const isShown = (theme: ThemeRow) => filter === "All" || theme.track === filter;
-  const shownCount = themes.filter(isShown).length;
+  const [filter, setFilter] = useState<Filter>("All");
+  const groups = THEME_TRACKS.map((track) => ({ track, rows: themes.filter((theme) => theme.track === track) }));
+  const shownCount = filter === "All" ? themes.length : groups.find((group) => group.track === filter)!.rows.length;
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-1">
         {FILTERS.map((option) => {
           const on = option === filter;
+          const count = option === "All" ? themes.length : groups.find((group) => group.track === option)!.rows.length;
           return (
             <button
               key={option}
@@ -31,23 +32,42 @@ const ThemeExplorer = ({ themes }: { themes: ThemeRow[] }) => {
               aria-pressed={on}
               onClick={() => setFilter(option)}
               className={cn(
-                "min-h-11 cursor-pointer rounded-full border-none px-5 text-sm font-semibold transition-colors",
+                "flex min-h-11 cursor-pointer items-baseline gap-2 border-none bg-transparent p-0 text-base transition-colors",
                 focusRing,
                 on
-                  ? "bg-primary text-white shadow-[inset_0_0_0_1px_hsl(var(--primary))]"
-                  : "bg-white text-ink shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-surface-subtle",
+                  ? "font-semibold text-ink shadow-[inset_0_-2px_0_hsl(var(--accent))]"
+                  : "font-medium text-ink-soft shadow-[inset_0_-2px_0_transparent] hover:text-primary",
               )}
             >
-              {option === "All" ? `All ${themes.length}` : option}
+              <span className="self-center">{option}</span>
+              <span className="self-center text-sm font-medium tabular-nums text-ink-muted">{count}</span>
             </button>
           );
         })}
-        <span aria-live="polite" className="ml-auto text-sm tabular-nums text-ink-muted">
-          {shownCount} of {themes.length} themes
+        <span aria-live="polite" className="sr-only">
+          Showing {shownCount} of {themes.length} themes
         </span>
       </div>
-      {/* Every theme is rendered; the filter only hides rows, so all 24 links are crawlable. */}
-      <ThemeTable themes={themes} isShown={isShown} />
+      {/* Every track is rendered; the filter only hides groups, so all the theme links are crawlable. */}
+      <div className="border-b border-line-strong">
+        {groups.map(({ track, rows }) => (
+          <section
+            key={track}
+            aria-label={`${track} themes`}
+            className={cn(
+              filter === "All" || filter === track
+                ? "grid grid-cols-[200px_minmax(0,1fr)] gap-x-10 border-t-2 border-ink max-[760px]:grid-cols-1"
+                : "hidden",
+            )}
+          >
+            <div className="self-start py-5 max-[760px]:pb-0 min-[761px]:sticky min-[761px]:top-[var(--gc-header-h,0px)]">
+              <h3 className="m-0 text-title font-bold">{track}</h3>
+              <p className="m-0 mt-1 text-sm tabular-nums text-ink-muted">{rows.length} themes</p>
+            </div>
+            <ThemeList themes={rows} />
+          </section>
+        ))}
+      </div>
     </div>
   );
 };

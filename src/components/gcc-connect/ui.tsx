@@ -202,10 +202,7 @@ export const Timeline = ({
   </ol>
 );
 
-const themeGrid =
-  "grid grid-cols-[minmax(0,1.5fr)_minmax(0,1.15fr)_minmax(0,1fr)_24px] gap-6 px-8 max-[760px]:flex max-[760px]:flex-col max-[760px]:items-start max-[760px]:gap-1";
-
-/** The fields a theme table row shows. */
+/** The fields a theme list row shows. */
 export type ThemeRow = Pick<Theme, "slug" | "title" | "track" | "room" | "cities">;
 
 export const toThemeOption = ({ title, track }: Theme): ThemeOption => ({ title, track });
@@ -213,43 +210,31 @@ export const toThemeOption = ({ title, track }: Theme): ThemeOption => ({ title,
 export const toThemeRow = ({ slug, title, track, room, cities }: Theme): ThemeRow => ({ slug, title, track, room, cities });
 
 /**
- * The theme list: one row per theme, linking to its page, with who is in the room and where it runs.
- * Rows that `isShown` rules out stay in the HTML, hidden, so every theme link is there for crawlers.
+ * A list of themes: each row links to the theme's page, with who is in the
+ * room under the title and the cities it runs in alongside.
  */
-export const ThemeTable = ({
-  themes,
-  isShown,
-  className,
-}: {
-  themes: ThemeRow[];
-  isShown?: (theme: ThemeRow) => boolean;
-  className?: string;
-}) => (
-  <div className={cn("overflow-hidden rounded-lg border border-line bg-white", className)}>
-    <div className={cn(themeGrid, "bg-surface py-4 text-sm font-semibold text-ink-muted max-[760px]:hidden")}>
-      <span>Theme</span>
-      <span>In the room</span>
-      <span>Cities</span>
-      <span />
-    </div>
-    <ul className="m-0 list-none p-0">
-      {themes.map((theme) => (
-        <li key={theme.slug} hidden={isShown ? !isShown(theme) : undefined}>
-          <Link
-            href={themeHref(theme.slug)}
-            className={cn(
-              themeGrid,
-              focusRing,
-              "relative items-center border-t border-line py-5 text-ink no-underline transition-colors duration-150 hover:bg-surface-subtle hover:text-ink max-[760px]:pr-14",
-            )}
-          >
-            <span className="text-base font-semibold leading-[1.35]">{theme.title}</span>
+export const ThemeList = ({ themes, className }: { themes: ThemeRow[]; className?: string }) => (
+  <ul className={cn("m-0 list-none p-0", className)}>
+    {themes.map((theme) => (
+      <li key={theme.slug} className="border-t border-line first:border-t-0">
+        <Link
+          href={themeHref(theme.slug)}
+          className={cn(
+            focusRing,
+            "group grid grid-cols-[minmax(0,1fr)_minmax(0,260px)_auto] items-baseline gap-x-10 gap-y-2 py-5 text-ink no-underline hover:text-ink max-[760px]:grid-cols-1",
+          )}
+        >
+          <span className="flex min-w-0 flex-col gap-1">
+            <span className="text-lg font-semibold leading-[1.3] tracking-[-0.01em] transition-colors duration-150 group-hover:text-primary">
+              {theme.title}
+            </span>
             <span className="text-base text-ink-soft">{theme.room}</span>
-            <span className="text-base text-ink-soft">{theme.cities}</span>
-            <ArrowIcon className="size-5 text-primary max-[760px]:absolute max-[760px]:right-6 max-[760px]:top-1/2 max-[760px]:-translate-y-1/2" />
-          </Link>
-        </li>
-      ))}
-    </ul>
-  </div>
+          </span>
+          <span className="text-sm leading-[1.5] text-ink-muted">{theme.cities}</span>
+          {/* Always visible, so the row reads as a link before any hover. */}
+          <ArrowIcon className="size-5 self-center text-primary transition-transform duration-150 group-hover:translate-x-0.5 max-[760px]:self-start" />
+        </Link>
+      </li>
+    ))}
+  </ul>
 );

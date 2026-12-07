@@ -16,7 +16,7 @@ import {
   GcButton,
   HeroBreadcrumb,
   MetaStrip,
-  ThemeTable,
+  ThemeList,
   Timeline,
   column,
   Eyebrow,
@@ -60,8 +60,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
   const art = THEME_ART[theme.slug];
 
   return (
-    // On a theme page the bar's form links go to this page's own forms.
-    <GccConnectShell active="themes" formAnchors={{ host: "#host", rsvp: "#rsvp" }}>
+    <GccConnectShell>
       <StructuredData
         type="breadcrumb"
         data={{
@@ -116,7 +115,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
 
       <MetaStrip
         items={[
-          { label: "In the room", value: theme.roomFull },
+          { label: "Who attends", value: theme.roomFull },
           { label: "Cities", value: theme.cities },
           { label: "Dates", value: theme.dates },
         ]}
@@ -158,7 +157,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
 
       {/* Host this room, and the host enquiry form */}
       <section id="host" className={cn(pageX, sectionY, "bg-surface-subtle")}>
-        <div className={cn(column, "flex flex-wrap items-center gap-x-16 gap-y-14")}>
+        <div className={cn(column, "flex flex-wrap items-start gap-x-16 gap-y-14")}>
           <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-10">
             <div className="flex flex-col items-start gap-4">
               <Eyebrow className="self-stretch">For companies that sell to GCCs</Eyebrow>
@@ -187,7 +186,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
           <div className={cn(column, "flex flex-col gap-8")}>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="flex min-w-0 flex-col gap-4">
-                <Eyebrow>{theme.track}</Eyebrow>
+                <Eyebrow>2027 themes</Eyebrow>
                 <h2 className={h2Class}>More {theme.track} themes</h2>
               </div>
               <Link
@@ -197,7 +196,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
                 See all {THEMES.length} themes
               </Link>
             </div>
-            <ThemeTable themes={related.map(toThemeRow)} />
+            <ThemeList themes={related.map(toThemeRow)} className="border-b border-t-2 border-b-line-strong border-t-ink" />
           </div>
         </section>
       ) : null}
