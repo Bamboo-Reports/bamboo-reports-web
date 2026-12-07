@@ -80,7 +80,6 @@ const GCCProspectData = () => {
         backgroundImage="/hero-backgrounds/gcc-prospect-data.webp"
         eyebrow="What we offer"
         title="GCC Prospect Data"
-        demoCta
         description="Verified decision-makers at India's Global Capability Centres, kept up to date for outreach."
       />
 

@@ -45,7 +45,7 @@ const Platform = () => {
             >
               <Button asChild size="lg" className="group w-full sm:w-auto">
                 <CalSchedulingButton>
-                  Get a demo
+                  Book a demo
                   <TrailingArrow />
                 </CalSchedulingButton>
               </Button>
