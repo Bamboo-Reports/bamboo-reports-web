@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { THEME_TRACKS, type ThemeTrack } from "@/components/gcc-connect/content";
 import { ThemeList, focusRing, type ThemeRow } from "@/components/gcc-connect/ui";
 import { cn } from "@/lib/utils";
 
 type Filter = ThemeTrack | "All";
 
-const FILTERS: Filter[] = [...THEME_TRACKS, "All"];
+// AI leads; the other tracks follow in alphabetical order; "All" closes the row.
+const TRACK_ORDER: ThemeTrack[] = [
+  THEME_TRACKS[0],
+  ...THEME_TRACKS.slice(1).sort((a, b) => a.localeCompare(b)),
+];
+
+const FILTERS: Filter[] = [...TRACK_ORDER, "All"];
 
 /**
  * The themes as an index grouped by track, with underlined text tabs to narrow it
@@ -15,14 +21,10 @@ const FILTERS: Filter[] = [...THEME_TRACKS, "All"];
  * browser bundle.
  */
 const ThemeExplorer = ({ themes }: { themes: ThemeRow[] }) => {
-  const [filter, setFilter] = useState<Filter>("All");
-  // All 24 rows run to several screens on a phone, so a phone opens on the
-  // first track. The page is rendered with every track showing, so the links
-  // are in the HTML either way.
-  useEffect(() => {
-    if (window.matchMedia("(max-width: 760px)").matches) setFilter(THEME_TRACKS[0]);
-  }, []);
-  const groups = THEME_TRACKS.map((track) => ({ track, rows: themes.filter((theme) => theme.track === track) }));
+  // Opens on the first track. Every track is still rendered, so all the
+  // theme links are in the HTML whichever tab is showing.
+  const [filter, setFilter] = useState<Filter>(TRACK_ORDER[0]);
+  const groups = TRACK_ORDER.map((track) => ({ track, rows: themes.filter((theme) => theme.track === track) }));
   const shownCount = filter === "All" ? themes.length : groups.find((group) => group.track === filter)!.rows.length;
 
   return (
