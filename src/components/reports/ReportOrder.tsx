@@ -14,6 +14,7 @@ import {
 } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import GccSelect from "@/components/gcc-connect/GccSelect";
+import { buttonVariants } from "@/components/ui/button";
 import { gcButtonClass, type GcButtonStyle } from "@/components/gcc-connect/ui";
 import { submitToJotform } from "@/lib/jotformSubmit";
 import { cn } from "@/lib/utils";
@@ -223,7 +224,11 @@ const OrderForm = ({ config, initialPackage }: { config: OrderConfig; initialPac
       <button
         type="submit"
         disabled={status === "sending"}
-        className={gcButtonClass({ size: "lg", className: "mt-1 justify-center disabled:cursor-wait disabled:opacity-70" })}
+        className={gcButtonClass({
+          variant: "blue",
+          size: "lg",
+          className: "mt-1 justify-center disabled:cursor-wait disabled:opacity-70",
+        })}
       >
         {status === "sending" ? "Sending…" : "Order the report"}
       </button>
@@ -299,6 +304,35 @@ export const OrderButton = ({
   const openOrder = useContext(OrderContext);
   return (
     <button type="button" onClick={() => openOrder(packageName)} className={gcButtonClass({ variant, size, className })}>
+      {children}
+    </button>
+  );
+};
+
+/**
+ * A button that opens the order dialog on the given package. Plain by
+ * default: pass the classes of whatever it should look like, or `button` to
+ * give it the site's button shape (worked out here, because the site's button
+ * styles can only be read on the client).
+ */
+export const OrderTrigger = ({
+  packageName,
+  button,
+  className,
+  children,
+}: {
+  packageName?: string;
+  button?: { variant?: "default" | "outline"; size?: "default" | "sm" | "lg" };
+  className?: string;
+  children: ReactNode;
+}) => {
+  const openOrder = useContext(OrderContext);
+  return (
+    <button
+      type="button"
+      onClick={() => openOrder(packageName)}
+      className={cn(button && buttonVariants(button), className)}
+    >
       {children}
     </button>
   );

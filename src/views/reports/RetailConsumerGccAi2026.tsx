@@ -1,20 +1,29 @@
 import { RiArrowRightLine, RiCheckLine } from "@remixicon/react";
 import logo from "@/assets/bamboo-logo.svg";
 import StructuredData from "@/components/StructuredData";
-import { gcButtonClass } from "@/components/gcc-connect/ui";
-import { OrderButton, ReportOrderProvider } from "@/components/reports/ReportOrder";
+import { OrderTrigger, ReportOrderProvider } from "@/components/reports/ReportOrder";
+import RetailReportCover from "@/components/reports/RetailReportCover";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const PATH = "/reports/ai-in-india-retail-consumer-gccs-2026";
 const TITLE = "AI in India’s Retail & Consumer GCCs 2026";
 
 const ORDER_EMAIL = "enquiry@bambooreports.com";
 
-// Who the report is written for, from the front of the report. The first line is
-// trimmed so all three sit on one line each in their columns.
+// The four headline figures printed on the report's cover.
+const NUMBERS = [
+  { value: "59%", label: "companies\nworking on AI" },
+  { value: "62%", label: "capability centres\nworking on AI" },
+  { value: "25%", label: "capability centres\nusing AI daily" },
+  { value: "43%", label: "AI work led by\ngenerative AI" },
+];
+
+// Who the report is written for, from the front of the report.
 const AUDIENCE = [
   {
     who: "GCC leaders and CXOs",
-    why: "who want to benchmark their AI progress",
+    why: "at retail and consumer companies who want to benchmark their AI progress",
   },
   {
     who: "Technology, consulting and IT service providers",
@@ -272,296 +281,360 @@ const BREADCRUMB_SCHEMA = {
   ],
 };
 
-/**
- * The report cover, drawn in code as on the brochure until the designed
- * cover exists: a white A4 sheet with the title and a row of dots, one of
- * them lit. Swap for an <img> of the final cover when there is one.
+/*
+ * Laid out as the India GCC Quarterly Report pages are: the title and headline
+ * figures beside an action panel that stays in view, the cover with what the
+ * report is about, a navy research band, then the detail. Where those pages
+ * have a download form, this one has the packages, since the report is paid.
  */
-const ReportCover = ({ className }: { className?: string }) => (
-  <div
-    role="img"
-    aria-label={`Report cover: ${TITLE}, by Bamboo Reports`}
-    className={`flex aspect-[1/1.3] flex-col rounded-lg bg-white p-[9%] text-ink shadow-[0_18px_40px_rgba(12,14,18,0.12)] ${className ?? ""}`}
-  >
-    <div className="flex items-baseline justify-between text-[0.6875rem] leading-none" aria-hidden>
-      <span className="font-semibold">Bamboo Reports</span>
-      <span className="text-ink-muted">2026</span>
-    </div>
-    <span className="mt-[11%] h-1 w-9 rounded-full bg-accent" aria-hidden />
-    <p className="mt-[8%] text-[1.5rem] font-bold leading-[1.18] tracking-[-0.02em]" aria-hidden>
-      AI in India’s Retail &amp; Consumer GCCs
-    </p>
-    <div className="mt-auto flex items-center justify-between" aria-hidden>
-      {Array.from({ length: 13 }, (_, index) => (
-        <span
-          key={index}
-          className={index === 4 ? "size-4 rounded-full bg-primary" : "size-1.5 rounded-full bg-[hsl(var(--primary)/0.25)]"}
-        />
-      ))}
-    </div>
-  </div>
-);
-
-const column = "mx-auto w-full max-w-7xl";
-const h2 = "m-0 text-2xl font-bold leading-snug tracking-tight text-ink md:text-3xl";
+const eyebrow = "text-sm font-semibold text-primary";
+const h2 = "mt-3 text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl";
 
 const RetailConsumerGccAi2026 = () => {
   return (
     <ReportOrderProvider config={ORDER_CONFIG}>
-    <div className="min-h-screen bg-white pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-ink lg:pb-0">
-      <StructuredData type="faq" data={{ questions: FAQS }} />
-      <StructuredData type="breadcrumb" data={BREADCRUMB_SCHEMA} />
-
-      {/* Hero: title and cover on the brochure's light band. */}
-      <div className="bg-surface-subtle px-4">
-        <header className={`${column} flex items-center py-5`}>
-          <a href="https://bambooreports.com">
-            <img src={logo.src} alt="Bamboo Reports" width={777} height={336} className="h-10 w-auto md:h-12" />
-          </a>
-        </header>
-        <div className={`${column} grid items-center gap-10 pb-12 pt-6 md:pb-16 md:pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16`}>
-          <div>
-            <h1 className="hero-rise m-0 max-w-[16ch] text-balance text-display-sm font-display text-ink [animation-delay:80ms]">
-              {TITLE}
-            </h1>
-            <p className="hero-rise m-0 mt-5 max-w-[30ch] text-xl leading-snug text-ink-soft [animation-delay:120ms] md:text-2xl">
-              How the India centres of leading retailers and consumer brands are building with AI
-            </p>
-            {/* Takes the reader to the packages; each package's own button opens the order form. */}
-            <a href="#packages" className={gcButtonClass({ size: "lg", className: "hero-rise mt-8 [animation-delay:160ms]" })}>
-              Order the report
-              <RiArrowRightLine className="h-4 w-4" aria-hidden />
-            </a>
-          </div>
-          <ReportCover className="hero-rise w-56 justify-self-start [animation-delay:160ms] sm:w-64 lg:w-72 lg:justify-self-end" />
+      <div className="min-h-screen bg-background pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <StructuredData type="faq" data={{ questions: FAQS }} />
+        <StructuredData type="breadcrumb" data={BREADCRUMB_SCHEMA} />
+        <div className="flex h-1" aria-hidden>
+          <div className="w-2/3 bg-primary" />
+          <div className="w-1/3 bg-accent" />
         </div>
-      </div>
 
-      <main className="px-4 py-12 md:py-16">
-        <div className={`${column} flex flex-col gap-14`}>
-            {/* About the report, and who it is for */}
-            <section aria-labelledby="about">
-              <h2 id="about" className={h2}>
-                About the report
-              </h2>
-              <p className="m-0 mt-4 text-lg leading-relaxed text-ink-soft md:text-xl">
+        <header className="border-b border-primary/15 bg-background px-4">
+          <div className="mx-auto flex max-w-7xl items-center py-4">
+            <img src={logo.src} alt="Bamboo Reports" width={777} height={336} className="h-10 w-auto md:h-12" />
+          </div>
+        </header>
+
+        <main className="bg-background px-4 py-10 md:py-14">
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(320px,3fr)] lg:gap-x-16 lg:gap-y-0">
+            <section className="lg:col-start-1 lg:row-start-1">
+              <p className={`hero-rise ${eyebrow}`}>Industry report, 2026</p>
+              <p className="hero-rise mt-1 text-sm text-muted-foreground">
+                Powered by{" "}
+                <a href="https://bambooreports.com" className="text-primary hover:underline">
+                  Bamboo Reports
+                </a>{" "}
+                GCC Intelligence
+              </p>
+              <h1 className="hero-rise mt-5 text-balance text-4xl font-bold leading-tight text-navy [animation-delay:80ms] md:text-5xl lg:text-[clamp(2rem,3.2vw,2.75rem)]">
+                AI in India’s Retail &amp; Consumer GCCs <span className="text-primary">2026</span>
+              </h1>
+              <p className="hero-rise mt-4 text-xl leading-snug text-muted-foreground [animation-delay:120ms]">
+                How the India centres of leading retailers and consumer brands are building with AI.
+              </p>
+              <div className="hero-rise mt-6 overflow-hidden rounded-lg border border-primary/15 bg-transparent [animation-delay:220ms]">
+                <dl className="grid grid-cols-2 gap-y-6 p-4 sm:grid-cols-4 sm:gap-y-0 sm:p-6 md:p-7">
+                  {NUMBERS.map((stat, index) => (
+                    <div
+                      key={stat.label}
+                      className={cn(
+                        index % 2 === 0 ? "" : "border-l border-primary/15 pl-3",
+                        index === 0 ? "sm:border-l-0 sm:pl-0" : "sm:border-l sm:border-primary/15 sm:pl-6",
+                      )}
+                    >
+                      <dd className="text-3xl font-bold tabular-nums tracking-tight text-navy sm:text-4xl">
+                        {stat.value}
+                      </dd>
+                      <dt className="mt-1.5 whitespace-pre-line text-[13px] leading-snug text-muted-foreground sm:text-sm">
+                        {stat.label}
+                      </dt>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+
+            {/* The action panel, where the quarterly reports have their download form. */}
+            <aside
+              id="order"
+              className="scroll-mt-6 self-start lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:row-span-2"
+            >
+              <div className="hero-rise rounded-lg border border-primary/20 bg-background p-4 [animation-delay:160ms] sm:p-6">
+                <div className="mb-5 h-1 w-14 rounded-full bg-accent" aria-hidden />
+                <h2 className="text-2xl font-bold leading-tight tracking-tight text-navy">Order the report</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Choose a package and tell us where to send it.
+                </p>
+                <ul className="mt-5 border-b border-primary/15">
+                  {PACKAGES.map((pack) => (
+                    <li key={pack.name} className="border-t border-primary/15">
+                      <OrderTrigger
+                        packageName={pack.name}
+                        className="group flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        <span className="min-w-0">
+                          <span className="block text-base font-semibold text-navy transition-colors group-hover:text-primary">
+                            {pack.name}
+                          </span>
+                          <span
+                            className={cn(
+                              "block text-sm",
+                              pack.popular ? "font-semibold text-accent-deep" : "text-muted-foreground",
+                            )}
+                          >
+                            {pack.popular ? "Most popular" : pack.note}
+                          </span>
+                        </span>
+                        <span className="flex flex-none items-center gap-2.5 text-lg font-bold tabular-nums text-navy">
+                          <span>
+                            {pack.priceFrom ? <span className="mr-1 text-xs font-semibold">From</span> : null}
+                            {pack.price}
+                          </span>
+                          <RiArrowRightLine
+                            aria-hidden
+                            className="h-4 w-4 text-primary transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                          />
+                        </span>
+                      </OrderTrigger>
+                    </li>
+                  ))}
+                </ul>
+                <a href="#packages" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
+                  Compare what each package includes
+                </a>
+              </div>
+            </aside>
+
+            <section className="lg:col-start-1 lg:row-start-2 lg:mt-12">
+              <p className={eyebrow}>About the report</p>
+              <h2 className={h2}>What it covers, and who it is for</h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                 India has become the engine room for the world&apos;s leading retailers and consumer brands. This
                 report maps who these global capability centres are, where they operate and what they deliver. It then
                 goes inside the AI work they are doing: the technologies, the talent and the use cases that are
                 reshaping retail and consumer businesses worldwide.
               </p>
-              <h3 className="m-0 mt-10 text-base font-semibold text-ink">Who this report is for</h3>
-              {/* Three columns once each is wide enough to hold its lines unbroken; stacked below that. */}
-              <ul className="m-0 mt-4 grid list-none gap-x-10 gap-y-5 p-0 xl:grid-cols-3">
-                {AUDIENCE.map((group) => (
-                  <li key={group.who} className="border-t-2 border-ink pt-4 text-base leading-relaxed text-ink-soft">
-                    <strong className="block font-semibold text-ink">{group.who}</strong>
-                    {group.why}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-          {/* What is inside: the report's chapters and sections */}
-          <section aria-labelledby="contents">
-            <h2 id="contents" className={h2}>
-              What is inside
-            </h2>
-            <p className="m-0 mt-4 max-w-[70ch] text-base leading-relaxed text-ink-soft">
-              Four chapters, from the landscape to the leaders.
-            </p>
-            {/*
-              Each chapter opens and closes; the first starts open to show
-              there is more inside. Closed chapters keep their sections in the
-              HTML, so crawlers still read them. On phones the section
-              descriptions drop out to keep an open chapter short.
-            */}
-            <div className="mt-8 border-b border-line-strong">
-              {TOC.map((chapter, index) => (
-                <details key={chapter.title} open={index === 0} className="group border-t border-line-strong">
-                  <summary className="grid cursor-pointer list-none grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 py-6 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] [&::-webkit-details-marker]:hidden">
-                    <span className="text-2xl font-bold leading-none tracking-[-0.02em] text-primary tabular-nums">
-                      0{chapter.number}
-                    </span>
-                    <div className="flex min-w-0 flex-col gap-1">
-                      <h3 className="m-0 text-lg font-bold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-primary md:text-xl">
-                        {chapter.title}
-                      </h3>
-                      {chapter.summary ? (
-                        <p className="m-0 max-w-[70ch] text-base leading-relaxed text-ink-soft">{chapter.summary}</p>
-                      ) : null}
-                    </div>
-                    {/* A plus that turns into a minus while the chapter is open. */}
-                    <span aria-hidden className="relative size-5 flex-none self-center text-ink">
-                      <span className="absolute left-0 top-1/2 h-0.5 w-5 -translate-y-1/2 rounded-full bg-current" />
-                      <span className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 rounded-full bg-current transition-transform duration-150 group-open:scale-y-0 motion-reduce:transition-none" />
-                    </span>
-                  </summary>
-                  {chapter.sections ? (
-                    <ul className="m-0 flex max-w-[52rem] list-none flex-col gap-y-3 p-0 pb-8 pl-14 sm:gap-y-5 sm:pl-[4.5rem]">
-                      {chapter.sections.map((section) => (
-                        <li key={section.number} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
-                          <span className="text-sm font-semibold leading-6 text-ink-muted tabular-nums">
-                            {section.number}
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-base font-semibold leading-6 text-ink">{section.title}</span>
-                            {section.body ? (
-                              <span className="mt-1 hidden text-base leading-relaxed text-ink-soft sm:block">
-                                {section.body}
-                              </span>
-                            ) : null}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </details>
-              ))}
-            </div>
-          </section>
-        </div>
-      </main>
-
-      {/* Packages */}
-      <section aria-labelledby="packages" className="px-4 pb-12 md:pb-16">
-        <div className={column}>
-          <h2 id="packages" className={`${h2} scroll-mt-8`}>
-            Choose your package
-          </h2>
-          <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-5 gap-y-8 lg:grid-cols-3 lg:items-stretch">
-            {PACKAGES.map((pack) => (
-              <div
-                key={pack.name}
-                className={`relative flex min-w-0 flex-col rounded-xl p-6 md:p-7 ${
-                  pack.popular ? "bg-neutral-900 text-white" : "border border-line-strong bg-white"
-                }`}
-              >
-                {pack.popular ? (
-                  <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-sm font-semibold leading-none text-white">
-                    Most popular
-                  </span>
-                ) : null}
-                <h3 className={`m-0 text-lg font-semibold tracking-normal ${pack.popular ? "text-white" : "text-ink"}`}>
-                  {pack.name}
-                </h3>
-                <p className={`m-0 mt-3 text-3xl font-bold leading-none tracking-[-0.02em] tabular-nums md:text-4xl ${pack.popular ? "text-white" : "text-ink"}`}>
-                  {pack.priceFrom ? <span className="mr-2 text-sm font-semibold tracking-normal">From</span> : null}
-                  {pack.price}
-                </p>
-                <p className={`m-0 mt-2 text-sm ${pack.popular ? "text-white/70" : "text-ink-muted"}`}>{pack.note}</p>
-                <div className={`mt-6 border-t pt-5 ${pack.popular ? "border-white/20" : "border-line"}`}>
-                  {pack.builds ? (
-                    <p className={`m-0 mb-3 text-sm font-semibold ${pack.popular ? "text-white" : "text-ink"}`}>
-                      {pack.builds}
-                    </p>
-                  ) : null}
-                  <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                    {pack.items.map((item) => (
-                      <li
-                        key={item}
-                        className={`flex gap-3 text-base leading-snug ${pack.popular ? "text-white/90" : "text-ink-soft"}`}
-                      >
-                        <RiCheckLine
-                          aria-hidden
-                          className={`mt-0.5 h-5 w-5 flex-none ${pack.popular ? "text-[hsl(33_100%_62%)]" : "text-primary"}`}
-                        />
-                        <span>{item}</span>
+              <div className="mt-8 grid items-center gap-8 sm:grid-cols-[auto_1fr] sm:gap-10">
+                <RetailReportCover
+                  priority
+                  className="w-44 justify-self-center shadow-xl shadow-navy/25 sm:w-52 sm:justify-self-start md:w-60 lg:w-64"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-navy">Who this report is for</p>
+                  <ul className="mt-3 border-t-2 border-primary">
+                    {AUDIENCE.map((group) => (
+                      <li key={group.who} className="border-b py-4">
+                        <p className="text-sm leading-relaxed md:text-base">
+                          <strong className="font-semibold">{group.who}</strong> {group.why}
+                        </p>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="mt-auto pt-8">
-                  <OrderButton
-                    packageName={pack.name}
-                    variant={pack.popular ? "orange" : "outline"}
-                    className="w-full justify-center"
-                  >
-                    {pack.cta}
-                  </OrderButton>
-                </div>
               </div>
-            ))}
+            </section>
           </div>
-          <p className="m-0 mt-6 text-sm text-ink-muted">Prices in US dollars.</p>
-        </div>
-      </section>
+        </main>
 
-      {/* How we did the research */}
-      <section aria-labelledby="research" className="px-4 pb-12 md:pb-16">
-        <div className={`${column} rounded-lg bg-surface-subtle p-6 md:p-10`}>
-          <h2 id="research" className={h2}>
-            How we did the research
-          </h2>
-          <p className="m-0 mt-4 text-base leading-relaxed text-ink-soft">
-            Built on Research NXT&apos;s GCC intelligence, which tracks the India centres of global companies one
-            centre at a time: where each centre is, when it opened and the services it delivers. For this report, our
-            analysts reviewed the job postings on each retail and consumer centre&apos;s own careers pages to see what
-            AI work is done in India, which tools are used and which roles are hired. Every finding traces back to a
-            named centre and a source.
-          </p>
-        </div>
-      </section>
-
-      {/* Questions */}
-      <section className="px-4 pb-12 md:pb-16">
-        <div className={column}>
-          <h2 className={h2}>Frequently asked questions</h2>
-          <div className="mt-5">
-            {FAQS.map((faq) => (
-              <details key={faq.question} open={faq.open} className="group border-t border-line-strong py-4 last:border-b">
-                <summary className="cursor-pointer list-none text-base font-semibold text-ink transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
-                  <span className="mr-3 inline-block text-primary transition-transform group-open:rotate-90 motion-reduce:transition-none">
-                    ›
-                  </span>
-                  {faq.question}
-                </summary>
-                <p className="m-0 max-w-2xl pt-2 text-base leading-relaxed text-ink-soft">{faq.answer}</p>
-              </details>
-            ))}
+        <section className="bg-navy px-4 py-10 text-white md:py-12">
+          <div className="mx-auto max-w-7xl">
+            <p className="text-sm font-semibold text-[hsl(33_100%_65%)]">How we did the research</p>
+            <h2 className="mt-3 text-2xl font-bold leading-snug tracking-tight text-white md:text-3xl">
+              Every finding traces back to a named centre and a source
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-white/75">
+              Built on Research NXT&apos;s GCC intelligence, which tracks the India centres of global companies one
+              centre at a time: where each centre is, when it opened and the services it delivers. For this report, our
+              analysts reviewed the job postings on each retail and consumer centre&apos;s own careers pages to see what
+              AI work is done in India, which tools are used and which roles are hired.
+            </p>
           </div>
+        </section>
 
-          {/* Closing call, as the foot of the brochure. */}
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t-2 border-ink pt-8 md:mt-16">
-            <div>
-              <p className="m-0 text-xl font-bold tracking-tight text-ink md:text-2xl">
-                Order now and get the full report today
-              </p>
-              <a href={`mailto:${ORDER_EMAIL}`} className="mt-1 inline-block text-base text-ink-soft hover:text-primary">
-                {ORDER_EMAIL}
-              </a>
+        <section aria-labelledby="contents" className="bg-background px-4 py-10 md:py-14">
+          <div className="mx-auto max-w-7xl">
+            <p className={eyebrow}>What is inside</p>
+            <h2 id="contents" className={h2}>
+              Four chapters, from the landscape to the leaders
+            </h2>
+            {/* Same accordion as the FAQ below. Sections stay in the HTML when collapsed, so crawlers still read them. */}
+            <div className="mt-6">
+              {TOC.map((chapter, index) => (
+                <details
+                  key={chapter.title}
+                  open={index === 0}
+                  className="group border-t border-primary/20 py-3 last:border-b"
+                >
+                  <summary className="cursor-pointer list-none text-base font-semibold transition-colors hover:text-primary md:text-lg [&::-webkit-details-marker]:hidden">
+                    <span className="mr-3 inline-block text-primary transition-transform group-open:rotate-90 motion-reduce:transition-none">
+                      ›
+                    </span>
+                    <span className="mr-3 tabular-nums text-primary">0{chapter.number}</span>
+                    {chapter.title}
+                  </summary>
+                  <div className="pb-3 pl-6 pt-2">
+                    {chapter.summary ? (
+                      <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">{chapter.summary}</p>
+                    ) : null}
+                    {chapter.sections ? (
+                      <ul className="mt-4 flex max-w-3xl flex-col gap-3 sm:gap-4">
+                        {chapter.sections.map((section) => (
+                          <li key={section.number} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3">
+                            <span className="text-sm font-semibold leading-6 tabular-nums text-muted-foreground">
+                              {section.number}
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-base font-semibold leading-6">{section.title}</span>
+                              {section.body ? (
+                                <span className="mt-0.5 hidden text-sm leading-relaxed text-muted-foreground sm:block md:text-base">
+                                  {section.body}
+                                </span>
+                              ) : null}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                </details>
+              ))}
             </div>
-            <a href="#packages" className={gcButtonClass({ size: "lg" })}>
-              Order the report
-            </a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <footer className="border-t border-line bg-surface-subtle px-4 py-5">
-        <div className={`${column} flex flex-wrap justify-between gap-2 text-xs text-ink-muted`}>
-          <span>&copy; 2026 Bamboo Reports, a Research NXT product. Pune, India</span>
-          <span>
-            <a href="https://bambooreports.com" className="text-ink hover:text-primary hover:underline">
-              bambooreports.com
-            </a>
-            <span className="mx-2" aria-hidden>
-              |
+        <section aria-labelledby="packages" className="bg-background px-4 pb-10 md:pb-14">
+          <div className="mx-auto max-w-7xl">
+            <p className={eyebrow}>Packages</p>
+            <h2 id="packages" className={`${h2} scroll-mt-8`}>
+              Choose your package
+            </h2>
+            <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-3 lg:items-stretch">
+              {PACKAGES.map((pack) => (
+                <div
+                  key={pack.name}
+                  className={cn(
+                    "flex min-w-0 flex-col rounded-lg p-6 md:p-7",
+                    pack.popular ? "bg-navy text-white" : "border border-primary/20 bg-background",
+                  )}
+                >
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3
+                      className={cn(
+                        "text-lg font-bold tracking-tight md:text-xl",
+                        pack.popular ? "text-white" : "text-navy",
+                      )}
+                    >
+                      {pack.name}
+                    </h3>
+                    <span
+                      className={cn(
+                        "text-right text-sm",
+                        pack.popular ? "font-semibold text-[hsl(33_100%_65%)]" : "text-muted-foreground",
+                      )}
+                    >
+                      {pack.popular ? "Most popular" : pack.note}
+                    </span>
+                  </div>
+                  <p
+                    className={cn(
+                      "mt-4 text-3xl font-bold tabular-nums tracking-tight",
+                      pack.popular ? "text-white" : "text-navy",
+                    )}
+                  >
+                    {pack.priceFrom ? <span className="mr-2 text-sm font-semibold tracking-normal">From</span> : null}
+                    {pack.price}
+                  </p>
+                  <div className={cn("mt-6 border-t pt-5", pack.popular ? "border-white/20" : "border-primary/15")}>
+                    {pack.builds ? (
+                      <p className={cn("mb-3 text-sm font-semibold", pack.popular ? "text-white" : "text-foreground")}>
+                        {pack.builds}
+                      </p>
+                    ) : null}
+                    <ul className="space-y-3">
+                      {pack.items.map((item) => (
+                        <li
+                          key={item}
+                          className={cn(
+                            "flex gap-3 text-sm leading-relaxed md:text-base",
+                            pack.popular ? "text-white/85" : "text-muted-foreground",
+                          )}
+                        >
+                          <RiCheckLine
+                            aria-hidden
+                            className={cn(
+                              "mt-1 h-4 w-4 flex-none",
+                              pack.popular ? "text-[hsl(33_100%_65%)]" : "text-primary",
+                            )}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="mt-auto pt-8">
+                    <OrderTrigger
+                      packageName={pack.name}
+                      button={{ size: "lg", variant: pack.popular ? "default" : "outline" }}
+                      className={cn(
+                        "w-full cursor-pointer font-semibold",
+                        pack.popular && "bg-white text-navy hover:bg-white/90",
+                      )}
+                    >
+                      {pack.cta}
+                    </OrderTrigger>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">Prices in US dollars.</p>
+          </div>
+        </section>
+
+        <section className="bg-background px-4 pb-10 md:pb-14">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl">
+              Frequently asked questions
+            </h2>
+            <div className="mt-5">
+              {FAQS.map((faq) => (
+                <details
+                  key={faq.question}
+                  open={faq.open}
+                  className="group border-t border-primary/20 py-3 last:border-b"
+                >
+                  <summary className="cursor-pointer list-none text-base font-semibold transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+                    <span className="mr-3 inline-block text-primary transition-transform group-open:rotate-90 motion-reduce:transition-none">
+                      ›
+                    </span>
+                    {faq.question}
+                  </summary>
+                  <p className="max-w-2xl pt-2 text-base leading-relaxed text-muted-foreground">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <footer className="border-t border-white/10 bg-navy px-4 py-5">
+          <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 text-xs text-white/70">
+            <span>&copy; 2026 Bamboo Reports - A Research NXT Product &middot; Pune, India</span>
+            <span>
+              Powered by{" "}
+              <a href="https://bambooreports.com" className="text-white hover:text-[hsl(33_100%_65%)] hover:underline">
+                Bamboo Reports
+              </a>{" "}
+              GCC Intelligence &middot;{" "}
+              <a
+                href="https://bambooreports.com/privacy-policy"
+                className="text-white hover:text-[hsl(33_100%_65%)] hover:underline"
+              >
+                Privacy policy
+              </a>
             </span>
-            <a href="https://bambooreports.com/privacy-policy" className="text-ink hover:text-primary hover:underline">
-              Privacy policy
-            </a>
-          </span>
-        </div>
-      </footer>
+          </div>
+        </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pt-3 backdrop-blur-sm pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
-        <a href="#packages" className={gcButtonClass({ size: "lg", className: "w-full justify-center" })}>
-          Order the report
-          <RiArrowRightLine className="h-4 w-4" aria-hidden />
-        </a>
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/15 bg-background/95 px-4 pt-3 backdrop-blur-sm pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+          <Button asChild size="lg" className="w-full font-semibold">
+            <a href="#packages">
+              Order the report
+              <RiArrowRightLine className="ml-2 h-4 w-4" aria-hidden />
+            </a>
+          </Button>
+        </div>
       </div>
-    </div>
     </ReportOrderProvider>
   );
 };
