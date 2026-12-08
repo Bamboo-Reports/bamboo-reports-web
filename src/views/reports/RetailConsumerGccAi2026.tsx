@@ -168,17 +168,17 @@ const TOC: TocChapter[] = [
 const PACKAGES = [
   {
     name: "Report",
-    price: "USD 699",
+    price: "$699",
     note: "Single user",
     builds: null,
     items: ["The full AI in India’s Retail & Consumer GCCs report (PDF)"],
     cta: "Order the report",
-    jotformValue: "Report (USD 699)",
+    jotformValue: "Report ($699)",
     popular: false,
   },
   {
     name: "AI Strategic Pack",
-    price: "USD 999",
+    price: "$999",
     note: "Report, directory and analyst briefing",
     builds: "The report, plus",
     items: [
@@ -188,18 +188,18 @@ const PACKAGES = [
       "A directory refresh after six months",
     ],
     cta: "Order the pack",
-    jotformValue: "AI Strategic Pack (USD 999)",
+    jotformValue: "AI Strategic Pack ($999)",
     popular: true,
   },
   {
     name: "Enterprise",
     priceFrom: true,
-    price: "USD 2,499",
+    price: "$2,499",
     note: "Priced on request",
     builds: "Everything in the pack, plus",
     items: ["A company-wide licence", "Custom research or a GCC Connect roundtable"],
     cta: "Order Enterprise",
-    jotformValue: "Enterprise (from USD 2,499)",
+    jotformValue: "Enterprise (from $2,499)",
     popular: false,
   },
 ];
