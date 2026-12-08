@@ -116,12 +116,12 @@ const GccConnect = () => (
     {/* Hero */}
     <section className="relative overflow-hidden bg-neutral-900 text-white">
       <img
-        src={img("room-in-session")}
+        src={img("hero-roundtable")}
         alt="GCC leaders around the table at our Bengaluru roundtable"
-        width={1512}
-        height={794}
+        width={2800}
+        height={1867}
         fetchPriority="high"
-        className="absolute inset-0 size-full object-cover object-[60%_40%]"
+        className="absolute inset-0 size-full object-cover object-[70%_45%]"
       />
       <div
         aria-hidden="true"
@@ -182,13 +182,13 @@ const GccConnect = () => (
     <section className={cn(pageX, sectionY)}>
       <div className={cn(column, "flex flex-wrap items-center gap-x-16 gap-y-14")}>
         <img
-          src={img("leaders-mid-discussion")}
-          alt="Two leaders mid-discussion at a roundtable"
-          width={492}
-          height={386}
+          src={img("leaders-in-conversation")}
+          alt="A leader making a point to the table at our Bengaluru roundtable"
+          width={1400}
+          height={933}
           loading="lazy"
           decoding="async"
-          className="block aspect-[5/4] w-full min-w-0 flex-[1_1_420px] rounded-lg object-cover"
+          className="block aspect-[5/4] w-full min-w-0 flex-[1_1_420px] rounded-lg object-cover object-[62%_center]"
         />
         <div className="flex min-w-0 flex-[1.2_1_480px] flex-col gap-8">
           <div className="flex flex-col gap-4">
@@ -276,13 +276,13 @@ const GccConnect = () => (
           </div>
         </div>
         <img
-          src={img("leader-making-a-point")}
-          alt="A leader making a point to the room"
-          width={492}
-          height={386}
+          src={img("host-presenting-a-gift")}
+          alt="A host presenting a gift to a guest at our Bengaluru roundtable"
+          width={2200}
+          height={1467}
           loading="lazy"
           decoding="async"
-          className="block aspect-[4/5] w-full min-w-0 flex-[1_1_380px] rounded-lg object-cover max-[760px]:aspect-[5/4]"
+          className="block aspect-[4/5] w-full min-w-0 flex-[1_1_380px] rounded-lg object-cover object-[45%_center] max-[760px]:aspect-[5/4]"
         />
       </div>
     </section>
@@ -291,13 +291,13 @@ const GccConnect = () => (
     <section className={cn(pageX, sectionY, "bg-surface-subtle")}>
       <div className={cn(column, "flex flex-col gap-10")}>
         <img
-          src={img("h-1b-group-photo")}
-          alt="The fifteen leaders at our Bengaluru roundtable"
-          width={1512}
-          height={794}
+          src={img("h-1b-group-outdoors")}
+          alt="The leaders who joined our Bengaluru roundtable, outside the Hilton Bengaluru"
+          width={2400}
+          height={1600}
           loading="lazy"
           decoding="async"
-          className="block aspect-[21/9] w-full rounded-lg object-cover object-[center_32%]"
+          className="block aspect-[21/9] w-full rounded-lg object-cover object-[center_48%]"
         />
         <div className="flex flex-wrap gap-x-16 gap-y-6">
           <div className="min-w-0 flex-[1_1_380px]">

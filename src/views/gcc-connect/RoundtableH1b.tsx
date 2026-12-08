@@ -64,12 +64,12 @@ const AGREED = [
 ];
 
 const MOSAIC = [
-  { photo: "room-in-session", alt: "The roundtable in session at the Hilton Bengaluru", width: 1512, height: 794, place: "col-[1/9] row-[1/3]", position: "object-[center_45%]" },
-  { photo: "leaders-mid-discussion", alt: "Two leaders mid-discussion", width: 492, height: 386, place: "col-[9/13] row-[1/2]" },
-  { photo: "leader-making-a-point", alt: "A leader making a point to the room", width: 492, height: 386, place: "col-[9/13] row-[2/3]" },
-  { photo: "leaders-listening", alt: "Leaders listening at the table", width: 492, height: 386, place: "col-[1/5] row-[3/4]" },
-  { photo: "passing-a-card", alt: "Passing a card across the table", width: 492, height: 387, place: "col-[5/9] row-[3/4]" },
-  { photo: "conversation-over-lunch", alt: "A conversation over lunch", width: 492, height: 387, place: "col-[9/13] row-[3/4]" },
+  { photo: "hero-roundtable", alt: "The roundtable in session at the Hilton Bengaluru", width: 2800, height: 1867, place: "col-[1/9] row-[1/3]", position: "object-[center_55%]" },
+  { photo: "leaders-in-conversation", alt: "A leader making a point to the table", width: 1400, height: 933, place: "col-[9/13] row-[1/2]", position: "object-[62%_center]" },
+  { photo: "host-presenting-a-gift", alt: "A host presenting a gift to a guest", width: 2200, height: 1467, place: "col-[9/13] row-[2/3]", position: "object-[45%_center]" },
+  { photo: "leaders-listening", alt: "A leader speaking at the table", width: 1400, height: 933, place: "col-[1/5] row-[3/4]", position: "object-[55%_35%]" },
+  { photo: "passing-a-card", alt: "Passing a gift across the table", width: 1400, height: 933, place: "col-[5/9] row-[3/4]", position: "object-[45%_center]" },
+  { photo: "conversation-over-lunch", alt: "A conversation over lunch", width: 1400, height: 933, place: "col-[9/13] row-[3/4]", position: "object-[52%_30%]" },
 ];
 
 const TESTIMONIALS = [
@@ -140,12 +140,12 @@ const RoundtableH1b = () => (
     {/* Hero */}
     <section className="relative overflow-hidden bg-neutral-900 text-white">
       <img
-        src={img("h-1b-group-photo")}
+        src={img("h-1b-group-outdoors")}
         alt="The fifteen leaders who joined the roundtable, outside the Hilton Bengaluru"
-        width={1512}
-        height={794}
+        width={2400}
+        height={1600}
         fetchPriority="high"
-        className="absolute inset-0 size-full object-cover object-[center_22%] max-[760px]:!h-[300px]"
+        className="absolute inset-0 size-full object-cover object-[center_52%] max-[760px]:!h-[300px] max-[760px]:object-[center_45%]"
       />
       <div
         aria-hidden="true"
