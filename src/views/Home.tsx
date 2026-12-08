@@ -1,4 +1,5 @@
 import DemoLinkHandler from "@/components/home/DemoLinkHandler";
+import FeaturedSpots from "@/components/home/FeaturedSpots";
 import Features from "@/components/home/Features";
 import Footer from "@/components/layout/Footer";
 import GccStatsBand from "@/components/home/GccStatsBand";
@@ -24,6 +25,7 @@ const Home = () => {
         <Hero />
         <GccStatsBand />
         <LatestReportSection />
+        <FeaturedSpots />
         <Features />
         <IntelligenceSpans />
         <WhoBenefits />

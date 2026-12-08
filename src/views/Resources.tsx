@@ -7,6 +7,7 @@ import { Lines } from "@/components/marketing/OfferBlocks";
 import { TrailingArrow } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import retailAiCover from "@/assets/ai-retail-consumer-gccs-2026-cover.webp";
 import q2ReportCover from "@/assets/india-gcc-report-q2-2026-cover.webp";
 import q3ReportCover from "@/assets/india-gcc-report-q3-2026-cover.webp";
 import commuteCover from "@/assets/navigating-corporate-commute-cover.webp";
@@ -26,6 +27,12 @@ type Report = {
 const RNXT_REPORTS = "https://researchnxt.com/resources/reports-whitepapers";
 
 const reports: Report[] = [
+  {
+    href: "/reports/ai-in-india-retail-consumer-gccs-2026",
+    title: "AI in India’s Retail &\nConsumer GCCs 2026",
+    released: "2026-12-08",
+    cover: retailAiCover.src,
+  },
   {
     href: "/reports/india-gcc-report-q3-2026",
     title: "The Q3 2026\nIndia GCC report",
