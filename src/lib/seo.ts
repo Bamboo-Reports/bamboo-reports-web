@@ -72,7 +72,7 @@ const PAGE_META = {
   "/reports/ai-in-india-retail-consumer-gccs-2026": {
     title: "AI in India's Retail & Consumer GCCs 2026 | Bamboo Reports",
     ogTitle: "AI in India's Retail & Consumer GCCs 2026",
-    description: "How the India centres of leading retailers and consumer brands are building with AI: 211 companies, 26 cities, the use cases and the leaders. Order the report.",
+    description: "How the India centres of leading retailers and consumer brands are building with AI: the landscape, the technologies, the use cases and the leaders. Order the report.",
     type: "article",
   },
   "/gcc-connect": {

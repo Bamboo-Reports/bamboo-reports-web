@@ -1,6 +1,7 @@
 import { RiArrowRightLine, RiCheckLine } from "@remixicon/react";
 import logo from "@/assets/bamboo-logo.svg";
 import StructuredData from "@/components/StructuredData";
+import { gcButtonClass } from "@/components/gcc-connect/ui";
 import { OrderButton, ReportOrderProvider } from "@/components/reports/ReportOrder";
 
 const PATH = "/reports/ai-in-india-retail-consumer-gccs-2026";
@@ -8,25 +9,159 @@ const TITLE = "AI in India’s Retail & Consumer GCCs 2026";
 
 const ORDER_EMAIL = "enquiry@bambooreports.com";
 
-// The two figures the brochure leads with.
-const NUMBERS = [
-  { value: "211", label: "Retail & consumer accounts with centres in India" },
-  { value: "26", label: "Cities hosting their capability centres" },
+// Who the report is written for, from the front of the report. The first line is
+// trimmed so all three sit on one line each in their columns.
+const AUDIENCE = [
+  {
+    who: "GCC leaders and CXOs",
+    why: "who want to benchmark their AI progress",
+  },
+  {
+    who: "Technology, consulting and IT service providers",
+    why: "selling to retail and consumer GCCs",
+  },
+  {
+    who: "Investors, partners and ecosystem players",
+    why: "tracking AI in global retail",
+  },
 ];
 
-// The report's three chapters, in order, numbered as on the brochure.
-const INSIDE = [
+type TocChapter = {
+  number: string;
+  title: string;
+  summary?: string;
+  sections?: { number: string; title: string; body?: string }[];
+};
+
+// The report's four chapters. Section numbers are as in the report; the executive
+// summary and appendix are left off the page.
+const TOC: TocChapter[] = [
   {
-    title: "The retail and consumer GCC landscape",
-    body: "Who the India centres of global retailers and consumer brands are, where they operate, and what they deliver for their parent companies around the world.",
+    number: "1",
+    title: "Retail & Consumer GCCs in India: the landscape",
+    summary:
+      "Who these centres are, how the ecosystem has grown, where it is concentrated and what it delivers to parent companies around the world.",
+    sections: [
+      {
+        number: "1.1",
+        title: "From back office to global capability",
+        body: "How retail and consumer GCCs in India have evolved from support centres into strategic hubs, and the major shifts along the way.",
+      },
+      {
+        number: "1.2",
+        title: "The market at a glance",
+        body: "The size and shape of the ecosystem: the retail and consumer segments it spans and where the parent companies are headquartered.",
+      },
+      {
+        number: "1.3",
+        title: "Scale and maturity",
+        body: "How small, mid-size and large centres compare, and which segments run the largest India operations.",
+      },
+      {
+        number: "1.4",
+        title: "Where they build",
+        body: "The leading cities and the emerging hubs, and how each retail and consumer segment clusters across India.",
+      },
+      {
+        number: "1.5",
+        title: "What they build",
+        body: "The mandates these centres hold, the business functions they run for their parent companies, and how many serve global markets.",
+      },
+      {
+        number: "1.6",
+        title: "Recent moves",
+        body: "New centres, expansions and other notable developments shaping the ecosystem.",
+      },
+      {
+        number: "1.7",
+        title: "The technology foundation",
+        body: "The enterprise platforms that underpin these centres and form the base for their AI programmes.",
+      },
+    ],
   },
   {
-    title: "How far AI has spread",
-    body: "Which centres are ahead on AI, the generative and agentic AI they are building, the tools and vendors behind it, and the AI talent they are hiring.",
+    number: "2",
+    title: "AI in Retail & Consumer GCCs",
+    summary: "How far AI has spread across these centres, who is ahead, how they are building it and the talent behind it.",
+    sections: [
+      {
+        number: "2.1",
+        title: "How far AI has spread",
+        body: "The share of centres actively working on AI, and how many have moved to day-to-day use of commercial AI tools.",
+      },
+      { number: "2.2", title: "Who is ahead", body: "AI leadership by segment, headquarters region, centre size and city." },
+      {
+        number: "2.3",
+        title: "The technology choices",
+        body: "The balance of generative AI, agentic AI, machine learning and computer vision, and the tools and platforms in use.",
+      },
+      { number: "2.4", title: "The vendor landscape", body: "The cloud, model and AI tool providers behind these programmes." },
+      {
+        number: "2.5",
+        title: "Build or buy",
+        body: "Which companies build their own AI, which rely on vendors, and which combine both.",
+      },
+      {
+        number: "2.6",
+        title: "The AI talent engine",
+        body: "The AI roles in highest demand, where AI hiring is concentrated, and which companies have built dedicated AI teams and centres of excellence.",
+      },
+    ],
   },
   {
-    title: "Use cases and AI leaders",
-    body: "The AI use cases these centres invest in most, from engineering and automation to supply chain and customer experience, with company case studies and the front-runners named.",
+    number: "3",
+    title: "AI use cases in retail and consumer",
+    summary: "What these centres are using AI for, across functions and segments, with real examples.",
+    sections: [
+      {
+        number: "3.1",
+        title: "The use-case map",
+        body: "Where AI is being applied, from software engineering and enterprise automation to customer experience, merchandising and supply chain.",
+      },
+      {
+        number: "3.2",
+        title: "The top AI use cases",
+        body: "The use cases that retail and consumer GCCs are investing in most.",
+      },
+      { number: "3.3", title: "AI across the business", body: "Which business functions are using AI, and for what." },
+      {
+        number: "3.4",
+        title: "Segment playbooks",
+        body: "How grocery, e-commerce, fashion, automotive and consumer goods companies each prioritise AI.",
+      },
+      {
+        number: "3.5",
+        title: "AI in action",
+        body: "Case studies of named companies: the business problem, what the India team is building and the technology behind it.",
+      },
+    ],
+  },
+  {
+    number: "4",
+    title: "The AI leaders and the road ahead",
+    summary: "Who is leading, where AI in retail and consumer is heading, and what it means for leaders and providers.",
+    sections: [
+      {
+        number: "4.1",
+        title: "The AI leaders",
+        body: "The most AI-active retail and consumer GCCs in India, with spotlights on the front-runners.",
+      },
+      {
+        number: "4.2",
+        title: "The future of AI in retail and consumer goods",
+        body: "What to expect next, and how the role of India centres is likely to change.",
+      },
+      {
+        number: "4.3",
+        title: "What it means for GCC leaders",
+        body: "How to benchmark your centre against your peers.",
+      },
+      {
+        number: "4.4",
+        title: "What it means for technology and service providers",
+        body: "Where the opportunities are, by segment, use case and location.",
+      },
+    ],
   },
 ];
 
@@ -192,18 +327,11 @@ const RetailConsumerGccAi2026 = () => {
             <p className="hero-rise m-0 mt-5 max-w-[30ch] text-xl leading-snug text-ink-soft [animation-delay:120ms] md:text-2xl">
               How the India centres of leading retailers and consumer brands are building with AI
             </p>
-            <p className="hero-rise m-0 mt-4 text-base text-ink-muted [animation-delay:160ms]">
-              For GCC leaders, technology providers and investors.
-            </p>
-            <div className="hero-rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 [animation-delay:200ms]">
-              <OrderButton size="lg">
-                Order the report
-                <RiArrowRightLine className="h-4 w-4" aria-hidden />
-              </OrderButton>
-              <span className="text-base text-ink-soft">
-                From <strong className="font-semibold text-ink">USD 699</strong>
-              </span>
-            </div>
+            {/* Takes the reader to the packages; each package's own button opens the order form. */}
+            <a href="#packages" className={gcButtonClass({ size: "lg", className: "hero-rise mt-8 [animation-delay:160ms]" })}>
+              Order the report
+              <RiArrowRightLine className="h-4 w-4" aria-hidden />
+            </a>
           </div>
           <ReportCover className="hero-rise w-56 justify-self-start [animation-delay:160ms] sm:w-64 lg:w-72 lg:justify-self-end" />
         </div>
@@ -211,47 +339,94 @@ const RetailConsumerGccAi2026 = () => {
 
       <main className="px-4 py-12 md:py-16">
         <div className={`${column} flex flex-col gap-14`}>
-            {/* Key numbers */}
-            <section aria-label="Key numbers">
-              <dl className="m-0 grid gap-x-12 gap-y-6 sm:grid-cols-2">
-                {NUMBERS.map((stat) => (
-                  <div key={stat.label} className="flex items-center gap-5">
-                    <dd className="m-0 text-6xl font-bold leading-none tracking-[-0.03em] text-primary tabular-nums md:text-7xl">
-                      {stat.value}
-                    </dd>
-                    <dt className="max-w-[16ch] text-base leading-snug text-ink-soft md:text-lg">{stat.label}</dt>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            {/* What is inside */}
-            <section aria-labelledby="inside">
-              <h2 id="inside" className={h2}>
-                What is inside
+            {/* About the report, and who it is for */}
+            <section aria-labelledby="about">
+              <h2 id="about" className={h2}>
+                About the report
               </h2>
-              <ol className="m-0 mt-6 grid list-none gap-y-8 p-0 sm:grid-cols-3">
-                {INSIDE.map((chapter, index) => (
-                  <li
-                    key={chapter.title}
-                    className={index === 0 ? "sm:pr-6" : "sm:border-l sm:border-line-strong sm:px-6 sm:last:pr-0"}
-                  >
-                    <span className="block text-4xl font-bold leading-none tracking-[-0.03em] text-primary tabular-nums">
-                      0{index + 1}
-                    </span>
-                    <h3 className="m-0 mt-4 text-lg font-bold leading-snug tracking-[-0.01em] text-ink">{chapter.title}</h3>
-                    <p className="m-0 mt-2 text-base leading-relaxed text-ink-soft">{chapter.body}</p>
+              <p className="m-0 mt-4 text-lg leading-relaxed text-ink-soft md:text-xl">
+                India has become the engine room for the world&apos;s leading retailers and consumer brands. This
+                report maps who these global capability centres are, where they operate and what they deliver. It then
+                goes inside the AI work they are doing: the technologies, the talent and the use cases that are
+                reshaping retail and consumer businesses worldwide.
+              </p>
+              <h3 className="m-0 mt-10 text-base font-semibold text-ink">Who this report is for</h3>
+              {/* Three columns once each is wide enough to hold its lines unbroken; stacked below that. */}
+              <ul className="m-0 mt-4 grid list-none gap-x-10 gap-y-5 p-0 xl:grid-cols-3">
+                {AUDIENCE.map((group) => (
+                  <li key={group.who} className="border-t-2 border-ink pt-4 text-base leading-relaxed text-ink-soft">
+                    <strong className="block font-semibold text-ink">{group.who}</strong>
+                    {group.why}
                   </li>
                 ))}
-              </ol>
+              </ul>
             </section>
+
+          {/* What is inside: the report's chapters and sections */}
+          <section aria-labelledby="contents">
+            <h2 id="contents" className={h2}>
+              What is inside
+            </h2>
+            <p className="m-0 mt-4 max-w-[70ch] text-base leading-relaxed text-ink-soft">
+              Four chapters, from the landscape to the leaders.
+            </p>
+            {/*
+              Each chapter opens and closes; the first starts open to show
+              there is more inside. Closed chapters keep their sections in the
+              HTML, so crawlers still read them. On phones the section
+              descriptions drop out to keep an open chapter short.
+            */}
+            <div className="mt-8 border-b border-line-strong">
+              {TOC.map((chapter, index) => (
+                <details key={chapter.title} open={index === 0} className="group border-t border-line-strong">
+                  <summary className="grid cursor-pointer list-none grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 py-6 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] [&::-webkit-details-marker]:hidden">
+                    <span className="text-2xl font-bold leading-none tracking-[-0.02em] text-primary tabular-nums">
+                      0{chapter.number}
+                    </span>
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <h3 className="m-0 text-lg font-bold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-primary md:text-xl">
+                        {chapter.title}
+                      </h3>
+                      {chapter.summary ? (
+                        <p className="m-0 max-w-[70ch] text-base leading-relaxed text-ink-soft">{chapter.summary}</p>
+                      ) : null}
+                    </div>
+                    {/* A plus that turns into a minus while the chapter is open. */}
+                    <span aria-hidden className="relative size-5 flex-none self-center text-ink">
+                      <span className="absolute left-0 top-1/2 h-0.5 w-5 -translate-y-1/2 rounded-full bg-current" />
+                      <span className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 rounded-full bg-current transition-transform duration-150 group-open:scale-y-0 motion-reduce:transition-none" />
+                    </span>
+                  </summary>
+                  {chapter.sections ? (
+                    <ul className="m-0 flex max-w-[52rem] list-none flex-col gap-y-3 p-0 pb-8 pl-14 sm:gap-y-5 sm:pl-[4.5rem]">
+                      {chapter.sections.map((section) => (
+                        <li key={section.number} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3">
+                          <span className="text-sm font-semibold leading-6 text-ink-muted tabular-nums">
+                            {section.number}
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-base font-semibold leading-6 text-ink">{section.title}</span>
+                            {section.body ? (
+                              <span className="mt-1 hidden text-base leading-relaxed text-ink-soft sm:block">
+                                {section.body}
+                              </span>
+                            ) : null}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </details>
+              ))}
+            </div>
+          </section>
         </div>
       </main>
 
       {/* Packages */}
       <section aria-labelledby="packages" className="px-4 pb-12 md:pb-16">
         <div className={column}>
-          <h2 id="packages" className={h2}>
+          <h2 id="packages" className={`${h2} scroll-mt-8`}>
             Choose your package
           </h2>
           <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-5 gap-y-8 lg:grid-cols-3 lg:items-stretch">
@@ -318,7 +493,7 @@ const RetailConsumerGccAi2026 = () => {
           <h2 id="research" className={h2}>
             How we did the research
           </h2>
-          <p className="m-0 mt-4 max-w-[70ch] text-base leading-relaxed text-ink-soft">
+          <p className="m-0 mt-4 text-base leading-relaxed text-ink-soft">
             Built on Research NXT&apos;s GCC intelligence, which tracks the India centres of global companies one
             centre at a time: where each centre is, when it opened and the services it delivers. For this report, our
             analysts reviewed the job postings on each retail and consumer centre&apos;s own careers pages to see what
@@ -356,7 +531,9 @@ const RetailConsumerGccAi2026 = () => {
                 {ORDER_EMAIL}
               </a>
             </div>
-            <OrderButton size="lg">Order the report</OrderButton>
+            <a href="#packages" className={gcButtonClass({ size: "lg" })}>
+              Order the report
+            </a>
           </div>
         </div>
       </section>
@@ -379,10 +556,10 @@ const RetailConsumerGccAi2026 = () => {
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pt-3 backdrop-blur-sm pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
-        <OrderButton size="lg" className="w-full justify-center">
+        <a href="#packages" className={gcButtonClass({ size: "lg", className: "w-full justify-center" })}>
           Order the report
           <RiArrowRightLine className="h-4 w-4" aria-hidden />
-        </OrderButton>
+        </a>
       </div>
     </div>
     </ReportOrderProvider>
