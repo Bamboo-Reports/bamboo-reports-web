@@ -1,6 +1,7 @@
 import { RiDownloadLine } from "@remixicon/react";
 import logo from "@/assets/bamboo-logo.svg";
 import JotFormEmbed from "@/components/JotFormEmbed";
+import { FeaturedSpotCards } from "@/components/home/FeaturedSpots";
 import { Button } from "@/components/ui/button";
 import StructuredData from "@/components/StructuredData";
 import q3ReportCover from "@/assets/india-gcc-report-q3-2026-cover.webp";
@@ -258,6 +259,21 @@ const IndiaGccReportQ32026 = () => {
         </div>
       </main>
 
+      <section aria-labelledby="more-from-us" className="bg-background px-4 pb-10 md:pb-14">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-semibold text-primary">Reports and roundtables</p>
+          <h2
+            id="more-from-us"
+            className="mt-3 text-balance text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl"
+          >
+            Go deeper with our research, or meet the leaders behind the numbers in person
+          </h2>
+          <div className="mt-6">
+            <FeaturedSpotCards source="q3-report-retail-ai" />
+          </div>
+        </div>
+      </section>
+
       <section className="bg-navy px-4 py-10 text-white md:py-12">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
           <div>
@@ -347,7 +363,7 @@ const IndiaGccReportQ32026 = () => {
         </div>
       </section>
 
-      <section className="bg-background px-4 py-10 md:py-14">
+      <section className="bg-background px-4 pb-10 md:pb-14">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl">
             Frequently asked questions
