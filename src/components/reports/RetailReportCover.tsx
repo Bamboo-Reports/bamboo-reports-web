@@ -1,16 +1,17 @@
-import cover from "@/assets/ai-retail-consumer-gccs-2026-cover.webp";
+import cover from "@/assets/ai-in-india-retail-consumer-gccs-2026-cover.webp";
 import { cn } from "@/lib/utils";
 
 /**
- * The cover of AI in India's Retail & Consumer GCCs. Set its width with a
- * class; the height follows from the cover's own proportions.
+ * The cover of AI in India's Retail & Consumer GCCs, the same one its report
+ * page shows. Set its width with a class; the height follows from the
+ * cover's own A4 proportions.
  */
 const RetailReportCover = ({ className, priority = false }: { className?: string; priority?: boolean }) => (
   <img
     src={cover.src}
-    alt="Report cover: AI in India’s Retail & Consumer GCCs, by Bamboo Reports, with the main GCC cities marked on a map of India"
-    width={900}
-    height={1165}
+    alt="Report cover: AI in India’s Retail & Consumer GCCs, December 2026 Edition, by Bamboo Reports"
+    width={1655}
+    height={2340}
     loading={priority ? undefined : "lazy"}
     fetchPriority={priority ? "high" : undefined}
     decoding="async"

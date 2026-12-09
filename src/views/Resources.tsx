@@ -7,7 +7,7 @@ import { TrailingArrow } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import retailAiCover from "@/assets/ai-retail-consumer-gccs-2026-cover.webp";
+import retailAiCover from "@/assets/ai-in-india-retail-consumer-gccs-2026-cover.webp";
 import momentumAugustCover from "@/assets/india-gcc-momentum-report-august-2026-cover.webp";
 import momentumDecemberCover from "@/assets/india-gcc-momentum-report-december-2026-cover.webp";
 import commuteCover from "@/assets/navigating-corporate-commute-cover.webp";
