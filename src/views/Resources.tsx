@@ -8,8 +8,8 @@ import { TrailingArrow } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import retailAiCover from "@/assets/ai-retail-consumer-gccs-2026-cover.webp";
-import q2ReportCover from "@/assets/india-gcc-report-q2-2026-cover.webp";
-import q3ReportCover from "@/assets/india-gcc-report-q3-2026-cover.webp";
+import momentumAugustCover from "@/assets/india-gcc-momentum-report-august-2026-cover.webp";
+import momentumDecemberCover from "@/assets/india-gcc-momentum-report-december-2026-cover.webp";
 import commuteCover from "@/assets/navigating-corporate-commute-cover.webp";
 import cxCover from "@/assets/transforming-cx-cover.webp";
 
@@ -34,16 +34,16 @@ const reports: Report[] = [
     cover: retailAiCover.src,
   },
   {
-    href: "/reports/india-gcc-report-q3-2026",
-    title: "The Q3 2026\nIndia GCC report",
+    href: "/reports/india-gcc-momentum-report-december-2026",
+    title: "India GCC Momentum Report\nDecember 2026 Edition",
     released: "2026-11-02",
-    cover: q3ReportCover.src,
+    cover: momentumDecemberCover.src,
   },
   {
-    href: "/reports/india-gcc-report-q2-2026",
-    title: "The Q2 2026\nIndia GCC report",
+    href: "/reports/india-gcc-momentum-report-august-2026",
+    title: "India GCC Momentum Report\nAugust 2026 Edition",
     released: "2026-08-14",
-    cover: q2ReportCover.src,
+    cover: momentumAugustCover.src,
   },
   {
     href: `${RNXT_REPORTS}/navigating-corporate-commute-for-gccs-in-india`,

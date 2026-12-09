@@ -53,26 +53,26 @@ const PAGE_META = {
   },
   "/resources": {
     title: "Resources | India GCC Reports | Bamboo Reports",
-    description: "Reports on India's Global Capability Centres, including the India GCC Quarterly Report, from the team tracking the market centre by centre.",
+    description: "Reports on India's Global Capability Centres, including the India GCC Momentum Report, from the team tracking the market centre by centre.",
   },
-  "/reports/india-gcc-report-q2-2026": {
-    title: "India GCC Quarterly Report, Q2 2026 | Bamboo Reports",
-    ogTitle: "India GCC Quarterly Report, Q2 2026 (April to June)",
-    description: "The Q2 2026 India GCC Quarterly Report: 110 centres across 99 companies and 27 cities, 40 first-time entrants, 75K+ announced roles and AI-first centres.",
+  "/reports/india-gcc-momentum-report-august-2026": {
+    title: "India GCC Momentum Report, August 2026 | Bamboo Reports",
+    ogTitle: "India GCC Momentum Report, August 2026 Edition",
+    description: "India GCC Momentum Report, August 2026 Edition: 110 centres, 99 companies, 27 cities, 40 first-time entrants, 75K+ announced roles and AI-first centres.",
     image: `${SITE_URL}/gcc/india-gcc-report-share-card-q2-2026.png`,
     type: "article",
   },
-  "/reports/india-gcc-report-q3-2026": {
-    title: "India GCC Quarterly Report, Q3 2026 | Bamboo Reports",
-    ogTitle: "India GCC Quarterly Report, Q3 2026 (July to September)",
-    description: "The Q3 2026 India GCC Quarterly Report: 164 centres across 143 companies and 38 cities, 51 first-time entrants, 80K+ announced roles and an industrial surge.",
+  "/reports/india-gcc-momentum-report-december-2026": {
+    title: "India GCC Momentum Report, December 2026 | Bamboo Reports",
+    ogTitle: "India GCC Momentum Report, December 2026 Edition",
+    description: "India GCC Momentum Report, December 2026 Edition: 164 centres, 143 companies, 38 cities, 51 first-time entrants, 80K+ announced roles and an industrial surge.",
     image: `${SITE_URL}/gcc/india-gcc-report-share-card-q3-2026.png`,
     type: "article",
   },
   "/reports/ai-in-india-retail-consumer-gccs-2026": {
     title: "AI in India's Retail & Consumer GCCs 2026 | Bamboo Reports",
     ogTitle: "AI in India's Retail & Consumer GCCs 2026",
-    description: "How the India centres of leading retailers and consumer brands are building with AI: the landscape, the technologies, the use cases and the leaders. Order the report.",
+    description: "How the India centres of the world's leading retailers and consumer brands are putting AI to work: who is ahead, and the tools, vendors and talent behind it.",
     type: "article",
   },
   "/gcc-connect": {

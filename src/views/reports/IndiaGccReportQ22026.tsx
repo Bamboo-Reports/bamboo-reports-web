@@ -1,19 +1,14 @@
-import { RiDownloadLine } from "@remixicon/react";
+import Link from "next/link";
 import logo from "@/assets/bamboo-logo.svg";
 import JotFormEmbed from "@/components/JotFormEmbed";
-import { Button } from "@/components/ui/button";
+import { FeaturedSpotCards } from "@/components/home/FeaturedSpots";
+import StickyDownloadBar from "@/components/reports/StickyDownloadBar";
 import StructuredData from "@/components/StructuredData";
-import q2ReportCover from "@/assets/india-gcc-report-q2-2026-cover.webp";
+// Placeholder until the designed cover arrives: replace this file with the
+// final cover at the same size (1655x2340), or update width/height below.
+import reportCover from "@/assets/india-gcc-momentum-report-august-2026-cover.webp";
 
 const DOWNLOAD_FORM_ID = "262451603191451";
-
-const NUMBERS = [
-  { value: "99", label: "companies\ntracked", highlight: false },
-  { value: "110", label: "centres", highlight: false },
-  { value: "40", label: "first-time\nentrants", highlight: true },
-  { value: "59", label: "expanding companies", highlight: false },
-  { value: "26", label: "announced", highlight: true },
-];
 
 const FINDINGS = [
   {
@@ -30,17 +25,11 @@ const FINDINGS = [
   },
 ];
 
-const METHOD_STATS = [
-  { value: "2,400+", label: "companies under coverage" },
-  { value: "6,100+", label: "centres tracked at coordinate level" },
-  { value: "61K+", label: "decision-makers mapped" },
-];
-
 const FAQS = [
   {
-    question: "What does the India GCC Quarterly Report cover?",
+    question: "What does the India GCC Momentum Report cover?",
     answer:
-      "A centre-level view of GCC activity in India: new centres, expansions, announced pipeline, hiring signals, city and micro-cluster activity, a BFSI sector focus, and predictions for the next quarter. The Q2 2026 edition covers April to June 2026.",
+      "A centre-level view of GCC activity in India: new centres, expansions, announced pipeline, hiring signals, city and micro-cluster activity, a BFSI sector focus, and predictions for the months ahead.",
     open: true,
   },
   {
@@ -55,30 +44,7 @@ const FAQS = [
   },
 ];
 
-// A short, quotable teaser of the report's headline numbers for search and
-// answer engines. Deliberately top-line only: the breakdowns (cities,
-// industries, named companies, BFSI, pipeline) stay in the PDF so readers
-// still have a reason to download it.
 const PUBLISHED = { iso: "2026-08", label: "August 2026" };
-
-const KEY_FINDINGS = [
-  {
-    question: "How many GCCs opened in India in Q2 2026?",
-    answer: "Between April and June 2026, 99 companies opened or expanded 110 GCC centres across 27 Indian cities. 40 of them entered India for the first time.",
-  },
-  {
-    question: "Which cities led India's GCC growth?",
-    answer: "Bengaluru and Hyderabad took half of all centre activity, and Hyderabad closed the gap with Bengaluru to a single centre.",
-  },
-  {
-    question: "How many jobs did India GCCs announce?",
-    answer: "More than 75,000 roles, 95% of them at mid or senior level.",
-  },
-  {
-    question: "How many new GCCs are focused on AI?",
-    answer: "23% of new centres opened with an AI or machine-learning mandate.",
-  },
-];
 
 const FAQ_SCHEMA = { questions: FAQS };
 
@@ -87,8 +53,8 @@ const BREADCRUMB_SCHEMA = {
     { name: "Home", url: "https://bambooreports.com/" },
     { name: "Resources", url: "https://bambooreports.com/resources" },
     {
-      name: "India GCC Quarterly Report, Q2 2026",
-      url: "https://bambooreports.com/reports/india-gcc-report-q2-2026",
+      name: "India GCC Momentum Report, August 2026 Edition",
+      url: "https://bambooreports.com/reports/india-gcc-momentum-report-august-2026",
     },
   ],
 };
@@ -101,8 +67,8 @@ const IndiaGccReportQ22026 = () => {
       <StructuredData
         type="report"
         data={{
-          path: "/reports/india-gcc-report-q2-2026",
-          headline: "India GCC Quarterly Report, Q2 2026 (April to June)",
+          path: "/reports/india-gcc-momentum-report-august-2026",
+          headline: "India GCC Momentum Report, August 2026 Edition",
           image: "https://bambooreports.com/gcc/india-gcc-report-share-card-q2-2026.png",
           datePublished: PUBLISHED.iso,
         }}
@@ -114,13 +80,15 @@ const IndiaGccReportQ22026 = () => {
 
       <header className="border-b border-primary/15 bg-background px-4">
         <div className="mx-auto flex max-w-7xl items-center py-4">
-          <img
-            src={logo.src}
-            alt="Bamboo Reports"
-            width={777}
-            height={336}
-            className="h-10 w-auto md:h-12"
-          />
+          <Link href="/" className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <img
+              src={logo.src}
+              alt="Bamboo Reports home"
+              width={777}
+              height={336}
+              className="h-10 w-auto md:h-12"
+            />
+          </Link>
         </div>
       </header>
 
@@ -128,60 +96,18 @@ const IndiaGccReportQ22026 = () => {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(320px,3fr)] lg:gap-x-16 lg:gap-y-0">
           <section className="lg:col-start-1 lg:row-start-1">
             <p className="hero-rise text-sm font-semibold text-primary">
-              India GCC Quarterly Report &middot; Q2 2026, April to June
+              August 2026 Edition
             </p>
-            <p className="hero-rise mt-1 text-sm text-muted-foreground">
-              Powered by{" "}
-              <a
-                href="https://bambooreports.com"
-                className="text-primary hover:underline"
-              >
-                Bamboo Reports
-              </a>{" "}
-              GCC Intelligence &middot; Published{" "}
-              <time dateTime={PUBLISHED.iso}>{PUBLISHED.label}</time>
-            </p>
-            <h1 className="hero-rise mt-5 text-balance text-4xl font-bold leading-tight text-navy [animation-delay:80ms] md:text-5xl lg:whitespace-nowrap lg:text-[clamp(2rem,3.2vw,2.75rem)]">
-              India GCC Quarterly Report, <span className="text-primary">Q2 2026</span>
+            <h1 className="hero-rise mt-4 text-balance text-4xl font-bold leading-tight text-navy [animation-delay:80ms] md:text-5xl lg:whitespace-nowrap lg:text-[clamp(2rem,3.2vw,2.75rem)]">
+              India GCC <span className="text-primary">Momentum Report</span>
             </h1>
             <p className="hero-rise mt-4 max-w-3xl text-xl leading-snug text-muted-foreground [animation-delay:120ms]">
               The India GCC build is going AI-first and concentrating.
             </p>
-            <p className="hero-rise mt-5 text-sm text-muted-foreground [animation-delay:160ms]">
+            <p className="hero-rise mt-4 text-base leading-relaxed text-muted-foreground [animation-delay:160ms]">
               A centre-level read of who entered, who expanded, and where the
               next buying windows are opening.
             </p>
-            <div className="hero-rise mt-6 overflow-hidden rounded-lg border border-primary/15 bg-transparent [animation-delay:220ms]">
-              <dl className="grid grid-cols-2 gap-y-6 p-4 sm:grid-cols-5 sm:gap-y-0 sm:p-6 md:p-7">
-                {NUMBERS.map((stat, index) => (
-                  <div
-                    key={stat.label}
-                    className={`${
-                      index % 2 === 0 ? "" : "border-l border-primary/15 pl-3"
-                    } ${
-                      index % 5 === 0
-                        ? "sm:border-l-0 sm:pl-0"
-                        : "sm:border-l sm:border-primary/15 sm:pl-6"
-                    }`}
-                  >
-                    <dd
-                      className={`text-3xl font-bold tabular-nums tracking-tight sm:text-4xl ${
-                        stat.highlight ? "text-accent-deep" : "text-navy"
-                      }`}
-                    >
-                      {stat.value}
-                    </dd>
-                    <dt className="mt-1.5 whitespace-pre-line text-[13px] leading-snug text-muted-foreground sm:text-sm">
-                      {stat.label}
-                    </dt>
-                  </div>
-                ))}
-              </dl>
-              <p className="border-t border-primary/10 px-4 py-3 text-[13px] text-muted-foreground sm:px-6 md:px-7">
-                Source: Bamboo Reports | Research NXT GCC Intelligence Platform.
-              </p>
-            </div>
-
           </section>
 
           <aside
@@ -211,13 +137,13 @@ const IndiaGccReportQ22026 = () => {
             <p className="text-sm font-semibold text-primary">
               In this edition
             </p>
-            <h2 className="mt-3 text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl">
-              Three findings that defined the quarter
+            <h2 className="mt-3 text-balance text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl">
+              Three findings that shaped the GCC market
             </h2>
             <div className="mt-6 grid items-center gap-8 sm:grid-cols-[auto_1fr] sm:gap-10">
               <img
-                src={q2ReportCover.src}
-                alt="Report cover: India GCC Quarterly Report, Q2 2026, April to June, with the quarter's GCC hubs marked on a map of India"
+                src={reportCover.src}
+                alt="Report cover: India GCC Momentum Report, August 2026 Edition, by Bamboo Reports"
                 width={1655}
                 height={2340}
                 loading="lazy"
@@ -229,7 +155,7 @@ const IndiaGccReportQ22026 = () => {
                     <span className="min-w-[1.875rem] pt-0.5 text-sm font-bold text-primary">
                       0{index + 1}
                     </span>
-                    <p className="text-sm leading-relaxed md:text-base">
+                    <p className="text-sm leading-relaxed text-navy md:text-base">
                       <strong className="font-semibold">{finding.lead}</strong>{" "}
                       {finding.rest}
                     </p>
@@ -237,129 +163,72 @@ const IndiaGccReportQ22026 = () => {
                 ))}
               </ol>
             </div>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              <strong className="font-semibold text-foreground">
-                Also inside:
-              </strong>{" "}
-              the quarter's centres mapped by city, with Bengaluru and
-              Hyderabad broken out by micro-cluster, the announced-centre pipeline with expected
-              go-live windows, the 75K+ role talent signal, a BFSI sector focus,
-              and two Q3 2026 predictions that will be scored openly in the
-              next edition. Data conventions and sources included.
-            </p>
           </section>
         </div>
       </main>
 
-      <section className="bg-navy px-4 py-10 text-white md:py-12">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
+      <section aria-labelledby="more-from-us" className="bg-background px-4 pb-10 md:pb-14">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-semibold text-primary">Reports and roundtables</p>
+          <h2
+            id="more-from-us"
+            className="mt-3 text-balance text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl"
+          >
+            Go deeper with our research, or meet the leaders behind the numbers in person
+          </h2>
+          <div className="mt-6">
+            <FeaturedSpotCards source="august-report-retail-ai" />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-navy px-4 py-10 text-white md:py-14">
+        <div className="mx-auto max-w-7xl">
           <div>
             <p className="text-sm font-semibold text-[hsl(33_100%_65%)]">
               About this research
             </p>
-            <h2 className="mt-3 text-2xl font-bold leading-snug tracking-tight text-white md:text-3xl">
+            <h2 className="mt-3 text-balance text-2xl font-bold leading-snug tracking-tight text-white md:text-3xl">
               Counted from the ground up, not estimated from the top down
             </h2>
-            <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-white/75">
-              Research NXT has worked on India&apos;s GCC ecosystem since 2018.
-              The report is built on{" "}
-              <a
-                href="https://bambooreports.com"
-                className="font-semibold text-[hsl(33_100%_65%)] hover:underline"
-              >
-                Bamboo Reports
-              </a>
-              , our intelligence platform that tracks individual GCC centres
-              across India at coordinate level, enriched continuously by our analyst
-              team since 2022. Every figure is a count from tracked centres,
-              not a modelled estimate, and where a figure depends on company
-              disclosure, the report says so.
-            </p>
           </div>
-          <dl className="flex flex-wrap self-center">
-            {METHOD_STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="min-w-[40%] flex-1 border-t-2 border-white/25 py-3 pr-3"
-              >
-                <dd className="text-2xl font-bold text-[hsl(33_100%_65%)]">{stat.value}</dd>
-                <dt className="mt-0.5 text-xs leading-snug text-white/70">
-                  {stat.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section aria-labelledby="key-findings" className="bg-background px-4 py-10 md:py-14">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-semibold text-primary">Key findings</p>
-          <h2
-            id="key-findings"
-            className="mt-3 text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl"
-          >
-            India GCC market in Q2 2026: the numbers
-          </h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            From the India GCC Quarterly Report, Q2 2026, by Bamboo Reports.
-            Published <time dateTime={PUBLISHED.iso}>{PUBLISHED.label}</time>.
-          </p>
-
-          {/* Same accordion as the FAQ below. Answers stay in the HTML when
-              collapsed, so crawlers still read them. */}
-          <div className="mt-6">
-            {KEY_FINDINGS.map((finding, index) => (
-              <details
-                key={finding.question}
-                open={index === 0}
-                className="group border-t border-primary/20 py-3 last:border-b"
-              >
-                <summary className="cursor-pointer list-none text-base font-semibold transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
-                  <span className="mr-3 inline-block text-primary transition-transform group-open:rotate-90 motion-reduce:transition-none">
-                    ›
-                  </span>
-                  {finding.question}
-                </summary>
-                <p className="max-w-2xl pt-2 text-base leading-relaxed text-muted-foreground">
-                  {finding.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-
-          <p className="mt-10 max-w-[70ch] text-base leading-relaxed text-muted-foreground">
-            The full report breaks these numbers down by city, industry and function, names the
-            companies behind the quarter&apos;s biggest moves, and makes two predictions for Q3
-            2026.{" "}
-            <a href="#download-report" className="font-semibold text-primary hover:underline">
-              Download the full report
+          <p className="mt-3 text-base leading-relaxed text-white/75">
+            Research NXT has worked on India&apos;s GCC ecosystem since 2018.
+            The report is built on{" "}
+            <a
+              href="https://bambooreports.com"
+              className="font-semibold text-[hsl(33_100%_65%)] hover:underline"
+            >
+              Bamboo Reports
             </a>
-            .
+            , our intelligence platform that tracks individual GCC centres
+            across India at coordinate level, enriched continuously by our analyst
+            team since 2022. Every figure is a count from tracked centres,
+            not a modelled estimate, and where a figure depends on company
+            disclosure, the report says so.
           </p>
         </div>
       </section>
 
       <section className="bg-background px-4 py-10 md:py-14">
         <div className="mx-auto max-w-7xl">
-          <h2 className="text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl">
+          <h2 className="text-balance text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl">
             Frequently asked questions
           </h2>
-          <div className="mt-5">
+          <div className="mt-6">
             {FAQS.map((faq) => (
               <details
                 key={faq.question}
                 open={faq.open}
                 className="group border-t border-primary/20 py-3 last:border-b"
               >
-                <summary className="cursor-pointer list-none text-base font-semibold transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
-                  <span className="mr-3 inline-block text-primary transition-transform group-open:rotate-90 motion-reduce:transition-none">
+                <summary className="flex cursor-pointer list-none gap-3 text-base font-semibold text-navy transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+                  <span className="inline-block w-3 shrink-0 self-start text-center text-primary transition-transform group-open:rotate-90 motion-reduce:transition-none">
                     ›
                   </span>
                   {faq.question}
                 </summary>
-                <p className="max-w-2xl pt-2 text-base leading-relaxed text-muted-foreground">
+                <p className="pl-6 pt-2 text-base leading-relaxed text-muted-foreground">
                   {faq.answer}
                 </p>
               </details>
@@ -370,7 +239,10 @@ const IndiaGccReportQ22026 = () => {
 
       <footer className="border-t border-white/10 bg-navy px-4 py-5">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 text-xs text-white/70">
-          <span>&copy; 2026 Bamboo Reports - A Research NXT Product &middot; Pune, India</span>
+          <span>
+            &copy; 2026 Bamboo Reports &ndash; A Research NXT Product &middot;{" "}
+            <span className="whitespace-nowrap">Pune, India</span>
+          </span>
           <span>
             Powered by{" "}
             <a
@@ -390,14 +262,7 @@ const IndiaGccReportQ22026 = () => {
         </div>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/15 bg-background/95 px-4 pt-3 backdrop-blur-sm pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
-        <Button asChild size="lg" className="w-full font-semibold">
-          <a href="#download-report">
-            Download report
-            <RiDownloadLine className="ml-2 h-4 w-4" aria-hidden />
-          </a>
-        </Button>
-      </div>
+      <StickyDownloadBar targetId="download-report" />
     </div>
   );
 };

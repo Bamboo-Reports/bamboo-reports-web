@@ -22,10 +22,9 @@ export const FeaturedSpotCards = ({ source }: { source: string }) => (
         <RetailReportCover className="relative w-full -rotate-2" />
       </span>
       <div className="flex min-w-0 flex-col items-start gap-2.5">
-        <span className="text-sm font-semibold text-ink-muted">Industry report</span>
         <h3 className="text-title font-display-soft text-ink">AI in India’s Retail &amp; Consumer GCCs 2026</h3>
-        <p className="text-base leading-relaxed text-ink-soft">
-          How the India centres of leading retailers and consumer brands are building with AI
+        <p className="text-pretty text-base leading-relaxed text-ink-soft">
+          How the India centres of the world’s leading retailers and consumer brands are putting AI to work
         </p>
         <Button asChild className="group mt-3">
           <Link href={`/reports/ai-in-india-retail-consumer-gccs-2026?src=${source}`}>
@@ -52,12 +51,10 @@ export const FeaturedSpotCards = ({ source }: { source: string }) => (
         className="absolute inset-0 -z-10 bg-neutral-900/75 sm:bg-transparent sm:bg-[linear-gradient(90deg,#171717_38%,rgba(23,23,23,0.7)_55%,rgba(23,23,23,0)_85%)]"
       />
       <div className="flex max-w-[20rem] flex-col items-start justify-center gap-2.5">
-        <span className="text-sm font-semibold text-white/70">Roundtables</span>
         <h3 className="text-figure-sm font-display">
           <span className="text-[hsl(33_100%_62%)]">GCC</span> Connect
         </h3>
         <p className="text-lg font-semibold leading-snug">Closed-door roundtables with India’s senior leaders</p>
-        <p className="text-base text-white/85">You host. We fill the room.</p>
         <Button asChild className="group mt-3 bg-white text-ink hover:bg-white/90">
           <Link href="/gcc-connect#themes">
             See the themes
