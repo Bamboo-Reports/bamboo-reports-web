@@ -32,7 +32,7 @@ import {
   toThemeRow,
   type TimelineStep,
 } from "@/components/gcc-connect/ui";
-import { cn } from "@/lib/utils";
+import { cn, keepShortHyphens } from "@/lib/utils";
 
 const HOST_STEPS: TimelineStep[] = [
   { label: "Week 1", title: "Agree the plan", body: "Theme, city, date and the accounts you want at the table." },
@@ -100,7 +100,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
                 {theme.titleLead}
                 <span className={heroHighlight}>{theme.titleHighlight}</span>
               </h1>
-              <p className="m-0 max-w-[580px] text-lg leading-[1.55] text-white/90">{theme.intro}</p>
+              <p className="m-0 max-w-[580px] text-lg leading-[1.55] text-white/90">{keepShortHyphens(theme.intro)}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <GcButton href="#host" size="lg" arrow>
                   Host this room

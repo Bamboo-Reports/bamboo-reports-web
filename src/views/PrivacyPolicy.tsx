@@ -2,7 +2,7 @@ import LegalPageShell from "@/components/layout/LegalPageShell";
 
 const PrivacyPolicy = () => {
   return (
-    <LegalPageShell title="Privacy Policy – Bamboo Reports" effectiveDate="26 November 2025">
+    <LegalPageShell title="Privacy Policy" effectiveDate="26 November 2025">
       <p>Bamboo Reports (“we,” “our,” or “us”) is a product by <strong>Research NXT</strong> that provides data intelligence, insights, and analytics on Global Capability Centres (GCCs) and related enterprise information. This Privacy Policy explains how we collect, process, use, and safeguard your information.</p>
 
       <h2>1. Information we collect</h2>

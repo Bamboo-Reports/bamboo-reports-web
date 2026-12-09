@@ -84,6 +84,24 @@ All colors MUST be HSL.
     font-variation-settings: "opsz" 32;
   }
 
+  /* No word left alone on a line. All text inherits `pretty`, which keeps a
+     one-word last line from forming; headings and short labels balance their
+     lines instead. The longhand leaves `whitespace-nowrap` untouched. */
+  body {
+    text-wrap-style: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  summary,
+  dt {
+    text-wrap-style: balance;
+  }
+
   /* Font Hierarchy */
   h1 {
     @apply text-5xl md:text-6xl font-bold tracking-tight;

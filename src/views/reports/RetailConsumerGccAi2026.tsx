@@ -5,7 +5,7 @@ import StructuredData from "@/components/StructuredData";
 import { ReportOrderProvider } from "@/components/reports/ReportOrder";
 import PackagePicker from "@/components/reports/PackagePicker";
 import StickyDownloadBar from "@/components/reports/StickyDownloadBar";
-import { cn } from "@/lib/utils";
+import { cn, keepShortHyphens } from "@/lib/utils";
 // Placeholder until the designed cover arrives: replace this file with the
 // final cover at the same size (1655x2340), or update width/height below.
 import reportCover from "@/assets/ai-in-india-retail-consumer-gccs-2026-cover.webp";
@@ -24,7 +24,7 @@ const FINDINGS = [
   },
   {
     lead: "Generative AI leads and agents are rising.",
-    rest: "Generative AI is the main technology at 43% of AI-active centres, and 40% are building AI agents.",
+    rest: "Generative AI is the main technology at 43% of AI-\u2060active centres, and 40% are building AI agents.",
   },
   {
     lead: "A small group sets the pace.",
@@ -530,7 +530,7 @@ const RetailConsumerGccAi2026 = () => {
                     <span className={arrow}>›</span>
                     {faq.question}
                   </summary>
-                  <p className="pl-6 pt-2 text-base leading-relaxed text-muted-foreground">{faq.answer}</p>
+                  <p className="pl-6 pt-2 text-base leading-relaxed text-muted-foreground">{keepShortHyphens(faq.answer)}</p>
                 </details>
               ))}
             </div>

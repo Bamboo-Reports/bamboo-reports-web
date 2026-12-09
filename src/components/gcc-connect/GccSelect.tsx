@@ -2,7 +2,7 @@
 
 import * as Select from "@radix-ui/react-select";
 import { Fragment } from "react";
-import { cn } from "@/lib/utils";
+import { cn, keepShortHyphens } from "@/lib/utils";
 
 /** A run of options, under a heading when there is more than one run. */
 export type OptionGroup = { label?: string; options: string[] };
@@ -94,7 +94,7 @@ const GccSelect = ({
       aria-describedby={describedBy}
       className={cn(className, triggerClass, "data-[placeholder]:text-ink-muted")}
     >
-      <span className="line-clamp-2 min-w-0 flex-1">
+      <span className="line-clamp-3 min-w-0 flex-1">
         <Select.Value placeholder={placeholder} />
       </span>
       <Select.Icon asChild>
@@ -115,7 +115,7 @@ const GccSelect = ({
                 {group.label ? <Select.Label className={groupLabelClass}>{group.label}</Select.Label> : null}
                 {group.options.map((option) => (
                   <Select.Item key={option} value={option} className={itemClass}>
-                    <Select.ItemText>{option}</Select.ItemText>
+                    <Select.ItemText>{keepShortHyphens(option)}</Select.ItemText>
                     <Select.ItemIndicator className="absolute right-3 inline-flex text-primary">
                       <Tick />
                     </Select.ItemIndicator>

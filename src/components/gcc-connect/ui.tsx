@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn, keepShortHyphens } from "@/lib/utils";
 import { themeHref, type Theme, type ThemeOption } from "@/components/gcc-connect/content";
 
 /*
@@ -226,7 +226,7 @@ export const ThemeList = ({ themes, className }: { themes: ThemeRow[]; className
         >
           <span className="flex min-w-0 flex-col gap-1">
             <span className="text-lg font-semibold leading-[1.3] tracking-[-0.01em] transition-colors duration-150 group-hover:text-primary">
-              {theme.title}
+              {keepShortHyphens(theme.title)}
             </span>
             <span className="text-base text-ink-soft">{theme.room}</span>
           </span>

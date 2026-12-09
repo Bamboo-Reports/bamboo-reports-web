@@ -2,7 +2,7 @@ import LegalPageShell from "@/components/layout/LegalPageShell";
 
 const TermsConditions = () => {
   return (
-    <LegalPageShell title="Terms & Conditions – Bamboo Reports" effectiveDate="26 November 2025">
+    <LegalPageShell title="Terms & Conditions" effectiveDate="26 November 2025">
       <h2>1. Acceptance</h2>
       <p>By accessing Bamboo Reports, you agree to these Terms. If you disagree, please do not use the platform.</p>
       <h2>2. Licence & usage rights</h2>
