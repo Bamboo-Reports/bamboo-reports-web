@@ -29,14 +29,14 @@ const Hero = () => (
       alt=""
       aria-hidden
       fetchPriority="high"
-      className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[74%_50%] sm:object-[center_58%]"
+      className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[80%_50%] sm:object-[center_55%]"
     />
     <div
-      className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-black/70 via-black/20 via-[45%] to-black/75 sm:hidden"
+      className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-black/70 via-black/50 via-[40%] to-black/80 sm:hidden"
       aria-hidden
     />
     <div
-      className="pointer-events-none absolute inset-0 z-0 hidden bg-gradient-to-r from-black/60 via-black/30 via-[42%] to-transparent to-[78%] sm:block"
+      className="pointer-events-none absolute inset-0 z-0 hidden bg-gradient-to-r from-black/75 via-black/50 via-[55%] to-black/5 to-[90%] sm:block"
       aria-hidden
     />
     <div
