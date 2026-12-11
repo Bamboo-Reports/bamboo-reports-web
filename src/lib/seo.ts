@@ -59,20 +59,21 @@ const PAGE_META = {
     title: "India GCC Momentum Report, August 2026 | Bamboo Reports",
     ogTitle: "India GCC Momentum Report, August 2026 Edition",
     description: "India GCC Momentum Report, August 2026 Edition: 110 centres, 99 companies, 27 cities, 40 first-time entrants, 75K+ announced roles and AI-first centres.",
-    image: `${SITE_URL}/gcc/india-gcc-report-share-card-q2-2026.png`,
+    image: `${SITE_URL}/gcc/india-gcc-momentum-report-august-2026-share-card.png`,
     type: "article",
   },
   "/reports/india-gcc-momentum-report-december-2026": {
     title: "India GCC Momentum Report, December 2026 | Bamboo Reports",
     ogTitle: "India GCC Momentum Report, December 2026 Edition",
     description: "India GCC Momentum Report, December 2026 Edition: 164 centres, 143 companies, 38 cities, 51 first-time entrants, 80K+ announced roles and an industrial surge.",
-    image: `${SITE_URL}/gcc/india-gcc-report-share-card-q3-2026.png`,
+    image: `${SITE_URL}/gcc/india-gcc-momentum-report-december-2026-share-card.png`,
     type: "article",
   },
   "/reports/ai-in-india-retail-consumer-gccs-2026": {
     title: "AI in India's Retail & Consumer GCCs 2026 | Bamboo Reports",
     ogTitle: "AI in India's Retail & Consumer GCCs 2026",
     description: "How the India centres of the world's leading retailers and consumer brands are putting AI to work: who is ahead, and the tools, vendors and talent behind it.",
+    image: `${SITE_URL}/gcc/ai-in-india-retail-consumer-gccs-2026-share-card.png`,
     type: "article",
   },
   "/gcc-connect": {

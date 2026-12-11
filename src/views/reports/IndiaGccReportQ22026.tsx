@@ -4,8 +4,6 @@ import JotFormEmbed from "@/components/JotFormEmbed";
 import { FeaturedSpotCards } from "@/components/home/FeaturedSpots";
 import StickyDownloadBar from "@/components/reports/StickyDownloadBar";
 import StructuredData from "@/components/StructuredData";
-// Placeholder until the designed cover arrives: replace this file with the
-// final cover at the same size (1655x2340), or update width/height below.
 import reportCover from "@/assets/india-gcc-momentum-report-august-2026-cover.webp";
 
 const DOWNLOAD_FORM_ID = "262451603191451";
@@ -69,7 +67,7 @@ const IndiaGccReportQ22026 = () => {
         data={{
           path: "/reports/india-gcc-momentum-report-august-2026",
           headline: "India GCC Momentum Report, August 2026 Edition",
-          image: "https://bambooreports.com/gcc/india-gcc-report-share-card-q2-2026.png",
+          image: "https://bambooreports.com/gcc/india-gcc-momentum-report-august-2026-share-card.png",
           datePublished: PUBLISHED.iso,
         }}
       />
