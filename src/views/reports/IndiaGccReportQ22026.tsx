@@ -144,8 +144,8 @@ const IndiaGccReportQ22026 = () => {
               <img
                 src={reportCover.src}
                 alt="Report cover: India GCC Momentum Report, August 2026 Edition, by Bamboo Reports"
-                width={1655}
-                height={2340}
+                width={1588}
+                height={2246}
                 loading="lazy"
                 className="w-44 justify-self-center rounded-md shadow-xl shadow-navy/25 sm:w-52 sm:justify-self-start md:w-60 lg:w-72"
               />

@@ -135,7 +135,7 @@ const ReportShelf = ({ reports }: { reports: Report[] }) => (
               src={report.cover}
               alt=""
               loading="lazy"
-              className="mt-1 aspect-[210/297] w-full rounded-md object-cover"
+              className="mt-1 aspect-[210/297] w-full rounded-md object-cover ring-1 ring-navy/10"
             />
           ) : (
             <span className="mt-1 aspect-[210/297] w-full rounded-md bg-surface-muted" />
