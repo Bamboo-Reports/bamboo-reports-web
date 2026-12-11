@@ -15,6 +15,11 @@ const CAPABILITIES = [
     description: "Campaigns shaped by GCC insight",
     href: "/gcc-abm",
   },
+  {
+    title: "GCC Connect",
+    description: "Roundtables with GCC leaders",
+    href: "/gcc-connect",
+  },
 ];
 
 const Hero = () => (
@@ -82,7 +87,7 @@ const Hero = () => (
         aria-label="Bamboo Reports capabilities"
         style={{ animationDelay: "340ms" }}
       >
-        <div className="divide-y divide-white/30 md:grid md:grid-cols-2 md:divide-x md:divide-y-0">
+        <div className="divide-y divide-white/30 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
           {CAPABILITIES.map((item) => (
             <Link
               key={item.title}
