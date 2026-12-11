@@ -19,7 +19,6 @@ export const offerNav: NavItem[] = [
   { label: "Account & Market Intel", href: "/account-market-intelligence" },
   { label: "GCC ABM", href: "/gcc-abm" },
   { label: "GCC Connect", href: "/gcc-connect" },
-  { label: "GCC Prospect Data", href: "/gcc-prospect-data" },
 ];
 
 // Grouped the way researchnxt.com groups its libraries: proof and research

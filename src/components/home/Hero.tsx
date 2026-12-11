@@ -6,11 +6,6 @@ import heroImage from "@/assets/home-hero.webp";
 
 const CAPABILITIES = [
   {
-    title: "GCC Prospect Data",
-    description: "Verified accounts and decision-makers",
-    href: "/gcc-prospect-data",
-  },
-  {
     title: "Account & Market Intelligence",
     description: "Research built around your market",
     href: "/account-market-intelligence",
@@ -87,7 +82,7 @@ const Hero = () => (
         aria-label="Bamboo Reports capabilities"
         style={{ animationDelay: "340ms" }}
       >
-        <div className="divide-y divide-white/30 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="divide-y divide-white/30 md:grid md:grid-cols-2 md:divide-x md:divide-y-0">
           {CAPABILITIES.map((item) => (
             <Link
               key={item.title}

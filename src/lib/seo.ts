@@ -39,10 +39,6 @@ const PAGE_META = {
     title: "GCC ABM | Account-Based Marketing for GCCs | Bamboo Reports",
     description: "End-to-end ABM campaigns aimed at decision-makers in India's Global Capability Centres. Bamboo Reports supplies the data and runs the campaigns.",
   },
-  "/gcc-prospect-data": {
-    title: "GCC Prospect Data | India GCC Contacts | Bamboo Reports",
-    description: "Verified decision-makers at India's Global Capability Centres, across engineering, product, data, finance, HR, IT and more. Refreshed weekly.",
-  },
   "/platform": {
     title: "India GCC Intelligence Platform | Bamboo Reports",
     description: "Search India GCC accounts, compare Global Capability centre locations and find the decision-makers behind them with Bamboo Reports.",

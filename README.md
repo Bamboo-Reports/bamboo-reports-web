@@ -82,7 +82,6 @@ public/                  # Static assets served as-is (favicon, robots, sitemap,
 - `/` — Home
 - `/about` — About us
 - `/platform` — Platform
-- `/gcc-prospect-data` — GCC Prospect Data
 - `/account-market-intelligence` — Account and Market Intelligence
 - `/gcc-abm` — GCC ABM
 - `/success-stories` — Success Stories
