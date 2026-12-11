@@ -18,7 +18,7 @@ const ORDER_EMAIL = "enquiry@bambooreports.com";
 const FINDINGS = [
   {
     lead: "Six in ten have started on AI.",
-    rest: "59% of companies and 62% of capability centres are working on AI, but only 25% of capability centres use commercial AI tools in daily work.",
+    rest: "59% of companies and 62% of capability centres are working on AI, but only 35% of capability centres have AI running live.",
   },
   {
     lead: "Generative AI leads and agents are rising.",
@@ -26,7 +26,7 @@ const FINDINGS = [
   },
   {
     lead: "A small group sets the pace.",
-    rest: "11% of companies combine a dedicated AI team in India with AI tools in daily use.",
+    rest: "12% of companies combine a dedicated AI team in India with AI in live use.",
   },
 ];
 
@@ -38,8 +38,8 @@ type TocPart = {
   sections: TocSection[];
 };
 
-// The report's contents page. Each section carries the headlines of its pages,
-// left off where the only headline repeats the section title.
+// The report's contents page. Each section carries the titles of its pages,
+// as each part's opening page lists them.
 const TOC: TocPart[] = [
   {
     number: "01",
@@ -47,28 +47,32 @@ const TOC: TocPart[] = [
     summary:
       "Who these companies are, where they build in India and what their centres do. This is the base for the AI findings that follow.",
     sections: [
-      { number: "1.1", title: "From back office to global capability" },
+      {
+        number: "1.1",
+        title: "From back office to global capability",
+        headers: "How companies and centre types grew over time",
+      },
       {
         number: "1.2",
         title: "The market at a glance",
-        headers: "Automotive leads the mix · Large enterprises, mostly American",
+        headers: "Companies and centres by segment · Parent companies by region and revenue",
       },
       {
         number: "1.3",
         title: "Scale and maturity",
-        headers: "Scale is concentrated",
+        headers: "Centre sizes: a few large centres hold most staff",
       },
       {
         number: "1.4",
         title: "Where they build",
-        headers: "Bengaluru leads, Hyderabad rises",
+        headers: "Where centres are located, and where new ones go",
       },
       {
         number: "1.5",
         title: "What they build",
-        headers: "Technology leads, engineering follows",
+        headers: "Types of centre and the functions they run",
       },
-      { number: "1.6", title: "Recent moves", headers: "Full GCCs lead" },
+      { number: "1.6", title: "Recent moves", headers: "New centres and recent market moves" },
     ],
   },
   {
@@ -79,28 +83,28 @@ const TOC: TocPart[] = [
       {
         number: "2.1",
         title: "How far AI has spread",
-        headers: "Past the halfway mark",
+        headers: "How many companies and centres use AI",
       },
       {
         number: "2.2",
         title: "Who is ahead",
-        headers: "Retailers set the pace · Size lifts adoption · Bengaluru and Pune lead",
+        headers: "AI adoption by segment and headquarters region · AI adoption by centre size · AI adoption by city",
       },
       {
         number: "2.3",
         title: "The technology choices",
-        headers: "Generative first, agents next · Tools for building lead",
+        headers: "Main AI technologies and how much is live · Commercial AI tools in use, by type",
       },
       {
         number: "2.4",
         title: "The vendor mix",
-        headers: "One leader, an open field",
+        headers: "AI vendors used by these centres",
       },
-      { number: "2.5", title: "Build or buy", headers: "Most build their own" },
+      { number: "2.5", title: "Build or buy", headers: "Whether centres build or buy their AI" },
       {
         number: "2.6",
         title: "The AI talent engine",
-        headers: "Beyond the data scientist · Few hirers, two cities",
+        headers: "AI roles centres are hiring for · Where AI hiring happens and who does it",
       },
     ],
   },
@@ -112,22 +116,22 @@ const TOC: TocPart[] = [
       {
         number: "3.1",
         title: "The use-case map",
-        headers: "AI turns inward first",
+        headers: "Main areas of AI use",
       },
       {
         number: "3.2",
         title: "The top AI use cases",
-        headers: "Agents top the list",
+        headers: "The most common AI use cases",
       },
       {
         number: "3.3",
         title: "AI across the business",
-        headers: "Technology teams go first",
+        headers: "Which business functions AI serves",
       },
       {
         number: "3.4",
         title: "Segment playbooks",
-        headers: "One playbook, three exceptions",
+        headers: "Leading AI use cases in each segment",
       },
       {
         number: "3.5",
@@ -146,22 +150,22 @@ const TOC: TocPart[] = [
       {
         number: "4.1",
         title: "The AI leaders",
-        headers: "What the leaders share · Inside the front-runners",
+        headers: "The most AI-active companies, ranked · What the top-ranked companies do in India",
       },
       {
         number: "4.2",
         title: "The future of AI in retail and consumer goods",
-        headers: "From adoption to ownership",
+        headers: "Shifts to expect in the next phase of AI",
       },
       {
         number: "4.3",
         title: "What it means for GCC leaders",
-        headers: "Know where you stand",
+        headers: "The four-stage AI path and where companies stand",
       },
       {
         number: "4.4",
         title: "What it means for technology and service providers",
-        headers: "Where the demand is",
+        headers: "The largest gaps, and where providers fit",
       },
     ],
   },
@@ -288,7 +292,7 @@ const FAQS = [
   {
     question: "What does the report cover?",
     answer:
-      "Who the global retail and consumer goods companies in India are and what their centres do, how far AI has spread across those centres, the technologies, vendors and talent behind it, the top use cases with seven company cases, and the AI leaders.",
+      "Who the global retail and consumer goods companies in India are and what their centres do, how far AI has spread across those centres, the technologies, vendors and talent behind it, the top use cases with seven company cases, and the AI leaders and what comes next for centre leaders and providers.",
     open: true,
   },
   {
