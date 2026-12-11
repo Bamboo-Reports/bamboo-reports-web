@@ -6,8 +6,6 @@ import { ReportOrderProvider } from "@/components/reports/ReportOrder";
 import PackagePicker from "@/components/reports/PackagePicker";
 import StickyDownloadBar from "@/components/reports/StickyDownloadBar";
 import { cn, keepShortHyphens } from "@/lib/utils";
-// Placeholder until the designed cover arrives: replace this file with the
-// final cover at the same size (1655x2340), or update width/height below.
 import reportCover from "@/assets/ai-in-india-retail-consumer-gccs-2026-cover.webp";
 
 const PATH = "/reports/ai-in-india-retail-consumer-gccs-2026";
@@ -414,8 +412,8 @@ const RetailConsumerGccAi2026 = () => {
                 <img
                   src={reportCover.src}
                   alt="Report cover: AI in India’s Retail & Consumer GCCs, December 2026 Edition, by Bamboo Reports"
-                  width={1655}
-                  height={2340}
+                  width={1100}
+                  height={1556}
                   loading="lazy"
                   className="w-44 justify-self-center rounded-md shadow-xl shadow-navy/25 sm:w-52 sm:justify-self-start md:w-60 lg:w-72"
                 />

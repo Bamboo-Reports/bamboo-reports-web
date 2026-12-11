@@ -10,8 +10,8 @@ const RetailReportCover = ({ className, priority = false }: { className?: string
   <img
     src={cover.src}
     alt="Report cover: AI in India’s Retail & Consumer GCCs, December 2026 Edition, by Bamboo Reports"
-    width={1655}
-    height={2340}
+    width={1100}
+    height={1556}
     loading={priority ? undefined : "lazy"}
     fetchPriority={priority ? "high" : undefined}
     decoding="async"
