@@ -146,8 +146,8 @@ const OrderForm = ({ config, initialPackage }: { config: OrderConfig; initialPac
       <div role="status" className="flex flex-col gap-2">
         <p className="m-0 text-xl font-bold leading-[1.3] tracking-[-0.01em] text-ink">Thanks, {values.firstName.trim()}.</p>
         <p className="m-0 text-base leading-[1.6] text-ink-soft">
-          We have your order ({chosen.name}, {chosen.price}) and will email you at{" "}
-          {values.email.trim()} to complete it.
+          We have received your selection: {chosen.name} ({chosen.price.replace(/^From /, "from ")}). A
+          member of our team will be in touch shortly to confirm the details and share the next steps.
         </p>
       </div>
     );
