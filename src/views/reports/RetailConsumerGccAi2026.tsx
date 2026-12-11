@@ -479,6 +479,10 @@ const RetailConsumerGccAi2026 = () => {
                 </details>
               ))}
             </div>
+            <p className="mt-4 pl-[3.75rem] text-sm leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-navy">Appendices:</span> A. Definitions and research approach · B.
+              Directory of AI-active companies · C. Glossary
+            </p>
           </div>
         </section>
 
