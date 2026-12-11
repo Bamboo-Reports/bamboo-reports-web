@@ -25,7 +25,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const COVERAGE: Feature[] = [
-  { icon: RiUserStarLine, title: "Decision makers", desc: "Named C-suite, VPs, directors and function heads at GCCs across India." },
+  { icon: RiUserStarLine, title: "Decision makers", desc: "Named C-\u2060suite, VPs, directors and function heads at GCCs across India." },
   { icon: RiStackLine, title: "Function coverage", desc: "Engineering, Product, Data, Finance, HR, Legal, Operations, IT, and more." },
 ];
 
@@ -53,7 +53,7 @@ const QUESTIONS: QuestionItem[] = [
   {
     question: "What does the data include?",
     answer:
-      "Named C-suite leaders, VPs, directors and function heads across engineering, product, data, finance, HR, IT and more.",
+      "Named C-\u2060suite leaders, VPs, directors and function heads across engineering, product, data, finance, HR, IT and more.",
   },
   {
     question: "How is the data collected and kept up to date?",

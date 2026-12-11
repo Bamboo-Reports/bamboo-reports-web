@@ -18,3 +18,11 @@ const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+/**
+ * For display only: keeps a one- or two-letter prefix on the same line as the
+ * rest of its word ("AI-native", "e-commerce", "C-suite"), so a line never
+ * ends on "AI-". Adds an invisible word joiner after the hyphen, so leave
+ * values that are submitted or indexed (form options, metadata) untouched.
+ */
+export const keepShortHyphens = (text: string) => text.replace(/\b([A-Za-z]{1,2})-(?=[A-Za-z])/g, "$1-\u2060");

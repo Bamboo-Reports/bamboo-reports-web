@@ -94,7 +94,7 @@ const AUDIENCES = [
 
 const ACCESS_TIERS: MatrixItem[] = [
   { icon: RiDashboard3Line, title: "Platform access", desc: "Dashboards, mapping\nand saved views" },
-  { icon: RiFileChart2Line, title: "Reports and data cuts", desc: "Standard, exclusive and\non-demand slices" },
+  { icon: RiFileChart2Line, title: "Reports and data cuts", desc: "Standard, exclusive and\non-\u2060demand slices" },
   { icon: RiBriefcase4Line, title: "Enterprise engagements", desc: "ICP scoping, ABM activation,\nanalyst support" },
 ];
 

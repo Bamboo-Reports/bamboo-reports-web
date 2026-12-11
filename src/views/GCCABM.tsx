@@ -56,7 +56,7 @@ const AUDIENCE = [
   { icon: RiCloudLine, name: "SaaS and Tech\nvendors", desc: "Entering or expanding in the India GCC market." },
   { icon: RiUserSearchLine, name: "Staffing, RPO, and\nHR tech firms", desc: "Targeting TA and HR\nleaders at scale." },
   { icon: RiBuildingLine, name: "Real estate and\nfacilities companies", desc: "Selling to GCC Admin\nand CRE heads." },
-  { icon: RiBriefcase4Line, name: "Professional services firms", desc: "Building pipeline among GCC C-suite leaders." },
+  { icon: RiBriefcase4Line, name: "Professional services firms", desc: "Building pipeline among GCC C-\u2060suite leaders." },
   { icon: RiGlobalLine, name: "Any B2B brand", desc: "Whose buyers sit inside\nGCC organisations." },
 ];
 

@@ -17,7 +17,7 @@ export const featureItems: FeatureItem[] = [
   {
     id: "coverage",
     title: "90% more\ncentre-level coverage",
-    summary: "Verified data on each GCC centre in India,\nnot just each parent company.",
+    summary: "Verified data on each GCC centre in India, not just each parent company.",
     description: "Bamboo Reports tracks India's GCC ecosystem at the centre level, not just the company level. This gives you a clearer picture of where teams operate, how they are structured, and where real opportunities exist.",
     icon: RiLineChartLine,
     href: "/features/coverage",
@@ -65,7 +65,7 @@ export const featureItems: FeatureItem[] = [
   },
   {
     id: "proprietary-tam-slicers",
-    title: "Proprietary TAM\nslicers",
+    title: "Proprietary\nTAM slicers",
     summary: "Size your market by centre type, function and scale.",
     description: "Move from inflated top-down TAMs to precise, actionable account universes built on verified GCC presence, maturity, scale, and capability signals.",
     icon: RiFilter3Line,
@@ -90,7 +90,7 @@ export const featureItems: FeatureItem[] = [
   },
   {
     id: "tailor-made-market-insights",
-    title: "Tailor-made market\ninsights",
+    title: "Tailor-made\nmarket insights",
     summary: "Analysts answer the market questions specific to you.",
     description: "Custom market insights designed around specific business questions using verified GCC data, analyst interpretation, and contextual narratives teams can act on immediately.",
     icon: RiFocus3Line,

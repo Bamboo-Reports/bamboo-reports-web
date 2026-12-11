@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/container";
 
-// Dataset figures as of the Oct 2026 export. Update these and DATA_AS_OF
+// Dataset figures as of the Dec 2026 export. Update these and DATA_AS_OF
 // together by hand on refresh.
 const STATS: Array<{ label: string; value: number; displayValue?: string }> = [
   { label: "Companies", value: 2493 },
@@ -12,7 +12,7 @@ const STATS: Array<{ label: string; value: number; displayValue?: string }> = [
 ];
 
 // Shown under the figures so readers and answer engines know how current they are.
-const DATA_AS_OF = { iso: "2026-10", label: "October 2026" };
+const DATA_AS_OF = { iso: "2026-12", label: "December 2026" };
 
 const COUNT_DURATION_MS = 1400;
 

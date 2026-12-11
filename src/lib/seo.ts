@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import type { Theme } from "@/components/gcc-connect/content";
+import { THEMES } from "@/components/gcc-connect/themes";
 
 export const SITE_URL = "https://bambooreports.com";
 
 const DEFAULT_IMAGE = `${SITE_URL}/og-default.png`;
+/** Share image for GCC Connect and its theme pages: a roundtable in session. */
+const GCC_CONNECT_IMAGE = `${SITE_URL}/gcc-connect/share/gcc-connect.jpg`;
 const INDEX_ROBOTS = "index, follow, max-image-preview:large";
 
 interface PageMeta {
@@ -49,13 +53,38 @@ const PAGE_META = {
   },
   "/resources": {
     title: "Resources | India GCC Reports | Bamboo Reports",
-    description: "Reports on India's Global Capability Centres, including the India GCC Quarterly Report, from the team tracking the market centre by centre.",
+    description: "Reports on India's Global Capability Centres, including the India GCC Momentum Report, from the team tracking the market centre by centre.",
   },
-  "/reports/india-gcc-report-q2-2026": {
-    title: "India GCC Quarterly Report, Q2 2026 | Bamboo Reports",
-    ogTitle: "India GCC Quarterly Report, Q2 2026 (April to June)",
-    description: "The Q2 2026 India GCC Quarterly Report: 110 centres across 99 companies and 27 cities, 40 first-time entrants, 75K+ announced roles and AI-first centres.",
-    image: `${SITE_URL}/gcc/india-gcc-report-share-card-q2-2026.png`,
+  "/reports/india-gcc-momentum-report-august-2026": {
+    title: "India GCC Momentum Report, August 2026 | Bamboo Reports",
+    ogTitle: "India GCC Momentum Report, August 2026 Edition",
+    description: "India GCC Momentum Report, August 2026 Edition: 110 centres, 99 companies, 27 cities, 40 first-time entrants, 75K+ announced roles and AI-first centres.",
+    image: `${SITE_URL}/gcc/india-gcc-momentum-report-august-2026-share-card.png`,
+    type: "article",
+  },
+  "/reports/india-gcc-momentum-report-december-2026": {
+    title: "India GCC Momentum Report, December 2026 | Bamboo Reports",
+    ogTitle: "India GCC Momentum Report, December 2026 Edition",
+    description: "India GCC Momentum Report, December 2026 Edition: 164 centres, 143 companies, 38 cities, 51 first-time entrants, 80K+ announced roles and an industrial surge.",
+    image: `${SITE_URL}/gcc/india-gcc-momentum-report-december-2026-share-card.png`,
+    type: "article",
+  },
+  "/reports/ai-in-india-retail-consumer-gccs-2026": {
+    title: "AI in India's Retail & Consumer GCCs 2026 | Bamboo Reports",
+    ogTitle: "AI in India's Retail & Consumer GCCs 2026",
+    description: "How the India centres of the world's leading retailers and consumer brands are putting AI to work: who is ahead, and the tools, vendors and talent behind it.",
+    image: `${SITE_URL}/gcc/ai-in-india-retail-consumer-gccs-2026-share-card.png`,
+    type: "article",
+  },
+  "/gcc-connect": {
+    title: "GCC Connect Roundtables for GCC Leaders | Bamboo Reports",
+    description: "Closed-door roundtables with senior leaders of India's GCCs. You host the conversation on one theme; Bamboo Reports picks and fills the room.",
+    image: GCC_CONNECT_IMAGE,
+  },
+  "/gcc-connect/roundtables/h-1b-shock-or-strategic-reset": {
+    title: "H-1B Shock or Strategic Reset? | GCC Connect Roundtable",
+    description: "Highlights from our November 2025 roundtable in Bengaluru: 15 leaders on how global delivery and decision-making are being rebuilt around India.",
+    image: `${SITE_URL}/gcc-connect/share/h-1b-shock-or-strategic-reset.jpg`,
     type: "article",
   },
   "/map-your-gcc-opportunity": {
@@ -121,9 +150,47 @@ export const pageMetadata = (path: SitePath): Metadata => buildMetadata(PAGE_MET
 /** Title and description for a page, e.g. to reuse in structured data. */
 export const pageMeta = (path: SitePath): PageMeta => PAGE_META[path];
 
-/** Indexable paths, in PAGE_META order. Feeds the sitemap. */
-export const indexablePaths = (): SitePath[] =>
-  (Object.keys(PAGE_META) as SitePath[]).filter((path) => {
+const TITLE_LIMIT = 60;
+const DESCRIPTION_LIMIT = 160;
+const MIN_TRIMMED_DESCRIPTION = 120;
+
+/**
+ * The intro, cut back to whole sentences when it runs past the description
+ * limit. If that would leave a stub, the full intro is kept: a slightly long
+ * description reads better than a single short line.
+ */
+const themeDescription = (intro: string) => {
+  if (intro.length <= DESCRIPTION_LIMIT) return intro;
+  const sentences = intro.match(/[^.!?]+[.!?]+/g) ?? [intro];
+  let description = sentences[0].trim();
+  for (const sentence of sentences.slice(1)) {
+    const next = `${description} ${sentence.trim()}`;
+    if (next.length > DESCRIPTION_LIMIT) break;
+    description = next;
+  }
+  return description.length >= MIN_TRIMMED_DESCRIPTION ? description : intro;
+};
+
+export const themePath = (theme: Theme) => `/gcc-connect/themes/${theme.slug}`;
+
+/** Metadata for a GCC Connect theme page, built from its copy. */
+export const themeMetadata = (theme: Theme): Metadata => {
+  const withSuffix = `${theme.title} | GCC Connect`;
+  return buildMetadata(
+    {
+      title: withSuffix.length <= TITLE_LIMIT ? withSuffix : theme.title,
+      description: themeDescription(theme.intro),
+      image: GCC_CONNECT_IMAGE,
+    },
+    themePath(theme),
+  );
+};
+
+/** Indexable paths: PAGE_META in order, then every GCC Connect theme page. Feeds the sitemap. */
+export const indexablePaths = (): string[] => [
+  ...(Object.keys(PAGE_META) as SitePath[]).filter((path) => {
     const meta: PageMeta = PAGE_META[path];
     return !meta.robots?.includes("noindex");
-  });
+  }),
+  ...THEMES.map(themePath),
+];
