@@ -317,7 +317,7 @@ const FAQS = [
   },
   {
     question: "When will I receive it?",
-    answer: "After you order, we email you to complete it, then send you the report by email.",
+    answer: "After you choose a package, a member of our team will be in touch to confirm the details and share the next steps. The report then comes to you by email.",
   },
 ];
 
