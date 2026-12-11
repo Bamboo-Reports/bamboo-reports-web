@@ -6,11 +6,6 @@ import heroImage from "@/assets/home-hero.webp";
 
 const CAPABILITIES = [
   {
-    title: "GCC Prospect Data",
-    description: "Verified accounts and decision-makers",
-    href: "/gcc-prospect-data",
-  },
-  {
     title: "Account & Market Intelligence",
     description: "Research built around your market",
     href: "/account-market-intelligence",
@@ -19,6 +14,11 @@ const CAPABILITIES = [
     title: "GCC Focused ABM",
     description: "Campaigns shaped by GCC insight",
     href: "/gcc-abm",
+  },
+  {
+    title: "GCC Connect",
+    description: "Roundtables with GCC leaders",
+    href: "/gcc-connect",
   },
 ];
 
