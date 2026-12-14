@@ -82,7 +82,7 @@ public/                  # Static assets served as-is (favicon, robots, sitemap,
 - `/` — Home
 - `/about` — About us
 - `/platform` — Platform
-- `/account-market-intelligence` — Account and Market Intelligence
+- `/gcc-intelligence` — GCC Intelligence (account and market intelligence; `/account-market-intelligence` redirects here)
 - `/gcc-abm` — GCC ABM
 - `/success-stories` — Success Stories
 - `/map-your-gcc-opportunity` — Map your GCC opportunity

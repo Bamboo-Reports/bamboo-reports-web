@@ -16,9 +16,9 @@ export type NavGroup = {
 
 // A to Z, matching the footer column.
 export const offerNav: NavItem[] = [
-  { label: "Account & Market Intel", href: "/account-market-intelligence" },
   { label: "GCC ABM", href: "/gcc-abm" },
   { label: "GCC Connect", href: "/gcc-connect" },
+  { label: "GCC Intelligence", href: "/gcc-intelligence" },
 ];
 
 // Grouped the way researchnxt.com groups its libraries: proof and research

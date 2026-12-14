@@ -6,9 +6,9 @@ import heroImage from "@/assets/home-hero.webp";
 
 const CAPABILITIES = [
   {
-    title: "Account & Market Intelligence",
-    description: "Research built around your market",
-    href: "/account-market-intelligence",
+    title: "GCC Intelligence",
+    description: "Account and market intelligence on GCCs",
+    href: "/gcc-intelligence",
   },
   {
     title: "GCC Focused ABM",
@@ -49,8 +49,8 @@ const Hero = () => (
           className="hero-rise text-balance text-[2rem] font-extrabold leading-[1.06] tracking-[-0.025em] text-white sm:text-[clamp(2.125rem,4.5vw,3.75rem)] sm:leading-[1.02] sm:tracking-[-0.03em]"
           style={{ animationDelay: "0ms" }}
         >
-          Your trusted GTM partner for{" "}
-          <span className="block text-[hsl(33_100%_62%)]">Global Capability Centres</span>
+          The most in-depth intelligence on{" "}
+          <span className="block text-[hsl(33_100%_62%)]">India&apos;s Global Capability Centres</span>
         </h1>
 
         <p

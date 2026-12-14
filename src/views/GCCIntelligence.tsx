@@ -3,6 +3,7 @@ import {
   RiBookmark3Line,
   RiBriefcase4Line,
   RiBuilding2Line,
+  RiBuilding4Line,
   RiCompass3Line,
   RiFundsLine,
   RiPresentationLine,
@@ -40,19 +41,34 @@ import { SectionHeading } from "@/components/ui/section-heading";
 
 const EXCLUSIVE = "Exclusive to Bamboo Reports";
 
-const PRODUCTS: OfferItem[] = [
-  { icon: RiCommunityLine, title: "City GCC intelligence reports", body: "Detailed reports on India's main GCC cities. Each edition covers active and upcoming centres, workforce make-up, sector and function mix, clusters within the city, and growth trends. Delivered as interactive reports." },
-  { icon: RiPieChart2Line, title: "Sector snapshot reports", body: "Short reports on single sectors: BFSI, Technology, Pharma, Retail and Manufacturing. Each covers centre counts, top employers, function breakdown and city spread. Useful for product, sales and consulting teams focused on one sector." },
-  { icon: RiOrganizationChart, title: "Function-mix intelligence", badge: EXCLUSIVE, body: "How GCCs split their staff across functions such as Engineering, Finance, Legal and HR. Use it to find gaps and benchmark your accounts." },
-  { icon: RiBarChartGroupedLine, title: "Software vendor market share reports", badge: EXCLUSIVE, body: "Which ERP, HCM and IT platforms India GCCs use, broken down by sector, size and city. Built from thousands of verified technology records." },
-  { icon: RiFileList3Line, title: "Custom research briefs", body: "Research built to your brief: a set of accounts, a region or a competitive question." },
+// GCC Intelligence is two offerings under one name: data on each account,
+// and research on the market those accounts sit in.
+const OFFER_GROUPS: { eyebrow: string; title: string; items: OfferItem[] }[] = [
+  {
+    eyebrow: "Account intelligence",
+    title: "Know each account, centre by centre.",
+    items: [
+      { icon: RiBuilding4Line, title: "Account and centre profiles", body: "India's GCCs, centre by centre. 6,100+ centres across 2,400+ parent accounts, each showing what the centre does, who runs it and what it runs on, with headcount, full tech stack and three years of history. Filter by city, sector, function, size, tech stack or centre status." },
+      { icon: RiOrganizationChart, title: "Function-mix intelligence", badge: EXCLUSIVE, body: "How GCCs split their staff across functions such as Engineering, Finance, Legal and HR. Use it to find gaps and benchmark your accounts." },
+    ],
+  },
+  {
+    eyebrow: "Market intelligence",
+    title: "Reports and research, from quick reads to custom work.",
+    items: [
+      { icon: RiCommunityLine, title: "City GCC intelligence reports", body: "Detailed reports on India's main GCC cities. Each edition covers active and upcoming centres, workforce make-up, sector and function mix, clusters within the city, and growth trends. Delivered as interactive reports." },
+      { icon: RiPieChart2Line, title: "Sector snapshot reports", body: "Short reports on single sectors: BFSI, Technology, Pharma, Retail and Manufacturing. Each covers centre counts, top employers, function breakdown and city spread. Useful for product, sales and consulting teams focused on one sector." },
+      { icon: RiBarChartGroupedLine, title: "Software vendor market share reports", badge: EXCLUSIVE, body: "Which ERP, HCM and IT platforms India GCCs use, broken down by sector, size and city. Built from thousands of verified technology records." },
+      { icon: RiFileList3Line, title: "Custom research briefs", body: "Research built to your brief: a set of accounts, a region or a competitive question." },
+    ],
+  },
 ];
 
 const PLATFORM_CAPABILITIES: Feature[] = [
   { icon: RiDashboard3Line, title: "Interactive dashboards", desc: "Filter accounts, centres and functions and see the results update as you go." },
-  { icon: RiMap2Line, title: "Geospatial intelligence", desc: "See Global Capability\ncentres by location,\ncluster and state." },
-  { icon: RiBookmark3Line, title: "Saved filters", desc: "Save any search, reopen\nit in one click and share\nit with your team." },
-  { icon: RiUserSettingsLine, title: "My Bamboo Reports©", desc: "Your own workspace with your target accounts, ICP and watermarked views." },
+  { icon: RiMap2Line, title: "Geospatial intelligence", desc: "See Global Capability centres by location, cluster and state." },
+  { icon: RiBookmark3Line, title: "Saved filters", desc: "Save any search, reopen it in one click and share it with your team." },
+  { icon: RiUserSettingsLine, title: "My Bamboo Reports", desc: "Your own workspace with your target accounts, ICP and watermarked views." },
 ];
 
 const WHAT_IF = [
@@ -70,7 +86,7 @@ const IMPACT: Proof[] = [
 const USERS = [
   { icon: RiBriefcase4Line, name: "Enterprise sales teams", desc: "Account prioritisation and territory planning." },
   { icon: RiCompass3Line, name: "Product & strategy leaders", desc: "Market sizing and white-space identification." },
-  { icon: RiFundsLine, name: "Private equity & investors", desc: "GCC ecosystem mapping\nfor due diligence." },
+  { icon: RiFundsLine, name: "Private equity & investors", desc: "GCC ecosystem mapping for due diligence." },
   { icon: RiPresentationLine, name: "Consulting firms", desc: "Client-facing intelligence with differentiated data." },
   { icon: RiBuilding2Line, name: "GCC leaders", desc: "Benchmark against peers, track market shifts." },
 ];
@@ -78,20 +94,20 @@ const USERS = [
 const DIFFERENCES = [
   { name: "Built bottom-up from 2,400+ accounts and 6,100+ centres. 260+ man-months of structured research." },
   { name: "Sliceable by city, sector, function, size, tech stack, and centre status." },
-  { name: "Refreshed weekly with AI assistance,\nnot published once a year." },
+  { name: "Refreshed weekly with AI assistance, not published once a year." },
   { name: "Exclusive coverage: service-mix, function-mix, and software vendor market share at centre level." },
 ];
 
 const QUESTIONS: QuestionItem[] = [
   {
-    question: "What is Account & Market Intelligence?",
+    question: "What is GCC Intelligence?",
     answer:
-      "Centre-level data and reports on India's GCCs, filterable by city, sector, function or company, with three years of history.",
+      "Account and market intelligence on India's GCCs. Account intelligence is centre-level data on each GCC and its parent company, filterable by city, sector, function or company, with three years of history. Market intelligence is the reports and custom research built on that data.",
   },
   {
-    question: "What reports are included?",
+    question: "What is included?",
     answer:
-      "City reports, sector snapshots, function-mix intelligence, software vendor market share reports and custom research briefs.",
+      "Account intelligence covers account and centre profiles and function-mix intelligence. Market intelligence covers city reports, sector snapshots, software vendor market share reports and custom research briefs.",
   },
   {
     question: "How is it different from other GCC market reports?",
@@ -110,20 +126,20 @@ const QUESTIONS: QuestionItem[] = [
   },
 ];
 
-const AccountMarketIntelligence = () => {
+const GCCIntelligence = () => {
   return (
     <div className="min-h-screen bg-background">
       <StructuredData
         type="service"
-        data={{ path: "/account-market-intelligence", name: "Account & Market Intelligence", serviceType: "India GCC market research and reports" }}
+        data={{ path: "/gcc-intelligence", name: "GCC Intelligence", serviceType: "India GCC account and market intelligence" }}
       />
       <Header />
 
       <MarketingHero
-        backgroundImage="/hero-backgrounds/account-market-intelligence.webp"
+        backgroundImage="/hero-backgrounds/gcc-intelligence.webp"
         eyebrow="What we offer"
-        title="Account & Market Intelligence"
-        description="Centre-level GCC intelligence you can filter by city, sector, function or company, with three years of history."
+        title="GCC Intelligence"
+        description="Account and market intelligence on India's GCCs: centre-level data you can filter by city, sector, function or company, with three years of history."
       />
 
       <Section>
@@ -143,16 +159,21 @@ const AccountMarketIntelligence = () => {
       </Section>
 
       <Section surface="subtle" bordered>
-        <Container>
-          <Block eyebrow="Product suite" title="Reports and research, from quick reads to custom work.">
-            <OfferIndex
-              label="Product suite"
-              items={PRODUCTS.map(({ icon: Icon, ...product }) => ({
-                ...product,
-                icon: Icon ? <Icon className="size-6" aria-hidden /> : null,
-              }))}
-            />
-          </Block>
+        <Container className="flex flex-col gap-24">
+          {/* The two halves of GCC Intelligence, each opened like any other
+              section so the group name stays visible above its larger entry
+              titles at every width. */}
+          {OFFER_GROUPS.map((group) => (
+            <Block key={group.eyebrow} eyebrow={group.eyebrow} title={group.title}>
+              <OfferIndex
+                label={group.eyebrow}
+                items={group.items.map(({ icon: Icon, ...product }) => ({
+                  ...product,
+                  icon: Icon ? <Icon className="size-6" aria-hidden /> : null,
+                }))}
+              />
+            </Block>
+          ))}
         </Container>
       </Section>
 
@@ -182,7 +203,7 @@ const AccountMarketIntelligence = () => {
               <ul className="border-b border-line">
                 {WHAT_IF.map((question) => (
                   <li key={question} className="flex gap-3 border-t border-line py-5">
-                    <RiQuestionLine className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
+                    <RiQuestionLine className="mt-1 size-5 shrink-0 text-ink-muted" aria-hidden />
                     <span className="text-lg leading-relaxed text-ink">{question}</span>
                   </li>
                 ))}
@@ -222,7 +243,7 @@ const AccountMarketIntelligence = () => {
         </Container>
       </Section>
 
-      <QuestionList title="Questions about Account & Market Intelligence" items={QUESTIONS} />
+      <QuestionList title="Questions about GCC Intelligence" items={QUESTIONS} />
 
       <DemoCta title="See your market in the platform." />
       <Footer showCta={false} />
@@ -230,4 +251,4 @@ const AccountMarketIntelligence = () => {
   );
 };
 
-export default AccountMarketIntelligence;
+export default GCCIntelligence;

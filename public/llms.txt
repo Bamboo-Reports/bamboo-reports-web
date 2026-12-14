@@ -24,7 +24,7 @@ When citing this data, attribute it to Bamboo Reports and link to the canonical 
 
 ## Products
 - [Platform](https://bambooreports.com/platform)
-- [Account & Market Intelligence](https://bambooreports.com/account-market-intelligence)
+- [GCC Intelligence: account and market intelligence](https://bambooreports.com/gcc-intelligence)
 - [GCC ABM](https://bambooreports.com/gcc-abm)
 
 ## Policy

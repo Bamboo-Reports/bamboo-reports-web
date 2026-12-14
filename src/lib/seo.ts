@@ -24,16 +24,16 @@ interface PageMeta {
 
 const PAGE_META = {
   "/": {
-    title: "GCC GTM Enablement | Bamboo Reports",
+    title: "India's Most In-Depth GCC Intelligence | Bamboo Reports",
     description: "Verified India GCC data, account intelligence and analyst-led research for teams selling into India's Global Capability Centres.",
   },
   "/about": {
     title: "About Bamboo Reports | India GCC data, centre by centre",
     description: "Bamboo Reports profiles 6,100+ India GCC centres across 2,400+ parent accounts: what each centre does, who runs it and what it runs on. Built since 2022.",
   },
-  "/account-market-intelligence": {
-    title: "India GCC Account & Market Intelligence | Bamboo Reports",
-    description: "Centre-level data and reports on India's GCCs by city, sector, function or company, from short sector reports to custom research.",
+  "/gcc-intelligence": {
+    title: "GCC Intelligence: Account & Market Data | Bamboo Reports",
+    description: "Account and market intelligence on India's GCCs: centre-level data by city, sector, function or company, plus reports and custom research.",
   },
   "/gcc-abm": {
     title: "GCC ABM | Account-Based Marketing for GCCs | Bamboo Reports",
