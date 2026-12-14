@@ -45,7 +45,11 @@ const PastRoundtable = ({ themeIndex }: { themeIndex: number }) => {
         </div>
 
         <figure className="m-0 flex flex-col gap-4">
-          {/* Equal 3:2 tiles keep each group whole. On phones a set of three puts the first full width above a pair. */}
+          {/*
+            Three 3:2 tiles keep each group whole. A pair is cropped wider (9:4) so it stands as tall as
+            three, and the band is the same height on every theme. On phones a set of three puts the
+            first full width above a pair, and a pair keeps 3:2.
+          */}
           <div
             className={cn(
               "grid gap-4 max-[760px]:grid-cols-2 max-[760px]:gap-3",
@@ -63,6 +67,7 @@ const PastRoundtable = ({ themeIndex }: { themeIndex: number }) => {
                 decoding="async"
                 className={cn(
                   "block aspect-[3/2] w-full rounded-lg object-cover",
+                  photos.length === 2 && "min-[761px]:aspect-[9/4]",
                   index === 0 && photos.length === 3 && "max-[760px]:col-span-2",
                   photo.position,
                 )}
