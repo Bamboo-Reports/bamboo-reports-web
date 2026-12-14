@@ -87,6 +87,8 @@ public/                  # Static assets served as-is (favicon, robots, sitemap,
 - `/success-stories` — Success Stories
 - `/map-your-gcc-opportunity` — Map your GCC opportunity
 - `/resources`, `/reports` — Resources and reports index
+- `/roundtables` — Roundtables (cards link to researchnxt.com)
+- `/experts-view` — Experts view: GCC leader interviews (cards link to researchnxt.com)
 - `/reports/india-gcc-report-q2-2026` — Q2 2026 India GCC report
 - `/gcc-connect` — GCC Connect roundtables, with the 2027 themes list
 - `/gcc-connect/roundtables/h-1b-shock-or-strategic-reset` — Past roundtable highlights (H-1B, November 2025)

@@ -25,6 +25,8 @@ export const offerNav: NavItem[] = [
 // sit together under Resources.
 export const resourcesNav: NavItem[] = [
   { label: "Reports", href: "/resources" },
+  { label: "Roundtables", href: "/roundtables" },
+  { label: "Experts view", href: "/experts-view" },
   { label: "Success stories", href: "/success-stories" },
 ];
 

@@ -51,6 +51,14 @@ const PAGE_META = {
     title: "Resources | India GCC Reports | Bamboo Reports",
     description: "Reports on India's Global Capability Centres, including the India GCC Momentum Report, from the team tracking the market centre by centre.",
   },
+  "/experts-view": {
+    title: "Experts View: Interviews with GCC Leaders | Bamboo Reports",
+    description: "Interviews with senior leaders on building and running Global Capability Centres in India, from employee transport to customer experience.",
+  },
+  "/roundtables": {
+    title: "Roundtables | Bamboo Reports",
+    description: "Closed-door roundtables where senior leaders compare notes on the questions shaping their work.",
+  },
   "/reports/india-gcc-momentum-report-september-2026": {
     title: "India GCC Momentum Report, September 2026 | Bamboo Reports",
     ogTitle: "India GCC Momentum Report, September 2026 Edition",
