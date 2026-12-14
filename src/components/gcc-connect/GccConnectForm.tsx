@@ -42,8 +42,8 @@ const FORMATS = ["Not sure yet", "1: Setup only", "2: Plus content and moderatio
 
 /**
  * City options for a theme: its own cities, if any are named, then the
- * fallback. Themes without named cities ("Seven cities", "City to be
- * confirmed") offer every city.
+ * fallback. A theme without named cities ("City to be confirmed") offers
+ * every city.
  */
 const cityOptions = (form: GccForm, themeCities?: string) => {
   const named = themeCities?.split(",").map((city) => city.trim()).filter((city) => CITIES.includes(city)) ?? [];
