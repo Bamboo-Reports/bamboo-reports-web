@@ -1,6 +1,7 @@
 import Link from "next/link";
 import GccConnectForm from "@/components/gcc-connect/GccConnectForm";
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import PastRoundtable from "@/components/gcc-connect/PastRoundtable";
 import { ScheduleCallSection } from "@/components/gcc-connect/ScheduleCall";
 import StructuredData from "@/components/StructuredData";
 import { SITE_URL, themePath } from "@/lib/seo";
@@ -121,6 +122,9 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
           { label: "Dates", value: theme.dates },
         ]}
       />
+
+      {/* Real photos from a past roundtable, so the upcoming theme reads as a real room */}
+      <PastRoundtable themeIndex={THEMES.findIndex((entry) => entry.slug === theme.slug)} />
 
       {/* What we will talk about, and the RSVP form */}
       <section id="agenda" className={cn(pageX, sectionY)}>
