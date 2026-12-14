@@ -72,6 +72,14 @@ const PAGE_META = {
     image: `${SITE_URL}/gcc/ai-in-india-retail-consumer-gccs-2026-share-card.png`,
     type: "article",
   },
+  "/reports/gcc-account-intelligence-report": {
+    title: "GCC Account Intelligence Report | Bamboo Reports",
+    ogTitle: "GCC Account Intelligence Report",
+    description: "A $99 report on one company's India capability centres: its centres, technology and AI adoption, deals, hiring, and where vendors can win work.",
+    type: "article",
+    // TODO: index once the sample cover, sample PDF and order form are in.
+    robots: "noindex, follow",
+  },
   "/gcc-connect": {
     title: "GCC Connect Roundtables for GCC Leaders | Bamboo Reports",
     description: "Closed-door roundtables with senior leaders of India's GCCs. You host the conversation on one theme; Bamboo Reports picks and fills the room.",

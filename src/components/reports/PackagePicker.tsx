@@ -9,7 +9,12 @@ export type PickerPackage = {
   price: string;
   cta: string;
   popular: boolean;
+  /** Badge text in place of "Most popular". */
+  badge?: string;
 };
+
+const linkClass =
+  "inline-block rounded-sm text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 
 /**
  * The order panel's package choice: one row per package with its price, and a
@@ -20,10 +25,13 @@ const PackagePicker = ({
   packages,
   defaultPackage,
   compareHref,
+  sampleHref,
 }: {
   packages: PickerPackage[];
   defaultPackage: string;
   compareHref: string;
+  /** A free sample report, opened in a new tab. */
+  sampleHref?: string;
 }) => {
   const uid = useId();
   const [chosenName, setChosenName] = useState(defaultPackage);
@@ -62,9 +70,9 @@ const PackagePicker = ({
               </span>
               <span className="min-w-0">
                 <span className="block text-[15px] font-semibold leading-snug text-navy">{pack.name}</span>
-                {pack.popular ? (
+                {pack.badge || pack.popular ? (
                   <span className="mt-1 inline-block rounded-full bg-accent px-2 py-px text-xs font-semibold text-navy">
-                    Most popular
+                    {pack.badge ?? "Most popular"}
                   </span>
                 ) : null}
               </span>
@@ -80,12 +88,16 @@ const PackagePicker = ({
       >
         {chosen.cta}
       </OrderTrigger>
-      <a
-        href={compareHref}
-        className="mt-3.5 inline-block rounded-sm text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-      >
-        Compare what each package includes
-      </a>
+      <div className="mt-3.5 flex flex-col items-start gap-2">
+        <a href={compareHref} className={linkClass}>
+          Compare what each package includes
+        </a>
+        {sampleHref ? (
+          <a href={sampleHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            See a free sample report
+          </a>
+        ) : null}
+      </div>
     </div>
   );
 };
