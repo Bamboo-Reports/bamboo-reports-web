@@ -129,7 +129,7 @@ export const StructuredData = ({ type, data }: StructuredDataProps) => {
           "@id": "https://bambooreports.com/#website",
           "url": "https://bambooreports.com/",
           "name": "Bamboo Reports",
-          "description": "India GCC intelligence, verified centre-level data, market research, and go-to-market enablement.",
+          "description": "The most in-depth intelligence on India's Global Capability Centres: verified centre-level account data and market research.",
           "inLanguage": "en-IN",
           "publisher": {
             "@id": "https://bambooreports.com/#organization"

@@ -16,15 +16,17 @@ export type NavGroup = {
 
 // A to Z, matching the footer column.
 export const offerNav: NavItem[] = [
-  { label: "Account & Market Intel", href: "/account-market-intelligence" },
   { label: "GCC ABM", href: "/gcc-abm" },
   { label: "GCC Connect", href: "/gcc-connect" },
+  { label: "GCC Intelligence", href: "/gcc-intelligence" },
 ];
 
 // Grouped the way researchnxt.com groups its libraries: proof and research
 // sit together under Resources.
 export const resourcesNav: NavItem[] = [
   { label: "Reports", href: "/resources" },
+  { label: "Roundtables", href: "/roundtables" },
+  { label: "Experts view", href: "/experts-view" },
   { label: "Success stories", href: "/success-stories" },
 ];
 
