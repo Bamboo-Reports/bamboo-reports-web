@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import retailAiCover from "@/assets/ai-in-india-retail-consumer-gccs-2026-cover.webp";
-import momentumAugustCover from "@/assets/india-gcc-momentum-report-august-2026-cover.webp";
+import momentumSeptemberCover from "@/assets/india-gcc-momentum-report-september-2026-cover.webp";
 import momentumDecemberCover from "@/assets/india-gcc-momentum-report-december-2026-cover.webp";
 import commuteCover from "@/assets/navigating-corporate-commute-cover.webp";
 import cxCover from "@/assets/transforming-cx-cover.webp";
@@ -46,10 +46,10 @@ const reports: Report[] = [
   },
   {
     kind: "momentum",
-    href: "/reports/india-gcc-momentum-report-august-2026",
-    title: "India GCC Momentum Report\nAugust 2026 Edition",
-    released: "2026-08-14",
-    cover: momentumAugustCover.src,
+    href: "/reports/india-gcc-momentum-report-september-2026",
+    title: "India GCC Momentum Report\nSeptember 2026 Edition",
+    released: "2026-09-01",
+    cover: momentumSeptemberCover.src,
   },
   {
     kind: "sponsored",

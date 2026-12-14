@@ -51,11 +51,11 @@ const PAGE_META = {
     title: "Resources | India GCC Reports | Bamboo Reports",
     description: "Reports on India's Global Capability Centres, including the India GCC Momentum Report, from the team tracking the market centre by centre.",
   },
-  "/reports/india-gcc-momentum-report-august-2026": {
-    title: "India GCC Momentum Report, August 2026 | Bamboo Reports",
-    ogTitle: "India GCC Momentum Report, August 2026 Edition",
-    description: "India GCC Momentum Report, August 2026 Edition: 110 centres, 99 companies, 27 cities, 40 first-time entrants, 75K+ announced roles and AI-first centres.",
-    image: `${SITE_URL}/gcc/india-gcc-momentum-report-august-2026-share-card.png`,
+  "/reports/india-gcc-momentum-report-september-2026": {
+    title: "India GCC Momentum Report, September 2026 | Bamboo Reports",
+    ogTitle: "India GCC Momentum Report, September 2026 Edition",
+    description: "India GCC Momentum Report, September 2026 Edition: 110 centres, 99 companies, 27 cities, 40 first-time entrants, 75K+ announced roles and AI-first centres.",
+    image: `${SITE_URL}/gcc/india-gcc-momentum-report-september-2026-share-card.png`,
     type: "article",
   },
   "/reports/india-gcc-momentum-report-december-2026": {

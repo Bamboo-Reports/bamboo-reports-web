@@ -4,7 +4,7 @@ import JotFormEmbed from "@/components/JotFormEmbed";
 import { FeaturedSpotCards } from "@/components/home/FeaturedSpots";
 import StickyDownloadBar from "@/components/reports/StickyDownloadBar";
 import StructuredData from "@/components/StructuredData";
-import reportCover from "@/assets/india-gcc-momentum-report-august-2026-cover.webp";
+import reportCover from "@/assets/india-gcc-momentum-report-september-2026-cover.webp";
 
 const DOWNLOAD_FORM_ID = "262451603191451";
 
@@ -42,7 +42,7 @@ const FAQS = [
   },
 ];
 
-const PUBLISHED = { iso: "2026-08", label: "August 2026" };
+const PUBLISHED = { iso: "2026-09", label: "September 2026" };
 
 const FAQ_SCHEMA = { questions: FAQS };
 
@@ -51,8 +51,8 @@ const BREADCRUMB_SCHEMA = {
     { name: "Home", url: "https://bambooreports.com/" },
     { name: "Resources", url: "https://bambooreports.com/resources" },
     {
-      name: "India GCC Momentum Report, August 2026 Edition",
-      url: "https://bambooreports.com/reports/india-gcc-momentum-report-august-2026",
+      name: "India GCC Momentum Report, September 2026 Edition",
+      url: "https://bambooreports.com/reports/india-gcc-momentum-report-september-2026",
     },
   ],
 };
@@ -65,9 +65,9 @@ const IndiaGccReportQ22026 = () => {
       <StructuredData
         type="report"
         data={{
-          path: "/reports/india-gcc-momentum-report-august-2026",
-          headline: "India GCC Momentum Report, August 2026 Edition",
-          image: "https://bambooreports.com/gcc/india-gcc-momentum-report-august-2026-share-card.png",
+          path: "/reports/india-gcc-momentum-report-september-2026",
+          headline: "India GCC Momentum Report, September 2026 Edition",
+          image: "https://bambooreports.com/gcc/india-gcc-momentum-report-september-2026-share-card.png",
           datePublished: PUBLISHED.iso,
         }}
       />
@@ -94,7 +94,7 @@ const IndiaGccReportQ22026 = () => {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(320px,3fr)] lg:gap-x-16 lg:gap-y-0">
           <section className="lg:col-start-1 lg:row-start-1">
             <p className="hero-rise text-sm font-semibold text-primary">
-              August 2026 Edition
+              September 2026 Edition
             </p>
             <h1 className="hero-rise mt-4 text-balance text-4xl font-bold leading-tight text-navy [animation-delay:80ms] md:text-5xl lg:whitespace-nowrap lg:text-[clamp(2rem,3.2vw,2.75rem)]">
               India GCC <span className="text-primary">Momentum Report</span>
@@ -141,7 +141,7 @@ const IndiaGccReportQ22026 = () => {
             <div className="mt-6 grid items-center gap-8 sm:grid-cols-[auto_1fr] sm:gap-10">
               <img
                 src={reportCover.src}
-                alt="Report cover: India GCC Momentum Report, August 2026 Edition, by Bamboo Reports"
+                alt="Report cover: India GCC Momentum Report, September 2026 Edition, by Bamboo Reports"
                 width={1588}
                 height={2246}
                 loading="lazy"
@@ -175,7 +175,7 @@ const IndiaGccReportQ22026 = () => {
             Go deeper with our research, or meet the leaders behind the numbers in person
           </h2>
           <div className="mt-6">
-            <FeaturedSpotCards source="august-report-retail-ai" />
+            <FeaturedSpotCards source="september-report-retail-ai" />
           </div>
         </div>
       </section>
