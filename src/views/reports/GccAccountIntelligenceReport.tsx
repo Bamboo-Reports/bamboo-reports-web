@@ -1,5 +1,6 @@
 import Link from "next/link";
 import logo from "@/assets/bamboo-logo.svg";
+import reportCover from "@/assets/gcc-account-intelligence-report-cover.webp";
 import StructuredData from "@/components/StructuredData";
 import { ReportOrderProvider } from "@/components/reports/ReportOrder";
 import PackagePicker from "@/components/reports/PackagePicker";
@@ -11,9 +12,14 @@ const TITLE = "GCC Account Intelligence Report";
 
 const ORDER_EMAIL = "enquiry@bambooreports.com";
 
-// TODO: a free sample report PDF in public/. The "See a free sample report"
-// links show once this is set.
-const SAMPLE_PDF = "";
+// The free sample, shown in a viewer from the order panel. The PDF is
+// samples/gcc-account-intelligence-sample.pdf, stamped for each viewer by the
+// sample-report Netlify function. It is the 3M Co. report as page images
+// only (1600px wide, no text layer), small enough for the function to send.
+const SAMPLE = {
+  src: "/api/sample-report?report=gcc-account-intelligence",
+  title: "GCC Account Intelligence Report: sample",
+};
 
 // What every report shows, in place of figures from any one company's report.
 const FINDINGS = [
@@ -142,24 +148,21 @@ const PACKAGES = [
 ];
 
 /**
- * The order dialog's form on Jotform.
- * TODO: the form is not set up yet. Create it with the package options above
- * (jotformValue, word for word) and a "Companies you want reports on" long-text
- * field, then fill in its ID and field names here. Until then, sending the form
- * shows the email fallback.
+ * The order dialog's form: BR - GCC Account Intelligence Report (Order) on
+ * Jotform. Field names and option text are as on the hosted form.
  */
 const ORDER_CONFIG = {
-  formId: "",
+  formId: "263482055474461",
   fields: {
-    firstName: "q2_firstName",
-    lastName: "q3_lastName",
-    company: "q4_company",
-    email: "q5_email",
-    phone: "q6_phone",
-    jobTitle: "q7_jobTitle",
-    package: "q8_package",
-    consent: "q9_consent[]",
-    companies: "q10_companies",
+    firstName: "q2_q2_textbox0",
+    lastName: "q3_q3_textbox1",
+    company: "q4_q4_textbox2",
+    email: "q5_q5_email3",
+    phone: "q6_q6_textbox4",
+    jobTitle: "q7_q7_textbox5",
+    package: "q8_q8_radio6",
+    consent: "q9_q9_checkbox7[]",
+    companies: "q11_companiesYou",
   },
   consentValue: "I Agree to Research NXT's Policy T&C",
   reportTitle: TITLE,
@@ -213,28 +216,6 @@ const BREADCRUMB_SCHEMA = {
   ],
 };
 
-/**
- * Stands in for the report cover, which is still being designed: an A4 card
- * with the report's name. TODO: swap for the cover image.
- */
-const CoverPlaceholder = () => (
-  <div
-    role="img"
-    aria-label="Report cover: GCC Account Intelligence Report, by Bamboo Reports"
-    className="flex aspect-[1100/1556] w-44 flex-col justify-between justify-self-center rounded-md bg-navy p-5 text-white shadow-xl shadow-navy/25 sm:w-52 sm:justify-self-start md:w-60 lg:w-72"
-  >
-    <div className="flex h-1" aria-hidden>
-      <div className="w-2/3 bg-primary" />
-      <div className="w-1/3 bg-accent" />
-    </div>
-    <div>
-      <p className="text-xs font-semibold text-[hsl(33_100%_65%)]">Standard report</p>
-      <p className="mt-2 text-2xl font-bold leading-tight md:text-3xl">GCC Account Intelligence Report</p>
-    </div>
-    <p className="text-xs text-white/70">Bamboo Reports</p>
-  </div>
-);
-
 /*
  * Laid out as the AI in India's Retail & Consumer GCCs page is: the title
  * beside an order panel that stays in view, then the cover with what every
@@ -287,9 +268,11 @@ const GccAccountIntelligenceReport = () => {
               </p>
             </section>
 
+            {/* Pinned while scrolling only on screens tall enough to show the
+                whole panel, its longest package list open included. */}
             <aside
               id="order"
-              className="scroll-mt-6 self-start lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:row-span-2"
+              className="scroll-mt-6 self-start lg:top-6 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:[@media(min-height:760px)]:sticky"
             >
               <div className="hero-rise rounded-lg border border-primary/20 bg-background p-4 [animation-delay:160ms] sm:p-6">
                 <div className="mb-5 h-1 w-14 rounded-full bg-accent" aria-hidden />
@@ -309,7 +292,7 @@ const GccAccountIntelligenceReport = () => {
                     }))}
                     defaultPackage="Single report"
                     note="All prices are in US dollars and paid upfront."
-                    sampleHref={SAMPLE_PDF || undefined}
+                    sample={SAMPLE}
                   />
                 </div>
               </div>
@@ -319,7 +302,16 @@ const GccAccountIntelligenceReport = () => {
               <p className={eyebrow}>In every report</p>
               <h2 className={h2}>One account, from its India centres to who to approach</h2>
               <div className="mt-6 grid items-center gap-8 sm:grid-cols-[auto_1fr] sm:gap-10">
-                <CoverPlaceholder />
+                {/* The cover is pale grey, so a hairline border keeps its edge on
+                    the white page. */}
+                <img
+                  src={reportCover.src}
+                  alt="Report cover: GCC Account Intelligence Report, by Bamboo Reports and Research NXT"
+                  width={1100}
+                  height={1556}
+                  loading="lazy"
+                  className="w-44 justify-self-center rounded-md border border-line shadow-xl shadow-navy/25 sm:w-52 sm:justify-self-start md:w-60 lg:w-72"
+                />
                 <ol className="border-t-2 border-primary">
                   {FINDINGS.map((finding, index) => (
                     <li key={finding.lead} className="flex gap-5 border-b py-4">
