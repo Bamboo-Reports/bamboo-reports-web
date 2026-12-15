@@ -3,6 +3,7 @@
 import { RiCheckLine } from "@remixicon/react";
 import { useId, useState } from "react";
 import { OrderTrigger } from "@/components/reports/ReportOrder";
+import SampleViewer from "@/components/reports/SampleViewer";
 import { cn } from "@/lib/utils";
 
 export type PickerPackage = {
@@ -27,14 +28,14 @@ const PackagePicker = ({
   packages,
   defaultPackage,
   note,
-  sampleHref,
+  sample,
 }: {
   packages: PickerPackage[];
   defaultPackage: string;
   /** Small print under the order button, such as the currency. */
   note?: string;
-  /** A free sample report, opened in a new tab. */
-  sampleHref?: string;
+  /** A free sample report, shown in a viewer on the page. */
+  sample?: { src: string; title: string };
 }) => {
   const uid = useId();
   const [chosenName, setChosenName] = useState(defaultPackage);
@@ -121,15 +122,12 @@ const PackagePicker = ({
       >
         {chosen.cta}
       </OrderTrigger>
-      {sampleHref ? (
-        <a
-          href={sampleHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3.5 inline-block rounded-sm text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-        >
-          See a free sample report
-        </a>
+      {sample ? (
+        <SampleViewer
+          src={sample.src}
+          title={sample.title}
+          className="mt-3.5 inline-block cursor-pointer rounded-sm text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        />
       ) : null}
       {note ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{note}</p> : null}
     </div>
