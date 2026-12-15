@@ -382,8 +382,9 @@ const RetailConsumerGccAi2026 = () => {
               </p>
             </section>
 
-            {/* The packages in short; the button opens the order form with the
-                chosen package picked. The full comparison is further down. */}
+            {/* The packages in short, the chosen one with what it includes; the
+                button opens the order form with it picked. The full comparison
+                is further down. */}
             <aside
               id="order"
               className="scroll-mt-6 self-start lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:row-span-2"
@@ -396,11 +397,12 @@ const RetailConsumerGccAi2026 = () => {
                 </p>
                 <div className="mt-5">
                   <PackagePicker
-                    packages={PACKAGES.map(({ name, price, cta, popular }) => ({
+                    packages={PACKAGES.map(({ name, price, cta, popular, items }) => ({
                       name,
                       price,
                       cta,
                       popular,
+                      items,
                     }))}
                     defaultPackage="AI Strategic Pack"
                     compareHref="#packages"
