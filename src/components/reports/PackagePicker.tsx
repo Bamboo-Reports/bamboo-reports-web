@@ -1,5 +1,6 @@
 "use client";
 
+import { RiCheckLine } from "@remixicon/react";
 import { useId, useState } from "react";
 import { OrderTrigger } from "@/components/reports/ReportOrder";
 import { cn } from "@/lib/utils";
@@ -9,21 +10,25 @@ export type PickerPackage = {
   price: string;
   cta: string;
   popular: boolean;
+  /** What the package includes, listed under the row while it is chosen. */
+  items: string[];
 };
 
 /**
  * The order panel's package choice: one row per package with its price, and a
  * button that opens the order form with the chosen package already picked.
- * Must sit inside a ReportOrderProvider.
+ * The chosen row opens to list what the package includes. Must sit inside a
+ * ReportOrderProvider.
  */
 const PackagePicker = ({
   packages,
   defaultPackage,
-  compareHref,
+  note,
 }: {
   packages: PickerPackage[];
   defaultPackage: string;
-  compareHref: string;
+  /** Small print under the order button, such as the currency. */
+  note?: string;
 }) => {
   const uid = useId();
   const [chosenName, setChosenName] = useState(defaultPackage);
@@ -34,43 +39,70 @@ const PackagePicker = ({
       <fieldset>
         <legend className="mb-2 text-sm font-semibold text-navy">Package</legend>
         <div className="grid gap-2">
-          {packages.map((pack) => (
-            <label
-              key={pack.name}
-              className={cn(
-                "grid cursor-pointer grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border px-3.5 py-3 transition-colors",
-                "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2",
-                pack.name === chosen.name ? "border-primary bg-primary/5" : "border-primary/20 hover:border-primary/50",
-              )}
-            >
-              <input
-                type="radio"
-                name={`${uid}-package`}
-                value={pack.name}
-                checked={pack.name === chosen.name}
-                onChange={() => setChosenName(pack.name)}
-                className="sr-only"
-              />
-              <span
-                aria-hidden
+          {packages.map((pack, index) => {
+            const isChosen = pack.name === chosen.name;
+            const listId = `${uid}-includes-${index}`;
+            return (
+              <div
+                key={pack.name}
                 className={cn(
-                  "grid h-4 w-4 place-items-center rounded-full border-[1.5px]",
-                  pack.name === chosen.name ? "border-primary" : "border-primary/50",
+                  "rounded-lg border transition-colors",
+                  "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2",
+                  isChosen ? "border-primary bg-primary/5" : "border-primary/20 hover:border-primary/50",
                 )}
               >
-                {pack.name === chosen.name ? <span className="h-2 w-2 rounded-full bg-primary" /> : null}
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[15px] font-semibold leading-snug text-navy">{pack.name}</span>
-                {pack.popular ? (
-                  <span className="mt-1 inline-block rounded-full bg-accent px-2 py-px text-xs font-semibold text-navy">
-                    Most popular
+                <label className="grid cursor-pointer grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-3 px-3.5 py-3">
+                  <input
+                    type="radio"
+                    name={`${uid}-package`}
+                    value={pack.name}
+                    checked={isChosen}
+                    onChange={() => setChosenName(pack.name)}
+                    aria-describedby={isChosen ? listId : undefined}
+                    className="sr-only"
+                  />
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "grid h-4 w-4 place-items-center rounded-full border-[1.5px]",
+                      isChosen ? "border-primary" : "border-primary/50",
+                    )}
+                  >
+                    {isChosen ? <span className="h-2 w-2 rounded-full bg-primary" /> : null}
                   </span>
-                ) : null}
-              </span>
-              <span className="text-right text-[17px] font-bold tabular-nums text-navy">{pack.price}</span>
-            </label>
-          ))}
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-semibold leading-snug text-navy">{pack.name}</span>
+                    {pack.popular ? (
+                      <span className="mt-1 inline-block rounded-full bg-accent px-2 py-px text-xs font-semibold text-navy">
+                        Most popular
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="text-right text-[17px] font-bold tabular-nums text-navy">{pack.price}</span>
+                </label>
+                {/* The chosen row opens from 0fr to 1fr. A closed row's list is
+                    inert, so it is neither read out nor focusable. */}
+                <div
+                  className={cn(
+                    "grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none",
+                    isChosen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                  )}
+                  inert={!isChosen}
+                >
+                  <div className="overflow-hidden">
+                    <ul id={listId} className="mx-3.5 mb-3 ml-[2.625rem] space-y-1.5 border-t border-primary/15 pt-3">
+                      {pack.items.map((item) => (
+                        <li key={item} className="flex gap-2.5 text-sm leading-snug text-muted-foreground">
+                          <RiCheckLine aria-hidden className="mt-0.5 h-4 w-4 flex-none text-primary" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </fieldset>
       <OrderTrigger
@@ -80,12 +112,7 @@ const PackagePicker = ({
       >
         {chosen.cta}
       </OrderTrigger>
-      <a
-        href={compareHref}
-        className="mt-3.5 inline-block rounded-sm text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-      >
-        Compare what each package includes
-      </a>
+      {note ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{note}</p> : null}
     </div>
   );
 };
