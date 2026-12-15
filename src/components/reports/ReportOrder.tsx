@@ -21,8 +21,12 @@ import { cn } from "@/lib/utils";
 
 const POLICY_URL = "https://www.researchnxt.com/policy/";
 
-/** A package a visitor can order, and the exact option text the Jotform form stores for it. */
-export type OrderPackage = { name: string; price: string; jotformValue: string };
+/**
+ * A package a visitor can order, and the exact option text the Jotform form
+ * stores for it. reportCount caps how many companies the visitor can list,
+ * where the form asks for them.
+ */
+export type OrderPackage = { name: string; price: string; jotformValue: string; reportCount?: number };
 
 type OrderConfig = {
   /** The Jotform form the order goes to. */
@@ -37,6 +41,8 @@ type OrderConfig = {
     jobTitle: string;
     package: string;
     consent: string;
+    /** Set it to ask which companies the reports are on. */
+    companies?: string;
   };
   /** The consent checkbox's option text, as Jotform stores it. */
   consentValue: string;
@@ -48,10 +54,36 @@ type OrderConfig = {
 
 const OrderContext = createContext<(packageName?: string) => void>(() => {});
 
-type Values = { firstName: string; lastName: string; email: string; company: string; phone: string; jobTitle: string };
+type Values = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  company: string;
+  phone: string;
+  jobTitle: string;
+  companies: string;
+};
 type Errors = Partial<Record<keyof Values | "consent", string>>;
 
-const EMPTY: Values = { firstName: "", lastName: "", email: "", company: "", phone: "", jobTitle: "" };
+const EMPTY: Values = { firstName: "", lastName: "", email: "", company: "", phone: "", jobTitle: "", companies: "" };
+
+const companyLines = (text: string) =>
+  text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+/** The company list's errors: one company at least, and no more than the package covers. */
+const validateCompanies = (text: string, pack: OrderPackage): string | undefined => {
+  if (!pack.reportCount) return undefined;
+  const count = companyLines(text).length;
+  if (count === 0) return "Enter at least one company.";
+  if (count > pack.reportCount)
+    return pack.reportCount === 1
+      ? "A single report covers one company. Choose a pack for more."
+      : `This package covers up to ${pack.reportCount} companies.`;
+  return undefined;
+};
 
 const validate = (values: Values, consent: boolean): Errors => {
   const errors: Errors = {};
@@ -75,6 +107,9 @@ const controlClass = (invalid: boolean) =>
   );
 
 const pair = "flex flex-wrap gap-4 [&>*]:flex-[1_1_140px]";
+
+/** "From $2,499" or "On request" as they read mid-sentence. */
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 /** The order form inside the dialog. Entries post to the report's Jotform form. */
 const OrderForm = ({ config, initialPackage }: { config: OrderConfig; initialPackage: string }) => {
@@ -117,6 +152,10 @@ const OrderForm = ({ config, initialPackage }: { config: OrderConfig; initialPac
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found = validate(values, consent);
+    if (config.fields.companies) {
+      const companiesError = validateCompanies(values.companies, chosen);
+      if (companiesError) found.companies = companiesError;
+    }
     setErrors(found);
     const firstInvalid = Object.keys(found)[0];
     if (firstInvalid) {
@@ -125,6 +164,9 @@ const OrderForm = ({ config, initialPackage }: { config: OrderConfig; initialPac
     }
     setStatus("sending");
     try {
+      // A page whose form is not set up yet fails here, so the visitor gets
+      // the email fallback instead of a thank-you for an order that went nowhere.
+      if (!config.formId) throw new Error("No order form");
       await submitToJotform(config.formId, {
         [config.fields.firstName]: values.firstName.trim(),
         [config.fields.lastName]: values.lastName.trim(),
@@ -134,6 +176,9 @@ const OrderForm = ({ config, initialPackage }: { config: OrderConfig; initialPac
         [config.fields.jobTitle]: values.jobTitle.trim(),
         [config.fields.package]: chosen.jotformValue,
         [config.fields.consent]: config.consentValue,
+        ...(config.fields.companies
+          ? { [config.fields.companies]: companyLines(values.companies).join("\n") }
+          : {}),
       });
       setStatus("sent");
     } catch {
@@ -146,7 +191,7 @@ const OrderForm = ({ config, initialPackage }: { config: OrderConfig; initialPac
       <div role="status" className="flex flex-col gap-2">
         <p className="m-0 text-xl font-bold leading-[1.3] tracking-[-0.01em] text-ink">Thanks, {values.firstName.trim()}.</p>
         <p className="m-0 text-base leading-[1.6] text-ink-soft">
-          We have received your selection: {chosen.name} ({chosen.price.replace(/^From /, "from ")}). A
+          We have received your selection: {chosen.name} ({lowerFirst(chosen.price)}). A
           member of our team will be in touch shortly to confirm the details and share the next steps.
         </p>
       </div>
@@ -182,6 +227,41 @@ const OrderForm = ({ config, initialPackage }: { config: OrderConfig; initialPac
         {field("jobTitle", "Job title", { autoComplete: "organization-title" })}
       </div>
       {field("phone", "Phone", { type: "tel", inputMode: "tel", autoComplete: "tel" })}
+
+      {config.fields.companies ? (
+        <div className="flex min-w-0 flex-col gap-2">
+          <label htmlFor={id("companies")} className="text-sm font-semibold text-ink">
+            Companies you want reports on
+          </label>
+          <p id={`${id("companies")}-hint`} className="m-0 text-sm leading-[1.5] text-ink-soft">
+            {chosen.reportCount
+              ? chosen.reportCount === 1
+                ? "One company."
+                : `One company per line, up to ${chosen.reportCount}.`
+              : "One company per line. We will go through the full list on the call."}
+          </p>
+          <textarea
+            id={id("companies")}
+            name="companies"
+            rows={Math.min(Math.max(chosen.reportCount ?? 5, 2), 10)}
+            value={values.companies}
+            onChange={(event: ChangeEvent<HTMLTextAreaElement>) => {
+              setValues((current) => ({ ...current, companies: event.target.value }));
+              if (errors.companies) setErrors((current) => ({ ...current, companies: undefined }));
+            }}
+            aria-invalid={Boolean(errors.companies)}
+            aria-describedby={[`${id("companies")}-hint`, errors.companies && `${id("companies")}-error`]
+              .filter(Boolean)
+              .join(" ")}
+            className={cn(controlClass(Boolean(errors.companies)), "resize-y")}
+          />
+          {errors.companies ? (
+            <p id={`${id("companies")}-error`} className="m-0 text-sm leading-[1.5] text-destructive">
+              {errors.companies}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={id("consent")} className="flex cursor-pointer items-start gap-3 text-sm leading-[1.5] text-ink-soft">

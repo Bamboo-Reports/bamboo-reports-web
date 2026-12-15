@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import CoverShelf, { oldestFirst, type ShelfItem } from "@/components/resources/CoverShelf";
 import retailAiCover from "@/assets/ai-in-india-retail-consumer-gccs-2026-cover.webp";
+import accountIntelligenceCover from "@/assets/gcc-account-intelligence-report-cover.webp";
 import momentumSeptemberCover from "@/assets/india-gcc-momentum-report-september-2026-cover.webp";
 import momentumDecemberCover from "@/assets/india-gcc-momentum-report-december-2026-cover.webp";
 import commuteCover from "@/assets/navigating-corporate-commute-cover.webp";
@@ -25,6 +26,13 @@ const reports: Report[] = [
     title: "AI in India’s Retail &\nConsumer GCCs 2026",
     released: "2026-12-08",
     cover: retailAiCover.src,
+  },
+  {
+    kind: "paid",
+    href: "/reports/gcc-account-intelligence-report",
+    title: "GCC Account\nIntelligence Report",
+    released: "2026-12-15",
+    cover: accountIntelligenceCover.src,
   },
   {
     kind: "momentum",
@@ -76,7 +84,7 @@ const SHELVES: { kind: ReportKind; id: string; eyebrow: string; title: string }[
     kind: "paid",
     id: "paid-reports",
     eyebrow: "Paid reports",
-    title: "In-depth sector studies, available to buy.",
+    title: "In-depth reports, available to buy.",
   },
 ];
 

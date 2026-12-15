@@ -17,6 +17,11 @@
   status = 301
   force = true
 
+# The clean sample PDFs ship with the function that stamps them, and are not
+# published with the site.
+[functions."sample-report"]
+  included_files = ["samples/**"]
+
 # Pages that carry a noindex robots meta tag also send the header.
 [[headers]]
   for = "/thank-you"
