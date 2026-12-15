@@ -169,7 +169,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
               <h2 className={h2Class}>Host this room</h2>
               <p className={cn(ledeClass, "max-w-[560px]")}>{theme.hostPitch}</p>
               <GcButton href={FORMATS_HREF} variant="outline" arrow className="mt-2">
-                Compare the three formats
+                Compare the engagement models
               </GcButton>
             </div>
             <div className="flex flex-col gap-6 border-t border-line-strong pt-8">

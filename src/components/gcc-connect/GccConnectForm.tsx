@@ -38,7 +38,15 @@ const CONSENT_VALUE = `I Agree to Research NXT's <a target="_blank" href="${POLI
 // Dropdown options exactly as they are in each Jotform form.
 const CITIES = ["Bengaluru", "Chennai", "Delhi", "Gurugram", "Hyderabad", "Mumbai", "Pune"];
 const CITY_FALLBACK: Record<GccForm, string> = { rsvp: "Another city", host: "Not sure yet" };
-const FORMATS = ["Not sure yet", "1: Setup only", "2: Plus content and moderation", "3: End-to-end"];
+// The engagement models as the page names them, mapped to the options the
+// Jotform form still holds, so submissions keep matching its dropdown.
+const MODELS: Record<string, string> = {
+  "Not sure yet": "Not sure yet",
+  "1: Setup only": "1: Setup only",
+  "2: Content and moderation": "2: Plus content and moderation",
+  "3: Turnkey": "3: End-to-end",
+};
+const MODEL_OPTIONS = Object.keys(MODELS);
 
 /**
  * City options for a theme: its own cities, if any are named, then the
@@ -103,7 +111,7 @@ const validate = (form: GccForm, values: Values, consent: boolean): Errors => {
   if (values.theme === CUSTOM_THEME && !values.customTheme.trim())
     errors.customTheme = "Tell us the theme you have in mind.";
   if (!values.city) errors.city = "Choose a city.";
-  if (form === "host" && !values.format) errors.format = "Choose a format.";
+  if (form === "host" && !values.format) errors.format = "Choose an engagement model.";
   if (!consent) errors.consent = "Please agree to the policy to continue.";
   return errors;
 };
@@ -230,7 +238,7 @@ const GccConnectForm = ({ form, themeOptions, currentTheme, themeCities }: GccCo
         [FIELD.email]: values.email.trim(),
         [FIELD.phone]: values.phone.trim(),
         [FIELD.city]: values.city,
-        ...(isHost ? { [FIELD.format]: values.format, [FIELD.room]: values.room.trim() } : {}),
+        ...(isHost ? { [FIELD.format]: MODELS[values.format] ?? values.format, [FIELD.room]: values.room.trim() } : {}),
         [THEME_FIELD[form].themes]: values.theme,
         [THEME_FIELD[form].customTheme]: values.theme === CUSTOM_THEME ? values.customTheme.trim() : "",
         [FIELD.consent]: CONSENT_VALUE,
@@ -296,12 +304,12 @@ const GccConnectForm = ({ form, themeOptions, currentTheme, themeCities }: GccCo
       ) : null}
       {isHost ? (
         <>
-          {/* One per row: side by side, the long format names don't fit. */}
+          {/* One per row: side by side, the long model names don't fit. */}
           <Field id={id("city")} label="City" error={errors.city}>
             {select("city", "Choose a city", cities)}
           </Field>
-          <Field id={id("format")} label="Format" error={errors.format}>
-            {select("format", "Choose a format", FORMATS)}
+          <Field id={id("format")} label="Engagement model" error={errors.format}>
+            {select("format", "Choose a model", MODEL_OPTIONS)}
           </Field>
           <Field id={id("room")} label="Who do you want in the room?" error={errors.room}>
             <textarea {...control("room")} rows={3} className={cn(controlClass(false), "min-h-24")} />
