@@ -175,7 +175,7 @@ const IndiaGccReportQ22026 = () => {
             Go deeper with our research, or meet the leaders behind the numbers in person
           </h2>
           <div className="mt-6">
-            <FeaturedSpotCards source="september-report-retail-ai" />
+            <FeaturedSpotCards from="september-report" />
           </div>
         </div>
       </section>
