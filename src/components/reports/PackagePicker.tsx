@@ -23,11 +23,12 @@ export type PickerPackage = {
 const PackagePicker = ({
   packages,
   defaultPackage,
-  compareHref,
+  note,
 }: {
   packages: PickerPackage[];
   defaultPackage: string;
-  compareHref: string;
+  /** Small print under the order button, such as the currency. */
+  note?: string;
 }) => {
   const uid = useId();
   const [chosenName, setChosenName] = useState(defaultPackage);
@@ -111,12 +112,7 @@ const PackagePicker = ({
       >
         {chosen.cta}
       </OrderTrigger>
-      <a
-        href={compareHref}
-        className="mt-3.5 inline-block rounded-sm text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-      >
-        Compare what each package includes
-      </a>
+      {note ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{note}</p> : null}
     </div>
   );
 };
