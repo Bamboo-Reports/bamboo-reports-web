@@ -85,8 +85,6 @@ const PAGE_META = {
     ogTitle: "GCC Account Intelligence Report",
     description: "A $99 report on one company's India capability centres: its centres, technology and AI adoption, deals, hiring, and where vendors can win work.",
     type: "article",
-    // TODO: index once the sample cover, sample PDF and order form are in.
-    robots: "noindex, follow",
   },
   "/gcc-connect": {
     title: "GCC Connect Roundtables for GCC Leaders | Bamboo Reports",
