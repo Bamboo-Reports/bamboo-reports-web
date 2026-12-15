@@ -11,8 +11,8 @@ export const THEMES: Theme[] = [
     "title": "AI coding agents: what really gets faster",
     "titleLead": "AI coding agents: ",
     "titleHighlight": "what really gets faster",
-    "room": "Software engineering leaders",
-    "roomFull": "Senior software engineering leaders",
+    "room": "CTOs, VPs of Engineering, Directors of Engineering and Heads of Platform Engineering",
+    "roomFull": "CTOs, VPs of Engineering, Directors of Engineering and Heads of Platform Engineering",
     "cities": "Bengaluru, Pune, Hyderabad",
     "dates": "To be announced",
     "intro": "Every engineering head is being asked how much faster AI really makes their teams. This room compares notes on what has changed and what has not.",
@@ -34,7 +34,7 @@ export const THEMES: Theme[] = [
         "detail": "Security, licensing and what legal will sign off."
       }
     ],
-    "hostPitch": "If you sell application or AI services, these are your buyers. You host the conversation and we bring the engineering leaders.",
+    "hostPitch": "If you sell application or AI services, these are your buyers. You host the conversation and we bring the CTOs, VPs of Engineering, Directors of Engineering and Heads of Platform Engineering.",
     "headline": {
       "size": 60,
       "lineHeight": 1.04
@@ -47,8 +47,8 @@ export const THEMES: Theme[] = [
     "title": "Agentic AI: from pilot to production",
     "titleLead": "Agentic AI: ",
     "titleHighlight": "from pilot to production",
-    "room": "Data, analytics and AI leaders",
-    "roomFull": "Senior data, analytics and AI leaders",
+    "room": "Heads of AI, VPs of Data and Analytics, Heads of Data and Analytics and Heads of Automation",
+    "roomFull": "Heads of AI, VPs of Data and Analytics, Heads of Data and Analytics and Heads of Automation",
     "cities": "Bengaluru, Hyderabad",
     "dates": "To be announced",
     "intro": "Most centres have agent pilots running. Far fewer have agents doing real work every day. This room compares notes on what it takes to cross that gap.",
@@ -70,7 +70,7 @@ export const THEMES: Theme[] = [
         "detail": "The team, the budget and the skills behind them."
       }
     ],
-    "hostPitch": "If you sell data, AI or automation platforms and services, these are your buyers. You host the conversation and we bring the data and AI leaders.",
+    "hostPitch": "If you sell data, AI or automation platforms and services, these are your buyers. You host the conversation and we bring the Heads of AI, VPs of Data and Analytics, Heads of Data and Analytics and Heads of Automation.",
     "headline": {
       "size": 60,
       "lineHeight": 1.06,
@@ -84,8 +84,8 @@ export const THEMES: Theme[] = [
     "title": "The economics of AI: who pays and how to prove the return",
     "titleLead": "The economics of AI: ",
     "titleHighlight": "who pays and how to prove the return",
-    "room": "Cloud and infrastructure leaders, CIOs and CTOs",
-    "roomFull": "Cloud and infrastructure leaders, CIOs and CTOs",
+    "room": "CIOs, CTOs, VPs of Cloud and Infrastructure and Heads of IT Infrastructure",
+    "roomFull": "CIOs, CTOs, VPs of Cloud and Infrastructure and Heads of IT Infrastructure",
     "cities": "Bengaluru, Mumbai, Pune, Hyderabad",
     "dates": "To be announced",
     "intro": "AI bills are growing faster than the proof that they pay back. This room compares notes on who carries the cost and how the return gets shown.",
@@ -107,7 +107,7 @@ export const THEMES: Theme[] = [
         "detail": "The signs that an AI investment is not going to pay back."
       }
     ],
-    "hostPitch": "If you sell cloud, infrastructure or AI cost tools, these are your buyers. You host the conversation and we bring the technology leaders.",
+    "hostPitch": "If you sell cloud, infrastructure or AI cost tools, these are your buyers. You host the conversation and we bring the CIOs, CTOs, VPs of Cloud and Infrastructure and Heads of IT Infrastructure.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -121,8 +121,8 @@ export const THEMES: Theme[] = [
     "title": "The enterprise AI platform: data, governance, cost",
     "titleLead": "The enterprise AI platform: ",
     "titleHighlight": "data, governance, cost",
-    "room": "CIOs, CTOs and IT heads",
-    "roomFull": "CIOs, CTOs and IT heads",
+    "room": "CIOs, CTOs, Heads of IT and Heads of Data and Analytics",
+    "roomFull": "CIOs, CTOs, Heads of IT and Heads of Data and Analytics",
     "cities": "Bengaluru, Mumbai, Pune, Hyderabad",
     "dates": "To be announced",
     "intro": "Every team wants its own AI tools, and the bill and the risk land with IT. This room compares notes on building one platform the whole enterprise can use.",
@@ -144,7 +144,7 @@ export const THEMES: Theme[] = [
         "detail": "Chargeback, usage limits and capacity planning."
       }
     ],
-    "hostPitch": "If you sell data, AI or cloud platforms, these are your buyers. You host the conversation and we bring the CIOs, CTOs and IT heads.",
+    "hostPitch": "If you sell data, AI or cloud platforms, these are your buyers. You host the conversation and we bring the CIOs, CTOs, Heads of IT and Heads of Data and Analytics.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -158,8 +158,8 @@ export const THEMES: Theme[] = [
     "title": "AI agents in finance operations",
     "titleLead": "AI agents in ",
     "titleHighlight": "finance operations",
-    "room": "Finance and accounting leaders",
-    "roomFull": "Senior finance and accounting leaders",
+    "room": "CFOs, VPs of Finance, Financial Controllers and Heads of Finance Operations",
+    "roomFull": "CFOs, VPs of Finance, Financial Controllers and Heads of Finance Operations",
     "cities": "Bengaluru, Mumbai, Gurugram",
     "dates": "To be announced",
     "intro": "Finance teams are putting agents on reconciliations, close and payables. This room compares notes on what works, what auditors accept and what still needs a person.",
@@ -181,7 +181,7 @@ export const THEMES: Theme[] = [
         "detail": "Roles, skills and who checks the agents."
       }
     ],
-    "hostPitch": "If you sell finance automation, ERP or AI services, these are your buyers. You host the conversation and we bring the finance leaders.",
+    "hostPitch": "If you sell finance automation, ERP or AI services, these are your buyers. You host the conversation and we bring the CFOs, VPs of Finance, Financial Controllers and Heads of Finance Operations.",
     "headline": {
       "size": 60,
       "lineHeight": 1.06,
@@ -195,8 +195,8 @@ export const THEMES: Theme[] = [
     "title": "BFSI: core modernisation under regulation",
     "titleLead": "BFSI: ",
     "titleHighlight": "core modernisation under regulation",
-    "room": "Senior leaders at BFSI centres",
-    "roomFull": "Senior leaders at BFSI centres",
+    "room": "Managing Directors, CTOs, Heads of Technology and Heads of Risk at BFSI centres",
+    "roomFull": "Managing Directors, CTOs, Heads of Technology and Heads of Risk at BFSI centres",
     "cities": "Bengaluru, Mumbai, Pune, Gurugram, Hyderabad, Chennai",
     "dates": "To be announced",
     "intro": "Banks and insurers are replacing core systems while regulators watch every step. This room compares notes on doing that work from India.",
@@ -218,7 +218,7 @@ export const THEMES: Theme[] = [
         "detail": "Use cases that passed risk and compliance."
       }
     ],
-    "hostPitch": "If you sell core banking, cloud or risk and compliance technology, these are your buyers. You host the conversation and we bring the BFSI leaders.",
+    "hostPitch": "If you sell core banking, cloud or risk and compliance technology, these are your buyers. You host the conversation and we bring the Managing Directors, CTOs, Heads of Technology and Heads of Risk at BFSI centres.",
     "headline": {
       "size": 60,
       "lineHeight": 1.06,
@@ -232,8 +232,8 @@ export const THEMES: Theme[] = [
     "title": "Retail and consumer: owning the decision, not only the tools",
     "titleLead": "Retail and consumer: ",
     "titleHighlight": "owning the decision, not only the tools",
-    "room": "Senior leaders at retail and consumer centres",
-    "roomFull": "Senior leaders at retail and consumer centres",
+    "room": "Managing Directors, Heads of Technology, Heads of Data and Analytics and Heads of Pricing and Analytics at retail and consumer centres",
+    "roomFull": "Managing Directors, Heads of Technology, Heads of Data and Analytics and Heads of Pricing and Analytics at retail and consumer centres",
     "cities": "Bengaluru",
     "dates": "To be announced",
     "intro": "Retail centres in India build the pricing, supply and customer tools. The decisions those tools feed are often still made elsewhere. This room compares notes on closing that gap.",
@@ -255,7 +255,7 @@ export const THEMES: Theme[] = [
         "detail": "Forecasting, personalisation and what is live today."
       }
     ],
-    "hostPitch": "If you sell retail technology, data or marketing platforms, these are your buyers. You host the conversation and we bring the retail and consumer leaders.",
+    "hostPitch": "If you sell retail technology, data or marketing platforms, these are your buyers. You host the conversation and we bring the Managing Directors, Heads of Technology, Heads of Data and Analytics and Heads of Pricing and Analytics at retail and consumer centres.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -269,8 +269,8 @@ export const THEMES: Theme[] = [
     "title": "Life sciences: data and AI from trials to patients",
     "titleLead": "Life sciences: ",
     "titleHighlight": "data and AI from trials to patients",
-    "room": "Senior leaders at healthcare and pharma centres",
-    "roomFull": "Senior leaders at healthcare and pharma centres",
+    "room": "Managing Directors, Heads of R&D, Heads of Clinical Data and Heads of Data and Analytics at life sciences centres",
+    "roomFull": "Managing Directors, Heads of R&D, Heads of Clinical Data and Heads of Data and Analytics at life sciences centres",
     "cities": "Bengaluru, Hyderabad",
     "dates": "To be announced",
     "intro": "Pharma and healthcare centres in India now handle trial data, safety and commercial analytics. This room compares notes on using data and AI across that chain.",
@@ -292,7 +292,7 @@ export const THEMES: Theme[] = [
         "detail": "The mixed skills that are hardest to find."
       }
     ],
-    "hostPitch": "If you sell clinical, data or AI platforms for life sciences, these are your buyers. You host the conversation and we bring the healthcare and pharma leaders.",
+    "hostPitch": "If you sell clinical, data or AI platforms for life sciences, these are your buyers. You host the conversation and we bring the Managing Directors, Heads of R&D, Heads of Clinical Data and Heads of Data and Analytics at life sciences centres.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -306,8 +306,8 @@ export const THEMES: Theme[] = [
     "title": "Software and SaaS: building products from India",
     "titleLead": "Software and SaaS: ",
     "titleHighlight": "building products from India",
-    "room": "Engineering, product and site leaders",
-    "roomFull": "Senior engineering, product and site leaders",
+    "room": "Site Leaders, CTOs, VPs of Engineering and VPs of Product at software and SaaS centres",
+    "roomFull": "Site Leaders, CTOs, VPs of Engineering and VPs of Product at software and SaaS centres",
     "cities": "Bengaluru, Hyderabad",
     "dates": "To be announced",
     "intro": "Software companies now build whole products from India, not only parts of them. This room compares notes on owning a product from roadmap to revenue.",
@@ -329,7 +329,7 @@ export const THEMES: Theme[] = [
         "detail": "Team size, speed and what ships."
       }
     ],
-    "hostPitch": "If you sell developer tools, cloud or product engineering services, these are your buyers. You host the conversation and we bring the engineering, product and site leaders.",
+    "hostPitch": "If you sell developer tools, cloud or product engineering services, these are your buyers. You host the conversation and we bring the Site Leaders, CTOs, VPs of Engineering and VPs of Product at software and SaaS centres.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -343,8 +343,8 @@ export const THEMES: Theme[] = [
     "title": "Design and engineering: the AI-native ER&D centre",
     "titleLead": "Design and engineering: ",
     "titleHighlight": "the AI-native ER&D centre",
-    "room": "Engineering, R&D and product leaders",
-    "roomFull": "Senior engineering, R&D and product leaders",
+    "room": "VPs of Engineering, Directors of Engineering, Heads of R&D and Directors of Product Development",
+    "roomFull": "VPs of Engineering, Directors of Engineering, Heads of R&D and Directors of Product Development",
     "cities": "Bengaluru",
     "dates": "To be announced",
     "intro": "Engineering centres are putting AI into design, simulation and testing. This room compares notes on what an AI-native engineering and R&D centre looks like in practice.",
@@ -366,7 +366,7 @@ export const THEMES: Theme[] = [
         "detail": "What you hire for and what you retrain."
       }
     ],
-    "hostPitch": "If you sell engineering software, simulation or engineering services, these are your buyers. You host the conversation and we bring the engineering and R&D leaders.",
+    "hostPitch": "If you sell engineering software, simulation or engineering services, these are your buyers. You host the conversation and we bring the VPs of Engineering, Directors of Engineering, Heads of R&D and Directors of Product Development.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -380,8 +380,8 @@ export const THEMES: Theme[] = [
     "title": "Software-defined products and mobility",
     "titleLead": "Software-defined ",
     "titleHighlight": "products and mobility",
-    "room": "Senior leaders at automotive and industrial centres",
-    "roomFull": "Senior leaders at automotive and industrial centres",
+    "room": "Managing Directors, Heads of Engineering and Heads of R&D at automotive and industrial centres",
+    "roomFull": "Managing Directors, Heads of Engineering and Heads of R&D at automotive and industrial centres",
     "cities": "Bengaluru, Pune, Chennai",
     "dates": "To be announced",
     "intro": "Vehicles and machines are now defined by their software. This room compares notes on building that software from India.",
@@ -403,7 +403,7 @@ export const THEMES: Theme[] = [
         "detail": "Over-the-air updates and support."
       }
     ],
-    "hostPitch": "If you sell automotive software, testing tools or engineering services, these are your buyers. You host the conversation and we bring the automotive and industrial leaders.",
+    "hostPitch": "If you sell automotive software, testing tools or engineering services, these are your buyers. You host the conversation and we bring the Managing Directors, Heads of Engineering and Heads of R&D at automotive and industrial centres.",
     "headline": {
       "size": 60,
       "lineHeight": 1.06,
@@ -417,8 +417,8 @@ export const THEMES: Theme[] = [
     "title": "Semiconductor, embedded and systems engineering",
     "titleLead": "Semiconductor, embedded and ",
     "titleHighlight": "systems engineering",
-    "room": "Senior leaders at hi-tech and electronics centres",
-    "roomFull": "Senior leaders at hi-tech and electronics centres",
+    "room": "Site Leaders, Directors of Engineering, Directors of Silicon Design and Heads of R&D at hi-tech and electronics centres",
+    "roomFull": "Site Leaders, Directors of Engineering, Directors of Silicon Design and Heads of R&D at hi-tech and electronics centres",
     "cities": "Bengaluru",
     "dates": "To be announced",
     "intro": "Chip and embedded teams in India are being asked to take on more of the design. This room compares notes on doing more of that work, and owning more of it, from here.",
@@ -440,7 +440,7 @@ export const THEMES: Theme[] = [
         "detail": "Mandate, labs and access to customers."
       }
     ],
-    "hostPitch": "If you sell design tools, IP or engineering services, these are your buyers. You host the conversation and we bring the hi-tech and electronics leaders.",
+    "hostPitch": "If you sell design tools, IP or engineering services, these are your buyers. You host the conversation and we bring the Site Leaders, Directors of Engineering, Directors of Silicon Design and Heads of R&D at hi-tech and electronics centres.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -454,8 +454,8 @@ export const THEMES: Theme[] = [
     "title": "Digital manufacturing and industrial autonomy",
     "titleLead": "Digital manufacturing and ",
     "titleHighlight": "industrial autonomy",
-    "room": "Engineering, digital, IT and supply chain leaders",
-    "roomFull": "Senior engineering, digital, IT and supply chain leaders",
+    "room": "CIOs, VPs of Digital, Heads of Manufacturing Engineering and Directors of Supply Chain at manufacturing centres",
+    "roomFull": "CIOs, VPs of Digital, Heads of Manufacturing Engineering and Directors of Supply Chain at manufacturing centres",
     "cities": "City to be confirmed",
     "dates": "To be announced",
     "intro": "Plants are adding sensors, software and machines that run with less human control. This room compares notes on what centres in India build and run for them.",
@@ -477,7 +477,7 @@ export const THEMES: Theme[] = [
         "detail": "Time zones, site visits and trust."
       }
     ],
-    "hostPitch": "If you sell industrial software, automation or supply chain technology, these are your buyers. You host the conversation and we bring the engineering, digital and supply chain leaders.",
+    "hostPitch": "If you sell industrial software, automation or supply chain technology, these are your buyers. You host the conversation and we bring the CIOs, VPs of Digital, Heads of Manufacturing Engineering and Directors of Supply Chain at manufacturing centres.",
     "headline": {
       "size": 60,
       "lineHeight": 1.06,
@@ -491,8 +491,8 @@ export const THEMES: Theme[] = [
     "title": "Bengaluru: running a centre in India’s densest GCC hub",
     "titleLead": "Bengaluru: ",
     "titleHighlight": "running a centre in India’s densest GCC hub",
-    "room": "Site, HR, operations and facilities leaders",
-    "roomFull": "Senior site, HR, operations and facilities leaders",
+    "room": "Site Heads, Heads of HR, VPs of Operations and Heads of Facilities in Bengaluru",
+    "roomFull": "Site Heads, Heads of HR, VPs of Operations and Heads of Facilities in Bengaluru",
     "cities": "Bengaluru",
     "dates": "To be announced",
     "intro": "Bengaluru has more capability centres than any other Indian city, and they all hire from the same pool. This room compares notes on running a centre here.",
@@ -514,7 +514,7 @@ export const THEMES: Theme[] = [
         "detail": "The point where growing in Bengaluru stops paying."
       }
     ],
-    "hostPitch": "If you sell workplace, HR or employee services, these are your buyers. You host the conversation and we bring the site, HR and operations leaders.",
+    "hostPitch": "If you sell workplace, HR or employee services, these are your buyers. You host the conversation and we bring the Site Heads, Heads of HR, VPs of Operations and Heads of Facilities in Bengaluru.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -528,8 +528,8 @@ export const THEMES: Theme[] = [
     "title": "Hyderabad’s next five years: work, talent and innovation",
     "titleLead": "Hyderabad’s next five years: ",
     "titleHighlight": "work, talent and innovation",
-    "room": "Site, HR, IT and digital leaders",
-    "roomFull": "Senior site, HR, IT and digital leaders",
+    "room": "Site Heads, CHROs, CIOs and Heads of Digital Transformation in Hyderabad",
+    "roomFull": "Site Heads, CHROs, CIOs and Heads of Digital Transformation in Hyderabad",
     "cities": "Hyderabad",
     "dates": "To be announced",
     "intro": "Hyderabad’s centres have grown fast and are taking on bigger work. This room compares notes on what the next five years ask of them.",
@@ -551,7 +551,7 @@ export const THEMES: Theme[] = [
         "detail": "Space, transport and the things leaders raise most."
       }
     ],
-    "hostPitch": "If you sell workplace, talent or technology services, these are your buyers. You host the conversation and we bring the site, HR and IT leaders.",
+    "hostPitch": "If you sell workplace, talent or technology services, these are your buyers. You host the conversation and we bring the Site Heads, CHROs, CIOs and Heads of Digital Transformation in Hyderabad.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -565,8 +565,8 @@ export const THEMES: Theme[] = [
     "title": "Pune: from engineering hub to product ownership",
     "titleLead": "Pune: ",
     "titleHighlight": "from engineering hub to product ownership",
-    "room": "Engineering, IT and site leaders",
-    "roomFull": "Senior engineering, IT and site leaders",
+    "room": "Site Heads, CTOs, VPs of Engineering and Heads of IT in Pune",
+    "roomFull": "Site Heads, CTOs, VPs of Engineering and Heads of IT in Pune",
     "cities": "Pune",
     "dates": "To be announced",
     "intro": "Pune built its name on engineering work. Its centres are now asked to own products, not only build them. This room compares notes on making that move.",
@@ -588,7 +588,7 @@ export const THEMES: Theme[] = [
         "detail": "Hiring product leaders outside Bengaluru."
       }
     ],
-    "hostPitch": "If you sell engineering tools, cloud or product services, these are your buyers. You host the conversation and we bring the engineering, IT and site leaders.",
+    "hostPitch": "If you sell engineering tools, cloud or product services, these are your buyers. You host the conversation and we bring the Site Heads, CTOs, VPs of Engineering and Heads of IT in Pune.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -602,8 +602,8 @@ export const THEMES: Theme[] = [
     "title": "Mumbai: the finance, risk and compliance centre",
     "titleLead": "Mumbai: ",
     "titleHighlight": "the finance, risk and compliance centre",
-    "room": "Finance, risk, site and operations leaders",
-    "roomFull": "Senior finance, risk, site and operations leaders",
+    "room": "Site Heads, CFOs, Heads of Risk and Heads of Compliance in Mumbai",
+    "roomFull": "Site Heads, CFOs, Heads of Risk and Heads of Compliance in Mumbai",
     "cities": "Mumbai",
     "dates": "To be announced",
     "intro": "Mumbai’s centres sit close to banks, markets and regulators. This room compares notes on running finance, risk and compliance work from the city.",
@@ -625,7 +625,7 @@ export const THEMES: Theme[] = [
         "detail": "Space, salaries and how centres manage both."
       }
     ],
-    "hostPitch": "If you sell risk, compliance or finance technology, these are your buyers. You host the conversation and we bring the finance, risk and operations leaders.",
+    "hostPitch": "If you sell risk, compliance or finance technology, these are your buyers. You host the conversation and we bring the Site Heads, CFOs, Heads of Risk and Heads of Compliance in Mumbai.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -639,8 +639,8 @@ export const THEMES: Theme[] = [
     "title": "Delhi NCR: scaling a centre outside the southern hubs",
     "titleLead": "Delhi NCR: ",
     "titleHighlight": "scaling a centre outside the southern hubs",
-    "room": "Site, finance, HR and operations leaders",
-    "roomFull": "Senior site, finance, HR and operations leaders",
+    "room": "Site Heads, Finance Directors, Heads of HR and VPs of Operations in Delhi NCR",
+    "roomFull": "Site Heads, Finance Directors, Heads of HR and VPs of Operations in Delhi NCR",
     "cities": "Delhi, Gurugram",
     "dates": "To be announced",
     "intro": "Most capability centres are in the south. Leaders in Delhi and Gurugram are building at scale with a different talent pool and a different set of problems. This room compares notes.",
@@ -662,7 +662,7 @@ export const THEMES: Theme[] = [
         "detail": "The problems leaders in the region share."
       }
     ],
-    "hostPitch": "If you sell workplace, HR or finance services, these are your buyers. You host the conversation and we bring the site, finance and HR leaders.",
+    "hostPitch": "If you sell workplace, HR or finance services, these are your buyers. You host the conversation and we bring the Site Heads, Finance Directors, Heads of HR and VPs of Operations in Delhi NCR.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -676,8 +676,8 @@ export const THEMES: Theme[] = [
     "title": "The GCC mandate: from delivery centre to owner",
     "titleLead": "The GCC mandate: ",
     "titleHighlight": "from delivery centre to owner",
-    "room": "GCC heads, site leaders and operations heads",
-    "roomFull": "GCC heads, site leaders and operations heads",
+    "room": "GCC Heads, Managing Directors, Country Heads India and Heads of GBS",
+    "roomFull": "GCC Heads, Managing Directors, Country Heads India and Heads of GBS",
     "cities": "Bengaluru, Mumbai",
     "dates": "To be announced",
     "intro": "Every centre head is asked the same question: when does India stop delivering work and start owning it? This room compares notes on how the mandate grows.",
@@ -699,7 +699,7 @@ export const THEMES: Theme[] = [
         "detail": "The measures that work with a global board."
       }
     ],
-    "hostPitch": "If you sell consulting, technology or services to capability centres, these are your buyers. You host the conversation and we bring the GCC heads.",
+    "hostPitch": "If you sell consulting, technology or services to capability centres, these are your buyers. You host the conversation and we bring the GCC Heads, Managing Directors, Country Heads India and Heads of GBS.",
     "headline": {
       "size": 60,
       "lineHeight": 1.06,
@@ -713,8 +713,8 @@ export const THEMES: Theme[] = [
     "title": "Talent after AI: skills, careers and performance",
     "titleLead": "Talent after AI: ",
     "titleHighlight": "skills, careers and performance",
-    "room": "HR and talent leaders",
-    "roomFull": "Senior HR and talent leaders",
+    "room": "CHROs, VPs of HR, Heads of Talent Acquisition and Heads of Learning and Development",
+    "roomFull": "CHROs, VPs of HR, Heads of Talent Acquisition and Heads of Learning and Development",
     "cities": "Bengaluru, Mumbai, Gurugram",
     "dates": "To be announced",
     "intro": "AI is changing what an entry-level job is and what a good performer looks like. This room compares notes on hiring, growing and measuring people now.",
@@ -736,7 +736,7 @@ export const THEMES: Theme[] = [
         "detail": "Reskilling, moves between roles and keeping people."
       }
     ],
-    "hostPitch": "If you sell HR technology, learning or talent services, these are your buyers. You host the conversation and we bring the HR and talent leaders.",
+    "hostPitch": "If you sell HR technology, learning or talent services, these are your buyers. You host the conversation and we bring the CHROs, VPs of HR, Heads of Talent Acquisition and Heads of Learning and Development.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -750,9 +750,9 @@ export const THEMES: Theme[] = [
     "title": "Workplace and commute: offices, hybrid and employee transport",
     "titleLead": "Workplace and commute: ",
     "titleHighlight": "offices, hybrid and employee transport",
-    "room": "Facilities, HR and site leaders",
-    "roomFull": "Senior facilities, HR and site leaders",
-    "cities": "Seven cities",
+    "room": "Heads of Facilities, Heads of Admin, Heads of HR and Site Heads",
+    "roomFull": "Heads of Facilities, Heads of Admin, Heads of HR and Site Heads",
+    "cities": "Bengaluru, Mumbai, Pune, Delhi, Gurugram, Hyderabad, Chennai",
     "dates": "To be announced",
     "intro": "Getting people to the office is now part of running a centre. This room compares notes on space, hybrid rules and employee transport.",
     "questions": [
@@ -773,7 +773,7 @@ export const THEMES: Theme[] = [
         "detail": "What brings people in without a mandate."
       }
     ],
-    "hostPitch": "If you sell workplace, facilities or employee transport services, these are your buyers. You host the conversation and we bring the facilities, HR and site leaders.",
+    "hostPitch": "If you sell workplace, facilities or employee transport services, these are your buyers. You host the conversation and we bring the Heads of Facilities, Heads of Admin, Heads of HR and Site Heads.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -787,8 +787,8 @@ export const THEMES: Theme[] = [
     "title": "The second city: expanding to new states and tier-2",
     "titleLead": "The second city: ",
     "titleHighlight": "expanding to new states and tier-2",
-    "room": "GCC heads, site, operations and facilities leaders",
-    "roomFull": "GCC heads, site, operations and facilities leaders",
+    "room": "GCC Heads, Managing Directors, VPs of Operations and Heads of Corporate Real Estate",
+    "roomFull": "GCC Heads, Managing Directors, VPs of Operations and Heads of Corporate Real Estate",
     "cities": "Bengaluru, Mumbai, Pune, Gurugram, Hyderabad",
     "dates": "To be announced",
     "intro": "Centres that have filled one city are choosing a second. This room compares notes on where to go next and what it takes to open there.",
@@ -810,7 +810,7 @@ export const THEMES: Theme[] = [
         "detail": "Hiring, leadership and what you would do differently."
       }
     ],
-    "hostPitch": "If you sell real estate, workplace or location services, these are your buyers. You host the conversation and we bring the GCC heads and site leaders.",
+    "hostPitch": "If you sell real estate, workplace or location services, these are your buyers. You host the conversation and we bring the GCC Heads, Managing Directors, VPs of Operations and Heads of Corporate Real Estate.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -824,8 +824,8 @@ export const THEMES: Theme[] = [
     "title": "Finance shared services to global process ownership",
     "titleLead": "Finance shared services to ",
     "titleHighlight": "global process ownership",
-    "room": "Finance leaders and shared-services heads",
-    "roomFull": "Finance leaders and shared-services heads",
+    "room": "CFOs, VPs of Finance Operations, Heads of Shared Services and Heads of GBS",
+    "roomFull": "CFOs, VPs of Finance Operations, Heads of Shared Services and Heads of GBS",
     "cities": "Bengaluru, Mumbai, Pune, Gurugram",
     "dates": "To be announced",
     "intro": "Finance centres that began with transactions are being asked to own whole processes worldwide. This room compares notes on making that step.",
@@ -847,7 +847,7 @@ export const THEMES: Theme[] = [
         "detail": "The work that remains and the skills it needs."
       }
     ],
-    "hostPitch": "If you sell finance technology, automation or advisory services, these are your buyers. You host the conversation and we bring the finance and shared-services leaders.",
+    "hostPitch": "If you sell finance technology, automation or advisory services, these are your buyers. You host the conversation and we bring the CFOs, VPs of Finance Operations, Heads of Shared Services and Heads of GBS.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,
@@ -861,8 +861,8 @@ export const THEMES: Theme[] = [
     "title": "Cyber resilience, third-party risk and data protection",
     "titleLead": "Cyber resilience, third-party risk and ",
     "titleHighlight": "data protection",
-    "room": "Security, privacy, risk and compliance leaders",
-    "roomFull": "Senior security, privacy, risk and compliance leaders",
+    "room": "CISOs, Heads of Information Security, Heads of IT Risk and CIOs",
+    "roomFull": "CISOs, Heads of Information Security, Heads of IT Risk and CIOs",
     "cities": "Bengaluru, Mumbai, Pune, Gurugram, Hyderabad",
     "dates": "To be announced",
     "intro": "Centres in India hold more of the company’s data and systems every year, and attackers and regulators know it. This room compares notes on staying resilient.",
@@ -884,7 +884,7 @@ export const THEMES: Theme[] = [
         "detail": "Monitoring, engineering or policy."
       }
     ],
-    "hostPitch": "If you sell security, privacy or risk technology, these are your buyers. You host the conversation and we bring the security, risk and compliance leaders.",
+    "hostPitch": "If you sell security, privacy or risk technology, these are your buyers. You host the conversation and we bring the CISOs, Heads of Information Security, Heads of IT Risk and CIOs.",
     "headline": {
       "size": 52,
       "lineHeight": 1.06,

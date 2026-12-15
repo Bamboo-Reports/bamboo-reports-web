@@ -1,11 +1,10 @@
-import { RiCheckLine } from "@remixicon/react";
 import Link from "next/link";
 import logo from "@/assets/bamboo-logo.svg";
 import StructuredData from "@/components/StructuredData";
-import { OrderTrigger, ReportOrderProvider } from "@/components/reports/ReportOrder";
+import { ReportOrderProvider } from "@/components/reports/ReportOrder";
 import PackagePicker from "@/components/reports/PackagePicker";
 import StickyDownloadBar from "@/components/reports/StickyDownloadBar";
-import { cn, keepShortHyphens } from "@/lib/utils";
+import { keepShortHyphens } from "@/lib/utils";
 
 const PATH = "/reports/gcc-account-intelligence-report";
 const TITLE = "GCC Account Intelligence Report";
@@ -101,8 +100,8 @@ const TOC: TocPart[] = [
   },
 ];
 
-// The order form takes all four; the rate card shows the first three, with
-// 25 or more in the note under it.
+// The order panel and the order form take all four. 25 or more has no list,
+// so its row does not open.
 const PACKAGES = [
   {
     name: "Single report",
@@ -141,66 +140,6 @@ const PACKAGES = [
     badge: undefined,
   },
 ];
-
-type Pack = (typeof PACKAGES)[number];
-
-/*
- * The packages compared as a rate card, as on the AI report page: one
- * full-width row each, in price order, with the pack of 10 in navy. 25 or
- * more is in the note under the rows. Ordering happens in the panel at the top.
- */
-const PackageRows = () => (
-  <div className="space-y-3">
-    {PACKAGES.filter((pack) => pack.items.length > 0).map((pack: Pack) => {
-      const highlight = Boolean(pack.badge);
-      return (
-        <div
-          key={pack.name}
-          className={cn(
-            "grid items-center gap-4 rounded-lg p-5 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto] md:gap-8 md:px-8",
-            highlight ? "bg-navy py-7 text-white" : "border border-primary/20",
-          )}
-        >
-          <div>
-            <h3 className={cn("text-lg font-bold tracking-tight", highlight ? "text-white" : "text-navy")}>
-              {pack.name}
-            </h3>
-            {pack.badge ? (
-              <span className="mt-2 inline-block whitespace-nowrap rounded-full bg-accent px-3 py-1 text-sm font-semibold text-navy">
-                {pack.badge}
-              </span>
-            ) : null}
-          </div>
-          <ul className="space-y-1.5">
-            {pack.items.map((item) => (
-              <li
-                key={item}
-                className={cn(
-                  "flex gap-3 text-sm leading-snug md:text-base",
-                  highlight ? "text-white/85" : "text-muted-foreground",
-                )}
-              >
-                <RiCheckLine
-                  aria-hidden
-                  className={cn("mt-0.5 h-4 w-4 flex-none", highlight ? "text-[hsl(33_100%_65%)]" : "text-primary")}
-                />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <p
-            className={cn(
-              "text-3xl font-bold tabular-nums tracking-tight md:text-right",
-              highlight ? "text-white md:text-4xl" : "text-navy",
-            )}
-          >
-            {pack.price}
-          </p>
-        </div>
-      );
-    })}
-  </div>
-);
 
 /**
  * The order dialog's form on Jotform.
@@ -299,12 +238,11 @@ const CoverPlaceholder = () => (
 /*
  * Laid out as the AI in India's Retail & Consumer GCCs page is: the title
  * beside an order panel that stays in view, then the cover with what every
- * report shows, the contents, the packages, a navy research band and the FAQ.
+ * report shows, the contents, a navy research band and the FAQ. The packages
+ * and what each includes are in the order panel.
  */
 const eyebrow = "text-sm font-semibold text-primary";
 const h2 = "mt-3 text-balance text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl";
-const textLink =
-  "rounded-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 
 // One accordion row style for the contents and the FAQ: a fixed box for the
 // arrow, so wrapped lines and the body text line up with the title.
@@ -361,15 +299,16 @@ const GccAccountIntelligenceReport = () => {
                 </p>
                 <div className="mt-5">
                   <PackagePicker
-                    packages={PACKAGES.map(({ name, price, cta, badge }) => ({
+                    packages={PACKAGES.map(({ name, price, cta, badge, items }) => ({
                       name,
                       price,
                       cta,
                       popular: false,
                       badge,
+                      items,
                     }))}
                     defaultPackage="Single report"
-                    compareHref="#packages"
+                    note="All prices are in US dollars and paid upfront."
                     sampleHref={SAMPLE_PDF || undefined}
                   />
                 </div>
@@ -435,24 +374,6 @@ const GccAccountIntelligenceReport = () => {
             <p className="mt-4 pl-[3.75rem] text-sm leading-relaxed text-muted-foreground">
               <span className="font-semibold text-navy">Delivered as a linked PDF:</span> section tabs, bookmarks and
               links take you to any page.
-            </p>
-          </div>
-        </section>
-
-        <section aria-labelledby="packages" className="bg-background px-4 pb-10 md:pb-14">
-          <div className="mx-auto max-w-7xl">
-            <h2 id="packages" className={`${h2} mt-0 scroll-mt-8`}>
-              What each package includes
-            </h2>
-            <div className="mt-6">
-              <PackageRows />
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground">
-              All prices are in US dollars and paid upfront. For 25 or more reports,{" "}
-              <OrderTrigger packageName="25 or more" className={cn(textLink, "cursor-pointer")}>
-                ask us for a quote
-              </OrderTrigger>
-              .
             </p>
           </div>
         </section>

@@ -1,11 +1,10 @@
-import { RiCheckLine } from "@remixicon/react";
 import Link from "next/link";
 import logo from "@/assets/bamboo-logo.svg";
 import StructuredData from "@/components/StructuredData";
 import { ReportOrderProvider } from "@/components/reports/ReportOrder";
 import PackagePicker from "@/components/reports/PackagePicker";
 import StickyDownloadBar from "@/components/reports/StickyDownloadBar";
-import { cn, keepShortHyphens } from "@/lib/utils";
+import { keepShortHyphens } from "@/lib/utils";
 import reportCover from "@/assets/ai-in-india-retail-consumer-gccs-2026-cover.webp";
 
 const PATH = "/reports/ai-in-india-retail-consumer-gccs-2026";
@@ -205,63 +204,6 @@ const PACKAGES = [
   },
 ];
 
-type Pack = (typeof PACKAGES)[number];
-
-/*
- * The packages compared as a rate card: one full-width row each, in price
- * order, with the pack's row in navy. Ordering happens in the panel at the top.
- */
-
-const PackageRows = () => (
-  <div className="space-y-3">
-    {PACKAGES.map((pack: Pack) => (
-      <div
-        key={pack.name}
-        className={cn(
-          "grid items-center gap-4 rounded-lg p-5 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto] md:gap-8 md:px-8",
-          pack.popular ? "bg-navy py-7 text-white" : "border border-primary/20",
-        )}
-      >
-        <div>
-          <h3 className={cn("text-lg font-bold tracking-tight", pack.popular ? "text-white" : "text-navy")}>
-            {pack.name}
-          </h3>
-          {pack.popular ? (
-            <span className="mt-2 inline-block whitespace-nowrap rounded-full bg-accent px-3 py-1 text-sm font-semibold text-navy">
-              Most popular
-            </span>
-          ) : null}
-        </div>
-        <ul className="space-y-1.5">
-          {pack.items.map((item) => (
-            <li
-              key={item}
-              className={cn(
-                "flex gap-3 text-sm leading-snug md:text-base",
-                pack.popular ? "text-white/85" : "text-muted-foreground",
-              )}
-            >
-              <RiCheckLine
-                aria-hidden
-                className={cn("mt-0.5 h-4 w-4 flex-none", pack.popular ? "text-[hsl(33_100%_65%)]" : "text-primary")}
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <p
-          className={cn(
-            "text-3xl font-bold tabular-nums tracking-tight md:text-right",
-            pack.popular ? "text-white md:text-4xl" : "text-navy",
-          )}
-        >
-          {pack.price}
-        </p>
-      </div>
-    ))}
-  </div>
-);
-
 /**
  * The order dialog's form: BR - Retail AI Report (Order) on Jotform. Field
  * names and option text are as on the hosted form.
@@ -332,8 +274,8 @@ const BREADCRUMB_SCHEMA = {
 /*
  * Laid out as the India GCC Momentum Report pages are: the title beside an
  * action panel that stays in view, then the cover with the findings, a navy
- * research band and the FAQ. This page adds the report's contents and the
- * packages, since the report is paid.
+ * research band and the FAQ. This page adds the report's contents, and the
+ * packages in the action panel, since the report is paid.
  */
 const eyebrow = "text-sm font-semibold text-primary";
 const h2 = "mt-3 text-balance text-2xl font-bold leading-snug tracking-tight text-navy md:text-3xl";
@@ -382,8 +324,8 @@ const RetailConsumerGccAi2026 = () => {
               </p>
             </section>
 
-            {/* The packages in short; the button opens the order form with the
-                chosen package picked. The full comparison is further down. */}
+            {/* The packages in short, the chosen one with what it includes; the
+                button opens the order form with it picked. */}
             <aside
               id="order"
               className="scroll-mt-6 self-start lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:row-span-2"
@@ -396,14 +338,15 @@ const RetailConsumerGccAi2026 = () => {
                 </p>
                 <div className="mt-5">
                   <PackagePicker
-                    packages={PACKAGES.map(({ name, price, cta, popular }) => ({
+                    packages={PACKAGES.map(({ name, price, cta, popular, items }) => ({
                       name,
                       price,
                       cta,
                       popular,
+                      items,
                     }))}
                     defaultPackage="AI Strategic Pack"
-                    compareHref="#packages"
+                    note="Prices in US dollars. Enterprise starts at $2,499, with the final price quoted on request."
                   />
                 </div>
               </div>
@@ -482,20 +425,6 @@ const RetailConsumerGccAi2026 = () => {
             <p className="mt-4 pl-[3.75rem] text-sm leading-relaxed text-muted-foreground">
               <span className="font-semibold text-navy">Appendices:</span> A. Definitions and research approach · B.
               Directory of AI-active companies · C. Glossary
-            </p>
-          </div>
-        </section>
-
-        <section aria-labelledby="packages" className="bg-background px-4 pb-10 md:pb-14">
-          <div className="mx-auto max-w-7xl">
-            <h2 id="packages" className={`${h2} mt-0 scroll-mt-8`}>
-              What each package includes
-            </h2>
-            <div className="mt-6">
-              <PackageRows />
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground">
-              Prices in US dollars. Enterprise starts at $2,499, with the final price quoted on request.
             </p>
           </div>
         </section>

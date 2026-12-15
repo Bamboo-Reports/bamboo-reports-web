@@ -63,13 +63,18 @@ const AGREED = [
   },
 ];
 
+/**
+ * The event gallery: small groups facing the camera, with no person in more
+ * than one photo and no photo reused elsewhere on the site (the GCC Connect
+ * page has its own), so the page doesn't repeat a face or a frame.
+ */
 const MOSAIC = [
-  { photo: "hero-roundtable", alt: "The roundtable in session at the Hilton Bengaluru", width: 2800, height: 1867, place: "col-[1/9] row-[1/3]", position: "object-[center_55%]" },
-  { photo: "leaders-in-conversation", alt: "A leader making a point to the table", width: 1400, height: 933, place: "col-[9/13] row-[1/2]", position: "object-[62%_center]" },
-  { photo: "host-presenting-a-gift", alt: "A host presenting a gift to a guest", width: 2200, height: 1467, place: "col-[9/13] row-[2/3]", position: "object-[45%_center]" },
-  { photo: "leaders-listening", alt: "A leader speaking at the table", width: 1400, height: 933, place: "col-[1/5] row-[3/4]", position: "object-[55%_35%]" },
-  { photo: "passing-a-card", alt: "Passing a gift across the table", width: 1400, height: 933, place: "col-[5/9] row-[3/4]", position: "object-[45%_center]" },
-  { photo: "conversation-over-lunch", alt: "A conversation over lunch", width: 1400, height: 933, place: "col-[9/13] row-[3/4]", position: "object-[52%_30%]" },
+  { photo: "h-1b-three-leaders-at-the-table", alt: "Three leaders at the roundtable", width: 2400, height: 1600, place: "col-[1/9] row-[1/3]", position: "object-[center_75%]" },
+  { photo: "h-1b-host-with-a-guest", alt: "The host with a guest before the session", width: 1400, height: 933, place: "col-[9/13] row-[1/2]", position: "object-[center_30%]" },
+  { photo: "h-1b-two-leaders-in-conversation", alt: "Two leaders in conversation at the table", width: 1400, height: 933, place: "col-[9/13] row-[2/3]", position: "object-[center_35%]" },
+  { photo: "h-1b-leaders-by-the-window", alt: "Two leaders at the table by the window", width: 1400, height: 933, place: "col-[1/5] row-[3/4]", position: "object-[center_35%]" },
+  { photo: "h-1b-two-guests-seated", alt: "Two guests seated at the table", width: 1400, height: 933, place: "col-[5/9] row-[3/4]", position: "object-[40%_35%]" },
+  { photo: "h-1b-two-leaders-at-the-table", alt: "Two leaders seated side by side", width: 1400, height: 933, place: "col-[9/13] row-[3/4]", position: "object-[40%_30%]" },
 ];
 
 const TESTIMONIALS = [
@@ -186,12 +191,21 @@ const RoundtableH1b = () => (
     {/* Highlights */}
     <section id="highlights" className={cn(pageX, sectionY)}>
       <div className={cn(column, "flex flex-col gap-16")}>
-        <figure className="m-0 flex flex-col gap-6">
-          <Eyebrow as="figcaption">Heard at the table</Eyebrow>
-          <blockquote className="m-0 max-w-[800px] text-balance text-display-sm font-display text-ink">
-            “This is not outsourcing shock. It is intelligent insourcing.”
-          </blockquote>
-        </figure>
+        {/* The quote and the room's conclusion share a row, so neither sits alone in a half-empty band. */}
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12 lg:items-end">
+          <figure className="m-0 flex flex-col gap-6 lg:col-span-7">
+            <Eyebrow as="figcaption">Heard at the table</Eyebrow>
+            <blockquote className="m-0 text-balance text-display-sm font-display text-ink">
+              “This is not outsourcing shock. It is intelligent insourcing.”
+            </blockquote>
+          </figure>
+          <div className="flex flex-col gap-4 border-t border-line-strong pt-6 lg:col-span-5">
+            <Eyebrow>The room’s conclusion</Eyebrow>
+            <p className="m-0 text-balance text-figure-sm font-display-soft text-ink">
+              Global capability centres are in India because capability is higher.
+            </p>
+          </div>
+        </div>
 
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-4">
@@ -210,46 +224,32 @@ const RoundtableH1b = () => (
           </div>
         </div>
 
-        {/* The room's conclusion, as the closing line of the discussion. */}
-        <div className="border-t border-line-strong pt-10">
-          <p className="m-0 max-w-[800px] text-balance text-figure-sm font-display-soft text-ink">
-            Global capability centres are in India because capability is higher.
-          </p>
+        {/* Photo mosaic, in the same section so it follows the takeaways at the section's own rhythm. */}
+        <div className="grid auto-rows-[232px] grid-cols-12 gap-4 max-[760px]:auto-rows-[148px] max-[760px]:grid-cols-2 max-[760px]:gap-3">
+          {MOSAIC.map((photo, index) => (
+            <img
+              key={photo.photo}
+              src={img(photo.photo)}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+              decoding="async"
+              className={cn(
+                "block size-full min-h-0 rounded-lg object-cover",
+                // On phones: the lead photo large across both columns, the rest in
+                // pairs, and an odd one out across both.
+                index === 0
+                  ? "max-[760px]:!col-span-2 max-[760px]:!row-span-2"
+                  : index === MOSAIC.length - 1 && MOSAIC.length % 2 === 0
+                    ? "max-[760px]:!col-span-2 max-[760px]:!row-auto"
+                    : "max-[760px]:!col-auto max-[760px]:!row-auto",
+                photo.place,
+                photo.position ?? "object-center",
+              )}
+            />
+          ))}
         </div>
-      </div>
-    </section>
-
-    {/* Photo mosaic */}
-    <section className={cn(pageX, "pb-20 sm:pb-28")}>
-      <div
-        className={cn(
-          column,
-          "grid auto-rows-[232px] grid-cols-12 gap-4 max-[760px]:auto-rows-[148px] max-[760px]:grid-cols-2 max-[760px]:gap-3",
-        )}
-      >
-        {MOSAIC.map((photo, index) => (
-          <img
-            key={photo.photo}
-            src={img(photo.photo)}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            loading="lazy"
-            decoding="async"
-            className={cn(
-              "block size-full min-h-0 rounded-lg object-cover",
-              // On phones: the lead photo large across both columns, the rest in
-              // pairs, and an odd one out across both.
-              index === 0
-                ? "max-[760px]:!col-span-2 max-[760px]:!row-span-2"
-                : index === MOSAIC.length - 1 && MOSAIC.length % 2 === 0
-                  ? "max-[760px]:!col-span-2 max-[760px]:!row-auto"
-                  : "max-[760px]:!col-auto max-[760px]:!row-auto",
-              photo.place,
-              photo.position ?? "object-center",
-            )}
-          />
-        ))}
       </div>
     </section>
 

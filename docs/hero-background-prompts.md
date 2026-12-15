@@ -8,7 +8,7 @@ Use case: ads-marketing. Create a replacement About Us hero background for Bambo
 
 Generated with the built-in image generation tool. Converted to WebP at quality 85 for the website. The shared PageHero component aligns each scene right and overlays a reading fade.
 
-## account-market-intelligence.webp
+## gcc-intelligence.webp
 
 Use case: ads-marketing. Asset: Bamboo Reports website header background, matching a sophisticated tactile editorial 3D illustration series. Wide landscape 1920x800 composition. Seamless pale cool white #f2f6fa background, matte white and saturated blue #0077c7 materials, restrained orange #e68000 accents, soft daylight and precise soft shadows. LEFT 55% completely empty for HTML heading. Compact complete subject scene clustered in RIGHT 40%, centred at x=77%, with generous margins above and below; whole scene within middle 60% height. Pulled-back camera, low horizontal still life, polished architectural miniature. No text, letters, numbers, logos, watermark, fake UI, dark background, neon, or clutter. Subject: Miniature Indian global capability centre campus: one blue office and three smaller white office models connected by blue physical channels, beside a low translucent analytical panel with simple unlabelled blue bars and one orange location marker. Conveys centre-level market intelligence and benchmarking.
 

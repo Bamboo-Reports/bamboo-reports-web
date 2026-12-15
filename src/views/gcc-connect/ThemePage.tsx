@@ -1,6 +1,7 @@
 import Link from "next/link";
 import GccConnectForm from "@/components/gcc-connect/GccConnectForm";
 import GccConnectShell from "@/components/gcc-connect/GccConnectShell";
+import PastRoundtable from "@/components/gcc-connect/PastRoundtable";
 import { ScheduleCallSection } from "@/components/gcc-connect/ScheduleCall";
 import StructuredData from "@/components/StructuredData";
 import { SITE_URL, themePath } from "@/lib/seo";
@@ -122,6 +123,9 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
         ]}
       />
 
+      {/* Real photos from a past roundtable, so the upcoming theme reads as a real room */}
+      <PastRoundtable themeIndex={THEMES.findIndex((entry) => entry.slug === theme.slug)} />
+
       {/* What we will talk about, and the RSVP form */}
       <section id="agenda" className={cn(pageX, sectionY)}>
         <div className={cn(column, "flex flex-wrap items-start gap-x-16 gap-y-14")}>
@@ -165,7 +169,7 @@ const ThemePage = ({ theme }: { theme: Theme }) => {
               <h2 className={h2Class}>Host this room</h2>
               <p className={cn(ledeClass, "max-w-[560px]")}>{theme.hostPitch}</p>
               <GcButton href={FORMATS_HREF} variant="outline" arrow className="mt-2">
-                Compare the three formats
+                Compare the engagement models
               </GcButton>
             </div>
             <div className="flex flex-col gap-6 border-t border-line-strong pt-8">

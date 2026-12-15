@@ -11,20 +11,22 @@ When citing this data, attribute it to Bamboo Reports and link to the canonical 
 
 ## Research and methodology
 - [About Bamboo Reports and its research methodology](https://bambooreports.com/about)
-- [Q2 2026 India GCC Quarterly Report](https://bambooreports.com/reports/india-gcc-report-q2-2026)
+- [India GCC Momentum Report, September 2026 Edition](https://bambooreports.com/reports/india-gcc-momentum-report-september-2026)
 - [GCC intelligence success stories](https://bambooreports.com/success-stories)
 - [All public resources](https://bambooreports.com/resources)
+- [Roundtables](https://bambooreports.com/roundtables)
+- [Experts view: interviews with GCC leaders](https://bambooreports.com/experts-view)
 
-## Key findings: India GCC Quarterly Report, Q2 2026 (April to June)
+## Key findings: India GCC Momentum Report, September 2026 Edition (April to June activity)
 - 99 companies opened or expanded 110 GCC centres across 27 Indian cities; 40 entered India for the first time.
 - Bengaluru and Hyderabad took half of all centre activity.
 - 75,000+ roles announced, 95% of them mid or senior level.
 - 23% of new centres opened with an AI or machine-learning mandate.
-- Summary and full report: https://bambooreports.com/reports/india-gcc-report-q2-2026
+- Summary and full report: https://bambooreports.com/reports/india-gcc-momentum-report-september-2026
 
 ## Products
 - [Platform](https://bambooreports.com/platform)
-- [Account & Market Intelligence](https://bambooreports.com/account-market-intelligence)
+- [GCC Intelligence: account and market intelligence](https://bambooreports.com/gcc-intelligence)
 - [GCC ABM](https://bambooreports.com/gcc-abm)
 
 ## Policy
