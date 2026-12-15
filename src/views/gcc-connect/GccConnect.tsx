@@ -31,25 +31,25 @@ const PRINCIPLES = [
 
 const FORMATS = [
   {
-    label: "Format 1",
+    label: "01",
     title: "Setup only",
     summary: "We fill the room. You run the rest.",
     builds: null,
-    items: ["The right GCC leaders at the table"],
+    items: ["The right senior leaders in the room"],
   },
   {
-    label: "Format 2",
-    title: "Plus content and moderation",
+    label: "02",
+    title: "Content and moderation",
     summary: "We also shape and lead the conversation.",
-    builds: "Everything in Format 1, plus",
-    items: ["Content for the discussion", "Custom research on the theme", "We present and moderate on site"],
+    builds: "Everything in Setup only, plus",
+    items: ["Content and custom research", "Moderation on the day by our lead analyst"],
   },
   {
-    label: "Format 3",
-    title: "End-to-end",
+    label: "03",
+    title: "Turnkey",
     summary: "We run the whole roundtable.",
-    builds: "Everything in Format 2, plus",
-    items: ["Venue", "Food", "Gifts for guests"],
+    builds: "Everything in Content and moderation, plus",
+    items: ["Event orchestration and management"],
   },
 ];
 
@@ -100,11 +100,16 @@ const TESTIMONIALS: { host: string; city: string; quotes: { text: string; name: 
   },
 ];
 
+// Sized by eye so the logos carry the same weight, not the same height: each
+// covers about the same area, so a wide wordmark sits lower than a square mark.
+// Thoughtworks is dense, so it runs a little smaller. RouteMatic's tall mark
+// leaves its wordmark small, so it runs a little larger, and its arrow hangs
+// below the wordmark, so it drops 4px (about half the gap) to sit level.
 const CLIENT_LOGOS = [
-  { src: img("logos/zoho"), alt: "Zoho", width: 275, height: 120, className: "h-10" },
-  { src: img("logos/zoho-campaigns"), alt: "Zoho Campaigns", width: 380, height: 90, className: "h-[30px]" },
-  { src: img("logos/thoughtworks"), alt: "Thoughtworks", width: 392, height: 66, className: "h-[22px]" },
-  { src: img("logos/routematic"), alt: "Routematic", width: 456, height: 110, className: "h-9" },
+  { src: img("logos/zoho"), alt: "Zoho", width: 275, height: 120, className: "h-[39px]" },
+  { src: img("logos/zoho-campaigns"), alt: "Zoho Campaigns", width: 380, height: 90, className: "h-[31px]" },
+  { src: img("logos/thoughtworks"), alt: "Thoughtworks", width: 392, height: 66, className: "h-[23px]" },
+  { src: img("logos/routematic"), alt: "Routematic", width: 456, height: 110, className: "h-[33px] translate-y-1" },
 ];
 
 const GccConnect = () => (
@@ -139,15 +144,14 @@ const GccConnect = () => (
               </p>
             </div>
             <p className="m-0 max-w-[540px] text-lg leading-[1.55] text-white/90">
-              One theme, one table, and the senior leaders who run global capability centres in India. You host the
-              conversation. We fill the room.
+              One theme, one table, and the people you want to meet around it. You host. We fill the room.
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
               <GcButton href="#themes" size="lg" arrow>
                 Host a roundtable
               </GcButton>
               <GcButton href="#themes" variant="outlineLight" size="lg">
-                Join as a GCC leader
+                Join as a senior leader
               </GcButton>
             </div>
           </div>
@@ -211,8 +215,8 @@ const GccConnect = () => (
     <section id="formats" className={cn(pageX, sectionY, "bg-surface-subtle")}>
       <div className={cn(column, "flex flex-col gap-12")}>
         <div className="flex max-w-[720px] flex-col gap-4">
-          <Eyebrow>Formats</Eyebrow>
-          <h2 className={h2Class}>Choose how much of the roundtable we run</h2>
+          <Eyebrow>Engagement models</Eyebrow>
+          <h2 className={h2Class}>Different engagement models, as per your needs</h2>
           <p className={ledeClass}>Start with the room alone, or hand us the whole roundtable.</p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] items-start gap-x-10 gap-y-12">
@@ -249,7 +253,7 @@ const GccConnect = () => (
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <ScheduleCallButton>Ask about a format</ScheduleCallButton>
+          <ScheduleCallButton>Ask about a model</ScheduleCallButton>
           <span className="text-base text-ink-muted">We quote each roundtable once the theme and city are set.</span>
         </div>
       </div>
