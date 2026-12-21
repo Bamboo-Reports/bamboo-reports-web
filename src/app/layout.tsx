@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DM_Sans } from "next/font/google";
 import Script from "next/script";
+import SeasonalSnowfall from "@/components/SeasonalSnowfall";
 import { InquiryFormProvider } from "@/contexts/InquiryFormContext";
 import { SITE_URL } from "@/lib/seo";
 import "@/index.css";
@@ -27,6 +28,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
   <html lang="en" className={dmSans.variable}>
     <body>
       <InquiryFormProvider>{children}</InquiryFormProvider>
+      <SeasonalSnowfall />
 
       {/* gtag.js (~175 KB) loads once the page is idle so it stays off the
           critical path. The inline init below still queues the page view
