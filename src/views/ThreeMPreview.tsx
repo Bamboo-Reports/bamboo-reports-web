@@ -221,7 +221,7 @@ const RequestForm = ({ lead }: { lead: Lead }) => {
     <Panel>
       {status === "sent" ? (
         <p role="status" className="text-lg leading-relaxed text-ink">
-          Thank you. Santosh will get back to you. If you would like to talk first,{" "}
+          Thank you. We will get back to you. If you would like to talk first,{" "}
           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
             pick a time here
           </a>
@@ -489,8 +489,8 @@ const Closing = ({ lead }: { lead: Lead | null }) => (
               <div className="flex flex-col gap-3">
                 <p className="text-lg">It covers all 17 opportunities in detail. The preview covers three.</p>
                 <p className="text-lg">
-                  Tell us which GCCs are on your target list for 2027 too, and Santosh Abraham will share what our data shows
-                  on each of them.
+                  If you would like the full version, or an account intelligence report on any other company, tell us two or
+                  three GCCs on your 2027 target list. We will get back to you and share what our data shows on each of them.
                 </p>
               </div>
             }
