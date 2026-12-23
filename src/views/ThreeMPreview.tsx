@@ -458,7 +458,7 @@ const AccountReports = () => (
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <SectionHeading
           title="We can do this for the GCCs you want to win"
-          lede="With any of these reports, we can add account reports on 10 to 20 companies where we see signals of an opportunity for your services."
+          lede="With any of these reports, we can add account reports on 10 to 20 companies. We choose companies where we see signals that they may need your services."
         />
         <ul className="border-t-2 border-primary">
           {["New hiring", "A new project", "A change of vendor"].map((signal) => (
@@ -489,8 +489,8 @@ const Closing = ({ lead }: { lead: Lead | null }) => (
               <div className="flex flex-col gap-3">
                 <p className="text-lg">It covers all 17 opportunities in detail. The preview covers three.</p>
                 <p className="text-lg">
-                  If you would like the full version, or an account intelligence report on any other company, tell us two or
-                  three GCCs on your 2027 target list. We will get back to you and share what our data shows on each of them.
+                  To get it, or an account intelligence report on another company, tell us two or three GCCs on your 2027 target
+                  list. We will get back to you and share what our data shows on each of them.
                 </p>
               </div>
             }
