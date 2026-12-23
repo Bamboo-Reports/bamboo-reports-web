@@ -5,9 +5,8 @@
  */
 import { submitToJotform } from "@/lib/jotformSubmit";
 
-/** The 14-page preview, hosted on bambooreports.io. The file's own address, as the site's download link doesn't open it in the browser. */
-export const PREVIEW_PDF =
-  "https://bambooreports.io/wp-content/uploads/2026/12/3M.Co_.GCC_.Account.Intelligence.Sample.Report.pdf";
+/** Downloads the 14-page preview from bambooreports.io. Use this link, not the file's own address, which should stay private. */
+export const PREVIEW_PDF = "https://bambooreports.io/?sdm_process_download=1&download_id=58";
 
 // Field names are read from the hosted Jotform forms.
 /** BR - 3M Preview (Form) */

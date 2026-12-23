@@ -238,10 +238,10 @@ const RequestForm = ({ lead }: { lead: Lead }) => {
   );
 };
 
-/** Opens the preview PDF in a new tab. */
+/** Downloads the preview PDF. In the same tab, so the visitor stays on this page. */
 const PreviewButton = ({ lead }: { lead: Lead }) => (
   <Button asChild size="lg" className="group w-full sm:w-auto sm:self-start">
-    <a href={PREVIEW_PDF} target="_blank" rel="noopener" onClick={() => track(lead, "Preview opened")}>
+    <a href={PREVIEW_PDF} onClick={() => track(lead, "Preview opened")}>
       Read the 3M preview
       <TrailingArrow />
     </a>
