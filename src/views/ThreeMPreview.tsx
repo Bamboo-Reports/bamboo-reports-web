@@ -174,18 +174,18 @@ const PreviewForm = ({ onSent }: { onSent: (lead: Lead) => void }) => {
 
   return (
     <Panel title="Read the 3M preview">
-      <form id="preview-form" onSubmit={onSubmit} className="flex flex-col gap-4">
+      <form id="preview-form" onSubmit={onSubmit} className="flex scroll-mt-28 flex-col gap-4">
         <TextField label="Name" name="name" id="preview-name" autoComplete="name" />
         <TextField label="Work email" name="email" type="email" autoComplete="email" />
         <TextField label="Company" name="company" autoComplete="organization" />
         <TextField label="Job title" name="jobTitle" autoComplete="organization-title" />
-        <label className="flex cursor-pointer items-start gap-3 text-sm leading-normal text-ink-soft">
+        <label className="-my-1 flex cursor-pointer items-start gap-3 py-1 text-sm leading-normal text-ink-soft">
           <input
             type="checkbox"
             name="consent"
             required
             defaultChecked
-            className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[hsl(var(--primary))]"
+            className="size-5 shrink-0 cursor-pointer sm:mt-0.5 sm:size-4 accent-[hsl(var(--primary))]"
           />
           <span>
             I agree that Research NXT may contact me. See the{" "}
@@ -285,24 +285,25 @@ const Cover = () => (
 const Hero = ({ lead, onSent }: { lead: Lead | null; onSent: (lead: Lead) => void }) => (
   <Container>
     <div className="grid items-center gap-10 motion-safe:animate-rise-in lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
-      <div className="flex min-w-0 flex-col gap-7">
+      <div className="flex min-w-0 flex-col gap-6 sm:gap-7">
         <SectionHeading
           as="h1"
           size="display-sm"
+          className="max-[359px]:[&_h1]:text-[2rem]"
           eyebrow={lead ? "A holiday gift from Bamboo Reports" : "GCC Intelligence from Bamboo Reports"}
           title={
             <>
-              17 opportunities for vendors at <span className="text-primary">3M&apos;s India centres</span>
+              17 opportunities for vendors at <span className="text-primary max-[359px]:whitespace-nowrap">3M&apos;s India centres</span>
             </>
           }
           lede={
             <div className="flex max-w-[56ch] flex-col gap-3">
-              <p className="text-lg">
+              <p className="text-base sm:text-lg">
                 {lead
                   ? "This is a preview of our GCC Intelligence report on 3M. These reports help sales teams decide which companies to go after and what to pitch to them."
                   : "Our GCC Intelligence reports help sales teams decide which companies to go after and what to pitch to them. Here is a free preview of the one on 3M."}
               </p>
-              <p className="text-lg">
+              <p className="text-base sm:text-lg">
                 We track 2,400+ companies and their 6,100+ centres in India, and we update the data every week.
               </p>
             </div>
@@ -323,12 +324,18 @@ const GroupPicker = ({ lead }: { lead: Lead | null }) => {
     <Section spacing="tight">
       <Container>
         <SectionHeading title="What does your company sell?" lede="Pick one to see the opportunities at 3M that fit it." />
-        <div className="mt-8 flex flex-wrap gap-2.5" role="group" aria-label="What your company sells">
+        {/* Two columns on phones, so the answer stays in view under the choices. */}
+        <div
+          className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5"
+          role="group"
+          aria-label="What your company sells"
+        >
           {GROUPS.map((group) => (
             <Button
               key={group.name}
               variant={group === chosen ? "default" : "outline"}
               aria-pressed={group === chosen}
+              className="h-auto min-h-14 justify-start whitespace-normal rounded-lg px-3 py-2 text-left leading-snug sm:h-11 sm:leading-5 sm:min-h-0 sm:whitespace-nowrap sm:rounded-full sm:px-5 sm:py-0"
               onClick={() => {
                 setChosen(group);
                 if (lead) track(lead, "Group chosen", group.name);
@@ -350,7 +357,7 @@ const GroupPicker = ({ lead }: { lead: Lead | null }) => {
               </li>
             ))}
           </ul>
-          <div className="rounded-lg bg-primary-soft p-6">
+          <div className="rounded-lg bg-primary-soft p-5 sm:p-6">
             <p className="font-semibold text-primary">A signal we picked up</p>
             <p className="mt-2 text-ink">{chosen.signal}</p>
           </div>
@@ -371,16 +378,17 @@ const Centres = () => (
         title="Most of the work is in Bengaluru"
         lede="Opportunities at each 3M centre. One opportunity can involve several centres."
       />
-      <ul className="mt-9 flex flex-col gap-4">
+      <ul className="mt-9 flex flex-col gap-5 sm:gap-4">
         {CENTRES.map(([name, count], index) => (
           <li
             key={name}
-            className="grid grid-cols-[minmax(0,1fr)_2rem] items-center gap-x-4 gap-y-1 sm:grid-cols-[15rem_minmax(0,1fr)_2rem]"
+            className="grid grid-cols-[minmax(0,1fr)_2rem] items-center gap-x-2 gap-y-1.5 sm:gap-x-4 sm:grid-cols-[15rem_minmax(0,1fr)_2rem]"
           >
-            <span className="col-span-2 font-semibold text-ink sm:col-span-1">{name}</span>
-            <span aria-hidden="true">
+            <span className="font-semibold text-ink">{name}</span>
+            {/* Phones: full width, under the name and count. */}
+            <span aria-hidden="true" className="order-last col-span-2 sm:order-none sm:col-span-1">
               <span
-                className={cn("block h-6 rounded-r-md", index === 0 ? "bg-accent" : "bg-primary")}
+                className={cn("block h-3 rounded-r sm:h-6 sm:rounded-r-md", index === 0 ? "bg-accent" : "bg-primary")}
                 style={{ width: `${(count / MOST_OPPORTUNITIES) * 100}%` }}
               />
             </span>
@@ -416,10 +424,13 @@ const AiSeries = () => (
             href={AI_REPORT_URL}
             target="_blank"
             rel="noopener"
-            className={cn("group mt-5 inline-flex items-center gap-2 py-2", textLink)}
+            className={cn("group mt-5 inline-block py-2.5 sm:py-2", textLink)}
           >
-            See the retail and consumer report
-            <TrailingArrow />
+            See the retail and consumer{" "}
+            <span className="whitespace-nowrap">
+              report
+              <TrailingArrow className="ml-2 inline" />
+            </span>
           </a>
         </div>
         <div className="flex flex-col gap-8">
@@ -436,14 +447,21 @@ const AiSeries = () => (
             <li
               key={industry}
               className={cn(
-                "relative border-l-2 pb-7 pl-6 last:pb-0 lg:border-l-0 lg:border-t-2 lg:pb-0 lg:pl-0 lg:pr-4 lg:pt-6",
+                "relative pb-7 pl-8 last:pb-0 lg:border-t-2 lg:pb-0 lg:pl-0 lg:pr-4 lg:pt-6",
                 ready ? "border-accent" : "border-line-strong",
               )}
             >
+              {/* The phone line, from this dot to the next. */}
+              {index < AI_SERIES.length - 1 ? (
+                <span
+                  aria-hidden="true"
+                  className={cn("absolute left-[7px] top-3 h-full w-0.5 lg:hidden", ready ? "bg-accent" : "bg-line-strong")}
+                />
+              ) : null}
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute -left-[9px] top-1 size-4 rounded-full border-2 lg:-top-[9px] lg:left-0",
+                  "absolute left-0 top-[3px] size-4 rounded-full border-2 lg:-top-[9px]",
                   ready ? "border-accent bg-accent" : "border-primary bg-white",
                 )}
               />
@@ -478,7 +496,7 @@ const AccountReports = () => (
 );
 
 const focusForm = () => {
-  document.getElementById("preview-form")?.scrollIntoView({ block: "center" });
+  document.getElementById("preview-form")?.scrollIntoView({ block: "start" });
   document.getElementById("preview-name")?.focus({ preventScroll: true });
 };
 
@@ -503,9 +521,9 @@ const Closing = ({ lead }: { lead: Lead | null }) => (
           <RequestForm lead={lead} />
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-7">
+        <div className="flex flex-col gap-7 sm:items-center">
           <SectionHeading
-            align="center"
+            className="sm:items-center sm:text-center"
             title="Find the 3M opportunities that fit you"
             lede="The preview is free and has 14 pages."
           />
@@ -565,7 +583,7 @@ const ThreeMPreview = () => {
       </header>
 
       <main>
-        <Section spacing="tight" className="hero-wash min-h-[36rem] border-b border-line">
+        <Section spacing="tight" className="hero-wash min-h-[36rem] border-b border-line pt-8 sm:pt-16">
           {lead === undefined ? null : <Hero lead={lead} onSent={onSent} />}
         </Section>
         <GroupPicker lead={lead ?? null} />
@@ -582,7 +600,7 @@ const ThreeMPreview = () => {
             href={POLICY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors duration-200 hover:text-ink"
+            className="-my-3 py-3 transition-colors duration-200 hover:text-ink"
           >
             Privacy policy
           </a>
