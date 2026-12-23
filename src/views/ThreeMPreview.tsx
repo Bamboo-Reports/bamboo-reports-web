@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import cover from "@/assets/3m-account-intelligence-report-cover.webp";
 import logo from "@/assets/bamboo-logo.svg";
 import { Button, TrailingArrow } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -183,6 +184,7 @@ const PreviewForm = ({ onSent }: { onSent: (lead: Lead) => void }) => {
             type="checkbox"
             name="consent"
             required
+            defaultChecked
             className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[hsl(var(--primary))]"
           />
           <span>
@@ -269,45 +271,15 @@ const PreviewButton = ({ lead }: { lead: Lead }) => {
   );
 };
 
-/** The preview's cover, after the report's own: the logo, and a target with 3M's centres around it. */
+/** The report's own cover. */
 const Cover = () => (
-  <div
-    aria-hidden="true"
-    className="relative mx-auto flex aspect-[4/3] w-full max-w-lg flex-col justify-between overflow-hidden rounded-md bg-white p-6 shadow-[0_18px_40px_rgba(12,14,18,0.18)] sm:p-8"
-  >
-    <svg viewBox="0 0 200 200" fill="none" className="absolute -right-[14%] top-1/2 h-[92%] -translate-y-1/2">
-      <g className="stroke-line-strong" strokeWidth="0.7">
-        <circle cx="100" cy="100" r="30" />
-        <circle cx="100" cy="100" r="56" />
-        <circle cx="100" cy="100" r="82" />
-        <path d="M100 6v188M6 100h188" strokeDasharray="1 3" />
-      </g>
-      <circle cx="100" cy="100" r="8" className="fill-white stroke-primary" />
-      <path d="m100 96 4 4-4 4-4-4z" className="fill-primary" />
-      <g className="fill-white stroke-ink" strokeWidth="0.9">
-        <circle cx="44" cy="100" r="2.6" />
-        <circle cx="115" cy="74" r="2.6" />
-        <circle cx="128" cy="177" r="2.6" />
-        <circle cx="60" cy="28.4" r="2.6" />
-      </g>
-      <circle cx="60" cy="139.6" r="12" className="stroke-accent" strokeWidth="0.7" strokeDasharray="2 2" />
-      <g className="fill-accent stroke-ink" strokeWidth="0.7">
-        <circle cx="57" cy="138" r="2.8" />
-        <circle cx="62.5" cy="136" r="2.8" />
-        <circle cx="60.5" cy="142.5" r="2.8" />
-      </g>
-    </svg>
-    <img src={logo.src} alt="" width={logo.width} height={logo.height} className="relative h-9 w-auto self-start sm:h-10" />
-    <div className="relative max-w-[55%]">
-      <p className="text-figure-lg font-display text-primary">17</p>
-      <p className="mt-1 text-title font-display-soft text-ink">opportunities at 3M in India</p>
-    </div>
-    <p className="relative text-sm leading-normal text-ink-muted">
-      GCC Intelligence preview
-      <br />
-      Bamboo Reports
-    </p>
-  </div>
+  <img
+    src={cover.src}
+    alt="Report cover: GCC Account Intelligence Report, how 3M Co. runs its capability centres in India, and where the opportunities are"
+    width={1280}
+    height={720}
+    className="block h-auto w-full rounded-md shadow-[0_18px_40px_rgba(12,14,18,0.18)]"
+  />
 );
 
 const Hero = ({ lead, onSent }: { lead: Lead | null; onSent: (lead: Lead) => void }) => (
