@@ -28,6 +28,12 @@
   [headers.values]
     X-Robots-Tag = "noindex, follow"
 
+# The 3M preview page is reached only by its link.
+[[headers]]
+  for = "/3m-preview"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Build settings
 [build.environment]
   NODE_VERSION = "22"

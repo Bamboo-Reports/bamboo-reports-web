@@ -97,6 +97,12 @@ const PAGE_META = {
     // Form-only page with no content of its own.
     robots: "noindex, follow",
   },
+  // Reached only by its link. noindex also keeps it out of the sitemap.
+  "/3m-preview": {
+    title: "GCC Intelligence preview: 3M in India | Bamboo Reports",
+    description: "17 opportunities for vendors at 3M's India centres: a free preview of our GCC Intelligence report on 3M.",
+    robots: "noindex, nofollow",
+  },
   "/privacy-policy": {
     title: "Privacy Policy | Bamboo Reports",
     description: "Privacy Policy for Bamboo Reports: how we collect, use and protect your information.",
