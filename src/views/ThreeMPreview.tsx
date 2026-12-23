@@ -203,14 +203,18 @@ const PreviewForm = ({ onSent }: { onSent: (lead: Lead) => void }) => {
 };
 
 const RequestForm = ({ lead }: { lead: Lead }) => {
+  // Visitors who filled in the first form have already given their details.
+  const onPersonalLink = "code" in lead;
   const [status, setStatus] = useState<SendStatus>("idle");
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const targets = read(event.currentTarget, "targets");
+    const form = event.currentTarget;
+    const targets = read(form, "targets");
+    const contact = onPersonalLink ? { name: read(form, "name"), email: read(form, "email") } : undefined;
     setStatus("sending");
     try {
-      await sendReportRequest(lead, targets);
+      await sendReportRequest(lead, targets, contact);
       track(lead, "Full report requested", targets);
       setStatus("sent");
     } catch {
@@ -231,6 +235,12 @@ const RequestForm = ({ lead }: { lead: Lead }) => {
       ) : (
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <TextField label="Two or three GCCs on your 2027 target list" name="targets" />
+          {onPersonalLink ? (
+            <>
+              <TextField label="Name" name="name" autoComplete="name" />
+              <TextField label="Work email" name="email" type="email" autoComplete="email" />
+            </>
+          ) : null}
           {status === "failed" ? <SendError /> : null}
           <SubmitButton sending={status === "sending"}>Request the full report</SubmitButton>
         </form>

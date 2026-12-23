@@ -88,12 +88,16 @@ export const sendPreviewForm = async (visitor: Visitor) => {
   }
 };
 
-export const sendReportRequest = (lead: Lead, targets: string) => {
+/**
+ * `contact` is who is asking on a personal link. The link may have been
+ * forwarded, so the code alone doesn't say who to reply to.
+ */
+export const sendReportRequest = (lead: Lead, targets: string, contact?: { name: string; email: string }) => {
   const { email, company, jobTitle } = leadDetails(lead);
   return submitToJotform(REQUEST_FORM.id, {
     [REQUEST_FORM.targets]: targets,
-    [REQUEST_FORM.lead]: leadLabel(lead),
-    [REQUEST_FORM.email]: email,
+    [REQUEST_FORM.lead]: contact ? `${contact.name} (${leadLabel(lead)})` : leadLabel(lead),
+    [REQUEST_FORM.email]: contact?.email ?? email,
     [REQUEST_FORM.company]: company,
     [REQUEST_FORM.jobTitle]: jobTitle,
   });
