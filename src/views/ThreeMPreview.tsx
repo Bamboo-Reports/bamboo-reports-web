@@ -12,7 +12,6 @@ import { SITE_EMAIL } from "@/config/nav";
 import {
   PREVIEW_PDF,
   currentLead,
-  previewReady,
   sendPreviewForm,
   sendReportRequest,
   track,
@@ -239,37 +238,15 @@ const RequestForm = ({ lead }: { lead: Lead }) => {
   );
 };
 
-/** Opens the preview PDF in a new tab, once the approved file is in place. */
-const PreviewButton = ({ lead }: { lead: Lead }) => {
-  const [asked, setAsked] = useState(false);
-  const label = (
-    <>
+/** Opens the preview PDF in a new tab. */
+const PreviewButton = ({ lead }: { lead: Lead }) => (
+  <Button asChild size="lg" className="group w-full sm:w-auto sm:self-start">
+    <a href={PREVIEW_PDF} target="_blank" rel="noopener" onClick={() => track(lead, "Preview opened")}>
       Read the 3M preview
       <TrailingArrow />
-    </>
-  );
-
-  return (
-    <div className="flex flex-col items-start gap-3">
-      {previewReady ? (
-        <Button asChild size="lg" className="group w-full sm:w-auto">
-          <a href={PREVIEW_PDF} target="_blank" rel="noopener" onClick={() => track(lead, "Preview opened")}>
-            {label}
-          </a>
-        </Button>
-      ) : (
-        <>
-          <Button size="lg" className="group w-full sm:w-auto" onClick={() => setAsked(true)}>
-            {label}
-          </Button>
-          <p role="status" className="text-sm text-ink-soft empty:hidden">
-            {asked ? "The preview will be available here shortly." : null}
-          </p>
-        </>
-      )}
-    </div>
-  );
-};
+    </a>
+  </Button>
+);
 
 /** The report's own cover. */
 const Cover = () => (

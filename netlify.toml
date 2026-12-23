@@ -28,14 +28,9 @@
   [headers.values]
     X-Robots-Tag = "noindex, follow"
 
-# The 3M preview page and its PDF are reached only by their link.
+# The 3M preview page is reached only by its link.
 [[headers]]
   for = "/3m-preview"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/previews/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 

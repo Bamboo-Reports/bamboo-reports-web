@@ -5,16 +5,9 @@
  */
 import { submitToJotform } from "@/lib/jotformSubmit";
 
-/** Where the preview PDF is served from: public/previews/. */
-export const PREVIEW_PDF = "/previews/3m-gcc-intelligence-preview.pdf";
-
-/**
- * Turn on once the approved 14-page preview is committed at PREVIEW_PDF.
- * Until then the live page says the preview is on its way. Local development
- * always opens the file, so the button can be checked with a sample.
- */
-const PREVIEW_APPROVED = false;
-export const previewReady = PREVIEW_APPROVED || process.env.NODE_ENV === "development";
+/** The 14-page preview, hosted on bambooreports.io. The file's own address, as the site's download link doesn't open it in the browser. */
+export const PREVIEW_PDF =
+  "https://bambooreports.io/wp-content/uploads/2026/12/3M.Co_.GCC_.Account.Intelligence.Sample.Report.pdf";
 
 // Field names are read from the hosted Jotform forms.
 /** BR - 3M Preview (Form) */

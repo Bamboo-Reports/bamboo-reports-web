@@ -60,7 +60,3 @@ next-env.d.ts
 # Source report PDFs (delivered via the download forms, not hosted here)
 /Q3 GCC Report*.pdf
 /organized.pdf
-
-# Local stand-in only: it is the full 3M report. Remove this line when the
-# approved 14-page preview takes its place (see src/lib/threeMPreview.ts).
-/public/previews/3m-gcc-intelligence-preview.pdf
